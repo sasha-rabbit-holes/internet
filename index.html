@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>Relationships | Vogue Committee Headquarters</title>
+<title>Pocket House</title>
 <script>
 /* Location photos. Each stop's <img> lists backup file names in
    data-fallbacks. If a file fails to load, the next one is tried; if none
@@ -156,16 +156,6 @@ function imgFallback(img){
   }
 
   /* Crescent moon, top right corner */
-  .crescent-moon {
-    position: absolute;
-    top: 30px; right: 24px;
-    width: 84px; height: 84px;
-    z-index: 2;
-    /* Single static drop-shadow — no keyframe loop, so this costs one paint */
-    filter:
-      drop-shadow(0 0 12px rgba(244, 233, 255, 0.5))
-      drop-shadow(0 0 26px rgba(242, 193, 78, 0.32));
-  }
 
   /* ---------- WHISPERED FROM THE MOON ----------
      A faint gold thread falls from the moon's lower curve toward the
@@ -173,42 +163,11 @@ function imgFallback(img){
      say something. The thread itself fades along its length, and the
      title text glows brightest where the thread lands, dimming across
      the rest of the line. */
-  .moon-thread{
-    position:absolute; top:0; right:0; width:100%; height:230px;
-    pointer-events:none; z-index:1; overflow:visible;
-  }
-  .moon-thread svg{ width:100%; height:100%; display:block; }
-  .moon-thread-line{
-    stroke:url(#threadGrad); stroke-width:1; fill:none;
-    filter:url(#threadBlur);
-    stroke-linecap:round;
-    animation:thread-breathe 4.2s ease-in-out infinite;
-  }
-  .moon-thread-spark{
-    fill:#fff8e6;
-    filter:url(#threadBlur);
-    animation:thread-breathe 4.2s ease-in-out infinite;
-  }
-  @keyframes thread-breathe{
-    0%,100%{ opacity:0.5; }
-    50%{ opacity:1; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .moon-thread-line, .moon-thread-spark{ animation:none; opacity:0.75; }
-  }
 
   /* The word the thread lands on: soft warm glow, as if lit from above */
-  .thread-glow-word{
-    text-shadow:
-      0 0 16px rgba(242,193,78,0.75),
-      0 0 34px rgba(242,193,78,0.4),
-      0 4px 25px rgba(255,255,255,0.25);
-  }
+  
   /* The rest of the line: the light has traveled further, so it dims */
-  .thread-dim-word{
-    opacity:0.86;
-    text-shadow:0 4px 18px rgba(255,255,255,0.14);
-  }
+  
   .stardust-mote {
     position: absolute;
     width: 2px; height: 2px;
@@ -254,62 +213,6 @@ function imgFallback(img){
   }
 
   /* ---------- WELCOME: DRIVING ROAD SCENE ---------- */
-  .welcome-content{
-    position:relative; z-index:2; width:100%;
-    flex:1 1 auto; min-height:0;
-    display:flex; flex-direction:column; align-items:center;
-    overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
-    /* The title sits top-left on two short lines, so it stays clear of the
-       moon in the top-right corner. */
-    padding:32px 26px 28px;
-  }
-
-  .road-scene{
-    position:relative; flex:0 0 auto; z-index:1;
-    width:100%;
-    height:210px;
-    height:clamp(190px, 30dvh, 250px);
-    overflow:hidden; pointer-events:none;
-  }
-  .road-surface{
-    position:absolute; left:-10%; right:-10%; bottom:0; height:150px;
-    background: linear-gradient(to bottom, #1c0e2c 0%, #100819 100%);
-    transform: perspective(220px) rotateX(6deg);
-    transform-origin: bottom;
-    /* Fade the road in from nothing so there is no hard edge / line where
-       it starts: it just melts out of the background like a distant road */
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 50%, #000 75%);
-    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 50%, #000 75%);
-  }
-  .road-lines{
-    position:absolute; left:50%; bottom:0; width:10px; height:100%;
-    transform: translateX(-50%);
-    background-image: repeating-linear-gradient(to bottom, var(--gold) 0px, var(--gold) 26px, transparent 26px, transparent 52px);
-    opacity:0.65;
-    animation: road-scroll 0.6s linear infinite;
-  }
-  @keyframes road-scroll{
-    from{ background-position-y: 0; }
-    to{ background-position-y: 52px; }
-  }
-  .road-car{
-    position:absolute; bottom:14px; left:50%;
-    height:calc(100% - 20px);
-    max-width:min(320px, 84vw);
-    display:flex; justify-content:center;
-    transform: translateX(-50%);
-    filter: drop-shadow(0 18px 20px rgba(0,0,0,0.5));
-    animation: road-bounce 0.5s ease-in-out infinite;
-    z-index:3;
-  }
-  .road-car img{ height:100%; width:auto; max-width:100%; object-fit:contain; display:block; border-radius:14px; }
-  @keyframes road-bounce{
-    0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
-    50% { transform: translateX(-50%) translateY(-4px) rotate(-0.6deg); }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .road-lines, .road-car{ animation: none; }
-  }
 
   @keyframes pulse-fade{0%,100%{opacity:.55;}50%{opacity:1;}}
 
@@ -318,47 +221,9 @@ function imgFallback(img){
   h1.display{font-size:44px; margin:14px 0 6px;}
   .sub{color:var(--dim); font-size:15px; max-width:320px; margin:0 auto; line-height:1.5; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);}
 
-  .host-frame{
-    width:132px; height:132px; border-radius:50%;
-    margin:0 auto 18px;
-    background:conic-gradient(from 180deg, var(--gold), var(--rose), var(--magenta), var(--gold));
-    padding:3px;
-    box-shadow:0 0 40px rgba(217,79,140,.45);
-  }
-  .host-frame-inner{
-    width:100%; height:100%; border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #5a2360, #2a0e3f 75%);
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:52px; color:var(--mist);
-  }
-
   /* ---------- title splash ---------- */
-  .title-kicker{
-    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.32em; text-transform:uppercase;
-    color:var(--dim); opacity:0; animation:title-fade-in .9s ease forwards .15s;
-  }
-  .title-main{
-    font-size:15vw; max-font-size:64px; line-height:.98; margin:14px 0 10px;
-    letter-spacing:.02em;
-    background:linear-gradient(120deg, var(--gold), #ffdf94 45%, var(--rose));
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    opacity:0; transform:translateY(10px); animation:title-fade-in 1s ease forwards .45s;
-  }
-  .title-sub{
-    font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.4em; text-transform:uppercase;
-    color:var(--mist); opacity:0; animation:title-fade-in .9s ease forwards .85s;
-  }
-  .title-tap{
-    margin-top:38px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px;
-    color:var(--dim); opacity:0; animation:title-fade-in 1s ease forwards 1.6s, pulse-fade 1.8s ease-in-out infinite 1.6s;
-  }
-  @keyframes title-fade-in{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
 
   /* Staggered float-up for the welcome elements */
-  .stagger-1 { opacity: 0; animation: float-up-fade 0.8s ease forwards 0.1s; }
-  .stagger-2 { opacity: 0; animation: float-up-fade 0.8s ease forwards 0.2s; }
-  .stagger-3 { opacity: 0; animation: float-up-fade 0.8s ease forwards 0.3s; }
-  .stagger-4 { opacity: 0; animation: float-up-fade 0.8s ease forwards 0.4s; }
 
   @keyframes float-up-fade {
     from { opacity: 0; transform: translateY(20px); }
@@ -366,48 +231,8 @@ function imgFallback(img){
   }
 
   /* ---------- Sasha's greeting bubble ---------- */
-  .greeting-bubble{
-    position:relative; margin-top:16px; padding:20px 22px; max-width:320px;
-    border-radius:20px 20px 20px 6px; text-align:left;
-    background: rgba(30, 15, 45, 0.55);
-    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
-    border-right: 1px solid rgba(255, 255, 255, 0.02);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-  }
-  .greeting-bubble p{
-    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; line-height:1.55;
-    color:var(--mist); margin:0 0 10px;
-  }
-  .greeting-bubble p:last-child{margin-bottom:0;}
 
   /* Sasha's intro on the welcome screen: portrait + chat bubble */
-  .host-intro{
-    display:flex; align-items:flex-end; gap:12px;
-    width:100%; max-width:350px; margin:0 0 20px; text-align:left;
-  }
-  .host-portrait{
-    width:56px; height:56px; flex-shrink:0;
-    border-radius:50%; object-fit:cover;
-    border:2px solid var(--gold);
-    background:#2a0e3f;
-    box-shadow:0 4px 16px rgba(242,193,78,.35);
-  }
-  .host-bubble{
-    flex:1 1 auto; min-width:0;
-    padding:14px 16px;
-    border-radius:20px 20px 20px 6px;
-    background:linear-gradient(160deg, rgba(56,20,86,.94), rgba(28,13,44,.94));
-    border:1px solid rgba(244,233,255,.16);
-    box-shadow:0 8px 18px rgba(0,0,0,.35);
-  }
-  .host-bubble p{
-    margin:0;
-    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500;
-    font-size:17px; line-height:1.42; color:var(--mist);
-  }
 
   /* Title: top-left, two lines (keeps it away from the moon) */
   h1.display.welcome-title{
@@ -421,13 +246,7 @@ function imgFallback(img){
 
   /* Everything under the title: one step at a time, centred in the space
      between the title and the road */
-  .welcome-form{
-    width:100%; margin:auto 0;
-    display:flex; flex-direction:column; align-items:center;
-    padding-top:20px;
-  }
-  .welcome-form .field{ max-width:350px; margin-top:0; }
-  .welcome-form .btn{ width:100%; max-width:350px; margin-top:20px; }
+
   .step-in{ animation:float-up-fade .45s ease both; }
   .link-btn{
     margin-top:14px; background:none; border:none; padding:6px 10px; cursor:pointer;
@@ -443,18 +262,6 @@ function imgFallback(img){
   .field input.nudge{ border-color:var(--rose); }
 
   /* Short phones: tighten things so more of the form is visible */
-  @media (max-height:700px){
-    .welcome-content{ padding-top:26px; }
-    .welcome-form{ padding-top:14px; }
-    .host-intro{ margin-bottom:16px; }
-    .host-portrait{ width:48px; height:48px; }
-    .host-bubble{ padding:12px 14px; }
-    .host-bubble p{ font-size:16px; }
-  }
-  .greeting-sign{
-    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.15em; text-transform:uppercase;
-    color:var(--gold); margin-top:2px;
-  }
 
   .btn{
     font-family:'Jost',sans-serif; font-weight:500; font-size:14.5px; letter-spacing:.03em;
@@ -492,19 +299,6 @@ function imgFallback(img){
   }
 
   /* Lighter, quieter toggle for the road-side game — a nudge, not a CTA */
-  .copilot-btn{
-    font-family:'Jost',sans-serif; font-weight:500; font-size:12.5px; letter-spacing:.02em;
-    color:var(--mist); background:rgba(244,233,255,0.07);
-    border:1px solid rgba(244,233,255,.22); border-radius:999px;
-    padding:9px 18px;
-    display:inline-flex; align-items:center; gap:7px;
-    cursor:pointer;
-    box-shadow:none;
-    transition:background .25s ease, border-color .25s ease, transform .25s ease;
-  }
-  .copilot-btn svg{ opacity:.8; flex-shrink:0; }
-  .copilot-btn:hover{ background:rgba(244,233,255,0.12); border-color:rgba(244,233,255,.35); }
-  .copilot-btn:active{ transform:scale(.97); }
 
   .field{
     width:100%; max-width:320px; text-align:left; margin-top:16px;
@@ -548,10 +342,6 @@ function imgFallback(img){
     position:absolute; left:13px; top:50%; transform:translateY(-50%);
     font-size:13px; color:var(--dim); opacity:.7; pointer-events:none;
   }
-  .pronoun-hint{
-    font-family:'Space Mono',monospace; font-size:9.5px; color:var(--dim); opacity:.55;
-    margin-top:5px; letter-spacing:.03em; text-align:left;
-  }
 
   /* ==========================================================
      OPENING CINEMATIC: envelope → seal break → unfolding letter
@@ -571,51 +361,12 @@ function imgFallback(img){
   #screen-welcome .act.act-visible{ opacity:1; visibility:visible; pointer-events:auto; }
 
   /* ---------- ACT I: THE DELIVERY ---------- */
-  .envelope-wrap{
-    position:relative; width:min(340px, 88vw); aspect-ratio:720 / 292; margin:0 auto 30px;
-    animation:envelope-pulse 3.2s ease-in-out infinite;
-  }
-  @keyframes envelope-pulse{
-    0%,100%{ filter:drop-shadow(0 0 18px rgba(242,193,78,.25)); transform:scale(1); }
-    50%{ filter:drop-shadow(0 0 34px rgba(242,193,78,.45)); transform:scale(1.02); }
-  }
-  .envelope{ position:absolute; inset:0; transition:opacity .5s ease, transform .5s ease; }
-  .envelope-photo{
-    display:block; width:100%; height:100%; object-fit:contain;
-    filter:drop-shadow(0 14px 18px rgba(0,0,0,.5));
-    transition:transform .55s cubic-bezier(.5,-0.3,.4,1.3), opacity .45s ease .2s, filter .45s ease;
-  }
-  /* opening: the sealed envelope lifts, brightens and dissolves into the gold flash */
-  .envelope.is-breaking .envelope-photo{ transform:scale(1.08) rotate(-1.5deg); opacity:0; filter:brightness(1.3) drop-shadow(0 14px 18px rgba(0,0,0,.5)); }
 
-  .delivery-text{
-    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:19px; letter-spacing:.04em;
-    color:var(--mist); text-align:center; max-width:320px; line-height:1.5;
-    text-shadow:0 2px 12px rgba(0,0,0,.5);
-    opacity:0; animation:title-fade-in 1s ease forwards .3s;
-  }
-  .delivery-text .delivery-name{
-    display:block; margin-top:6px; color:#e0507a; font-style:normal; font-weight:400; letter-spacing:.01em;
-    font-family:'Pinyon Script','Great Vibes','Snell Roundhand','Apple Chancery',cursive;
-    font-size:56px; line-height:1.15; text-shadow:0 0 26px rgba(224,80,122,.4), 0 0 48px rgba(139,26,61,.25);
-  }
-  .seal-btn{
-    opacity:0; animation:title-fade-in 1s ease forwards 1s, pulse-fade 2.2s ease-in-out infinite 1s;
-    font-family:'Cormorant SC','Cormorant Garamond',serif; font-weight:600; font-size:15px; letter-spacing:.22em; text-transform:none;
-    padding:14px 32px; margin-top:34px;
-  }
+  .envelope{ position:absolute; inset:0; transition:opacity .5s ease, transform .5s ease; }
+  
+  /* opening: the sealed envelope lifts, brightens and dissolves into the gold flash */
 
   /* A brief warm flash that covers the transition from envelope to paper */
-  .gold-flash{
-    position:fixed; inset:0; z-index:50; background:radial-gradient(circle, #fff6dd 0%, var(--gold) 45%, transparent 75%);
-    opacity:0; pointer-events:none;
-  }
-  .gold-flash.is-flashing{ animation:gold-flash-burst .7s ease forwards; }
-  @keyframes gold-flash-burst{
-    0%{ opacity:0; }
-    35%{ opacity:.9; }
-    100%{ opacity:0; }
-  }
 
   /* ---------- ACTS II & III: THE PARCHMENT LETTER ---------- */
   .letter-scroll{
@@ -624,120 +375,20 @@ function imgFallback(img){
     overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
     padding:26px 6px 48px;
   }
-  .letter-paper{
-    --parch-hi:#fbf1de; --parch-mid:#f3e2bd; --parch-lo:#e7cd97;
-    --parch-shade:92,58,20; --parch-light:255,250,238; --parch-ink:#3a2410; --parch-ink-soft:rgba(58,36,16,.66);
-    position:relative; width:100%; min-height:420px;
-    flex-shrink:0; margin:auto 0;
-    border-radius:4px 14px 6px 16px / 10px 4px 14px 4px;
-    padding:38px 26px 40px;
-    background:
-      radial-gradient(circle at 0 0, rgba(var(--parch-light),.6) 0, transparent 60px),
-      radial-gradient(circle at 100% 100%, rgba(var(--parch-light),.5) 0, transparent 70px),
-      linear-gradient(90deg, transparent calc(50% - 8px), rgba(var(--parch-shade),.16) 50%, transparent calc(50% + 8px)),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .4  0 0 0 0 .2  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      linear-gradient(160deg, var(--parch-hi) 0%, var(--parch-mid) 55%, var(--parch-lo) 100%);
-    background-size:auto,auto,auto,160px 160px,auto;
-    box-shadow:0 24px 50px rgba(0,0,0,.55), 0 2px 0 rgba(255,255,255,.4) inset;
-    color:var(--parch-ink);
-    opacity:0; transform:translateY(18px) scale(.98);
-    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.3,1);
-  }
-  #screen-welcome .act-letter.act-visible .letter-paper{ opacity:1; transform:none; }
-  .letter-dogear{
-    position:absolute; right:0; bottom:0; width:30px; height:30px; z-index:2;
-    clip-path:polygon(100% 100%, 0 100%, 100% 0);
-    background:linear-gradient(315deg, var(--parch-hi) 0%, var(--parch-lo) 45%, #cbab6c 55%, #b5945a 100%);
-    filter:drop-shadow(-1px -1px 2px rgba(60,30,10,.35));
-  }
 
-  .letter-stage{ display:grid; }
-  .letter-stage > .letter-reading, .letter-stage > .letter-signature{ grid-area:1 / 1; }
-  .letter-reading{ display:flex; flex-direction:column; gap:16px;
-    transition:opacity .5s ease; }
-  .letter-reading.reading-hidden{ opacity:0; pointer-events:none; }
-  .letter-line{
-    font-family:'Pinyon Script','Great Vibes','Snell Roundhand','Apple Chancery',cursive; font-style:normal; font-weight:400;
-    font-size:29px; line-height:1.35; margin:0; text-align:left;
-    color:var(--parch-ink); opacity:0; transition:opacity .3s ease;
-  }
-  .letter-line.line-visible{ opacity:1; }
   /* Next button: appears once the letter has finished writing; the guest taps when ready */
-  .letter-next{ margin-top:10px; opacity:0; pointer-events:none; transition:opacity .5s ease; }
-  .letter-next.is-ready{ opacity:1; pointer-events:auto; }
-  .letter-sign-off{
-    align-self:flex-end; margin-top:8px;
-    font-family:'Pinyon Script','Great Vibes','Snell Roundhand','Apple Chancery',cursive;
-    font-size:31px; line-height:1.2; color:var(--parch-ink-soft);
-  }
+
   /* "Being written": every character fades in on its own delay (set from JS),
      like ink settling onto the page. Words stay together so lines wrap cleanly. */
-  .letter-reading .w{ display:inline-block; white-space:nowrap; }
-  .letter-reading .c{ opacity:0; filter:blur(3px); transition:opacity .6s ease, filter .6s ease; }
-  .letter-reading.is-writing .c{ opacity:1; filter:none; }
-  .letter-reading.skip-writing .c{ transition-delay:0s !important; transition-duration:.3s; }
-  @media (prefers-reduced-motion: reduce){
-    .letter-reading .c{ transition-delay:0s !important; transition-duration:.01ms; }
-  }
 
-  .letter-signature{
-    margin-top:0; padding-top:6px; border-top:none;
-    opacity:0; pointer-events:none;
-    transition:opacity .5s ease .15s;
-  }
-  .letter-signature.sig-visible{ opacity:1; pointer-events:auto; }
-  .signature-kicker{
-    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
-    color:var(--parch-ink-soft); margin-bottom:14px; text-align:left;
-  }
   /* Re-skin the shared host bubble, field & pronoun-chip atoms to sit as
      ink on paper instead of glass on a night sky, scoped to this screen only. */
-  #screen-welcome .letter-paper .host-intro{ max-width:none; margin-bottom:18px; }
-  #screen-welcome .letter-paper .host-portrait{ border-color:var(--parch-ink); box-shadow:none; }
-  #screen-welcome .letter-paper .host-bubble{
-    background:rgba(255,255,255,.35); border:1px solid rgba(var(--parch-shade),.25); box-shadow:none;
-  }
-  #screen-welcome .letter-paper .host-bubble p{ color:var(--parch-ink); }
-  #screen-welcome .letter-paper .field label{ color:var(--parch-ink-soft); }
 
   /* Force the wrapper to respect the paper's padding */
-  #screen-welcome .letter-paper .field {
-    max-width: 100%;
-    box-sizing: border-box;
-  }
 
   /* Kill the mobile expansion bug so the inputs stay perfectly inside the lines */
-  #screen-welcome .letter-paper .field input {
-    background:rgba(255,255,255,.55); border-color:rgba(var(--parch-shade),.3); color:var(--parch-ink);
-    box-sizing: border-box;
-    max-width: 100%;
-    min-width: 0;
-  }
-
-  #screen-welcome .letter-paper .pronoun-custom-wrap input {
-    box-sizing: border-box;
-    max-width: 100%;
-    min-width: 0;
-  }
-
-  #screen-welcome .letter-paper .field input::placeholder{ color:rgba(58,36,16,.4); }
-  #screen-welcome .letter-paper .field input:focus{ border-color:var(--parch-accent,#a02a5c); background:rgba(255,255,255,.75); }
-  #screen-welcome .letter-paper .pronoun-chip{ background:rgba(255,255,255,.5); border-color:rgba(var(--parch-shade),.3); color:var(--parch-ink-soft); }
-  #screen-welcome .letter-paper .pronoun-chip.selected{ box-shadow:0 4px 14px rgba(160,42,92,.3); }
-  #screen-welcome .letter-paper .pronoun-hint{ color:var(--parch-ink-soft); opacity:.8; }
-  #screen-welcome .letter-paper .link-btn{ color:var(--parch-ink-soft); }
 
   /* Ensure the button doesn't spill over either */
-  #screen-welcome .letter-paper .btn {
-    width:100%;
-    box-sizing: border-box;
-    max-width: 100%;
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .envelope-wrap{ animation:none; }
-    .letter-line, .letter-paper, .letter-signature{ transition-duration:.01ms; }
-  }
 
   /* ---------- MASTER LOUNGE & INTERNAL STATES ---------- */
   #screen-lounge{justify-content:flex-start; padding:0; overflow:hidden;}
@@ -766,29 +417,13 @@ function imgFallback(img){
 
   /* -- State 1: The Gathering (Roster & Game) -- */
   .lounge-content{position:relative; z-index:2; width:100%; display:flex; flex-direction:column; align-items:center; padding-bottom:50px; padding-left: 26px; padding-right: 26px;}
-  .lounge-count{font-family:'Cormorant Garamond',serif; font-size:56px; font-style:italic; margin:2px 0;}
+  
   /* --- GROUPED ROSTER UI --- */
   .roster {
     margin-top: 0; width: 100%;
     display: flex; flex-direction: column; gap: 12px;
   }
-  .pair-group {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 16px; padding: 14px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-  .pair-group-label {
-    font-family: 'Space Mono', monospace; font-size: 10px;
-    letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase;
-    margin-bottom: 12px; text-align: center; opacity: 0.9;
-  }
-  .pair-group-members {
-    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
-  }
-  .guest-card{
-    display:flex; flex-direction:column; align-items:center; gap:6px;
-    animation:pop-in .5s cubic-bezier(.2,1.4,.4,1) both;
-  }
+
   @keyframes pop-in{from{opacity:0; transform:scale(.5) translateY(10px);} to{opacity:1; transform:scale(1) translateY(0);}}
   .guest-avatar{
     width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center;
@@ -805,36 +440,11 @@ function imgFallback(img){
     50%{ box-shadow:0 0 18px 5px rgba(242,193,78,.9); }
   }
   .guest-name.is-me{ color:var(--gold); }
-  .you-tag{
-    font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.05em;
-    color:var(--gold); opacity:.85; text-transform:uppercase;
-  }
+  
   /* --- CLEAN LOUNGE DASHBOARD --- */
-  .lounge-header {
-    text-align: center; margin-bottom: 32px; padding: 24px 0; position: relative;
-  }
-  .lounge-header h1.display {
-    font-size: 38px; margin: 0 0 6px; letter-spacing: 0.12em; text-transform: uppercase;
-    background: linear-gradient(to bottom, #ffffff, #d1c5df);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    text-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
-  }
-  .lounge-header .eyebrow { color: var(--gold); letter-spacing: 0.3em; }
 
   /* ---------- Personal greeting, sits above the itinerary ---------- */
-  .personal-greeting{
-    width:100%; max-width:420px; text-align:left;
-    margin: 4px 0 18px;
-  }
-  .personal-greeting-text{
-    font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500;
-    font-size:23px; line-height:1.35; color:var(--mist);
-    text-shadow: 0 2px 16px rgba(217,79,140,0.35);
-  }
-  .personal-greeting-text .name{
-    font-style:normal; color:var(--gold);
-    text-shadow: 0 0 14px rgba(242,193,78,0.4);
-  }
+
   .dashboard-section, #activitiesSection {
     position: relative;
     width: 100%; max-width: 420px;
@@ -888,23 +498,8 @@ function imgFallback(img){
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     padding-bottom: 12px; margin-bottom: 16px;
   }
-  .guest-count {
-    font-family: 'Space Mono', monospace; font-size: 11px;
-    color: var(--gold); text-transform: uppercase;
-  }
-  .status-note {
-    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px;
-    color: var(--dim); text-align: right; line-height: 1.1;
-  }
 
   /* --- TODAY'S ACTIVITIES --- */
-  .itinerary-actions {
-    display: flex; flex-direction: column; gap: 12px; align-items: stretch;
-  }
-  .btn-sm {
-    padding: 10px 20px; font-size: 13px; border-color: var(--gold); color: var(--gold);
-    box-shadow: 0 4px 15px rgba(242, 193, 78, 0.15); margin-top: 0;
-  }
 
   /* Adjustments for the new layout */
   .roster { margin-top: 0; }
@@ -927,10 +522,6 @@ function imgFallback(img){
     z-index: 1;
   }
 
-  .hub-section-label{
-    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
-    color:var(--dim); margin:30px 0 14px; text-align:center; width:100%;
-  }
   .hub-sections{
     width:100%; max-width:420px; margin:10px auto 6px;
     display:grid; grid-template-columns:1fr; gap:12px;
@@ -979,7 +570,7 @@ function imgFallback(img){
 
   /* --- DIEGETIC LOCKED STATE (Unlit Buildings) --- */
   .hub-card.locked { opacity: 0.9; cursor: pointer; background: transparent; border: none; box-shadow: none; filter: none; }
-  .hub-card-icon .icon-lock { display: none !important; }
+  
   /* If a stop has a real photo, the built-in icon stays out of the way
      (it only shows when there is no photo, or the photo failed to load) */
   .hub-card .hub-card-icon.has-photo .icon-normal,
@@ -1015,7 +606,7 @@ function imgFallback(img){
     border: 1px solid rgba(255, 255, 255, 0.15);
   }
   .hub-card-title{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; color:var(--mist);}
-  .hub-card-sub{font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.06em; color:var(--dim); margin-top:2px; text-transform:uppercase;}
+  
   .hub-card-desc{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:14px; font-weight:500; color:var(--dim); margin-top:4px; line-height:1.35; text-transform:none; letter-spacing:.01em;}
   .hub-card-lock-note{font-family:'Jost',sans-serif; font-style:normal; font-size:13px; font-weight:400; color:rgba(244, 233, 255, 0.5); margin-top:6px; line-height:1.35; display:none;}
   .hub-card.locked .hub-card-title { opacity: 0.6; }
@@ -1049,24 +640,6 @@ function imgFallback(img){
      stays sharp on retina screens. It's stretched to cover the window
      and centered, so keep the important part of the image centered too. */
   /* --- MIDNIGHT HIGHWAY --- */
-  .while-you-wait{
-    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em;
-    text-transform:uppercase; color:var(--dim); text-align:center; margin:34px 0 12px;
-  }
-  .distraction-collapse {
-    width: 100%;
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .distraction-collapse.open {
-    max-height: 800px; /* Enough room to safely fit the game and the full leaderboard */
-    opacity: 1;
-  }
 
   /* Small in-window "Play again" pill shown after a crash, instead of the
      dark overlay taking over — the roast/score itself now shows as a
@@ -1075,99 +648,22 @@ function imgFallback(img){
   /* --- FULLSCREEN LANDSCAPE MODE --- */
 
   /* ---------- ETHEREAL BUNNY HOP (Parallax & Silhouettes) ---------- */
-  .layer-back {
-    background-image: radial-gradient(circle at 50% 100%, #220e3a 0%, #220e3a 45%, transparent 46%);
-    background-size: 140px 100px; background-position: 0 bottom; opacity: 0.7; z-index: 1;
-  }
-  .layer-mid {
-    background-image: radial-gradient(circle at 50% 100%, #15291f 0%, #15291f 48%, transparent 49%);
-    background-size: 90px 70px; background-position: 0 bottom; z-index: 2; opacity: 0.9;
-  }
-  @keyframes wisp-pulse { from { transform: scale(0.9); } to { transform: scale(1.1); } }
+
   /* --- PINK CAR HIGHWAY OBSTACLES --- */
-  @keyframes ribbon-float {
-    0% { transform: scale(1) translate(0, 0) rotate(0deg); opacity: 1; }
-    100% { transform: scale(1.5) translate(-40px, 30px) rotate(-35deg); opacity: 0; }
-  }
 
   /* Aesthetic power-up (wire-rimmed glasses) */
-  @keyframes float-powerup {
-    0%,100%{transform:translateY(0) scale(1);}
-    50%{transform:translateY(-12px) scale(1.1);}
-  }
 
   /* Invincibility state: swap Sasha's sprite to her bunny-eared form */
-  @keyframes power-pulse {
-    from { filter: drop-shadow(0 10px 20px #00f0ff) drop-shadow(0 0 10px #f2c14e); }
-    to { filter: drop-shadow(0 10px 20px #00f0ff) drop-shadow(0 0 40px #f2c14e); }
-  }
 
   /* Milestone phase shift (dark academia speed-run) */
 
   /* -- State 2: The Garden (Match Reveal & Blossoms) -- */
-  
-  .glow-ring{
-    position:fixed; inset:0; pointer-events:none; z-index:5;
-    box-shadow: inset 0 0 0 0 transparent;
-    transition:box-shadow 1.5s ease;
-  }
-  
+
   .match-header {
     text-align: center; padding: 0 26px; margin-bottom: 20px;
     animation: pop-in 0.8s ease forwards;
   }
-  .partner-card{
-    margin: 16px auto 0; padding:20px 30px; border-radius:20px;
-    display: inline-block; transition:border-color .4s ease;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
-    border-right: 1px solid rgba(255, 255, 255, 0.02);
-    border-bottom: 2px solid rgba(244,233,255,.2);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-  }
-  .partner-name{font-family:'Cormorant Garamond',serif; font-size:32px; font-style:italic; margin-bottom: 8px;}
-  .color-chip{width:14px; height:14px; border-radius:50%; display:inline-block; margin-right:8px; vertical-align:middle;}
-  .moonglow{position:absolute; top:-50px; left:50%; transform:translateX(-50%); width:260px; height:260px; border-radius:50%;
-    background:radial-gradient(circle, rgba(255,225,190,.24), rgba(255,190,235,.1) 45%, rgba(244,233,255,0) 72%);
-    pointer-events:none; z-index:1; transition:all 3s ease;
-    animation: moon-breathe 8s ease-in-out infinite alternate;}
-  @keyframes moon-breathe {
-    from { opacity: 0.85; transform: translateX(-50%) scale(1); }
-    to { opacity: 1; transform: translateX(-50%) scale(1.05); }
-  }
-  @keyframes star-shoot {
-    0% { transform: rotate(-35deg) translateX(200px); opacity: 1; }
-    4% { transform: rotate(-35deg) translateX(-800px); opacity: 0; }
-    100% { opacity: 0; }
-  }
-  .ripple-effect {
-    position: absolute; 
-    border-radius: 50%; 
-    border: 2px solid rgba(255,255,255,0.7);
-    pointer-events: none; 
-    z-index: 100;
-    transform: translate(-50%, -50%);
-    animation: ripple-out 0.7s ease-out forwards;
-  }
-  @keyframes ripple-out {
-    0% { width: 0; height: 0; opacity: 1; border-width: 3px; }
-    100% { width: 160px; height: 160px; opacity: 0; border-width: 0px; }
-  }
-  .hill{
-    position:absolute; left:-15%; right:-15%; bottom:-20px; height:150px;
-    background-image:
-      radial-gradient(45% 85% at 20% 100%, #402060 0%, rgba(64,32,96,0) 76%),
-      radial-gradient(50% 90% at 55% 100%, #341955 0%, rgba(52,25,85,0) 78%),
-      radial-gradient(45% 85% at 88% 100%, #402060 0%, rgba(64,32,96,0) 76%),
-      radial-gradient(70% 30% at 50% 96%, rgba(255,200,240,.14) 0%, rgba(255,200,240,0) 78%);
-    filter:blur(2px);
-  }
-  @keyframes firefly-float{
-    0%,100%{transform:translate(0,0); opacity:.3;}
-    50%{transform:translate(8px,-14px); opacity:1;}
-  }
+
   .sparkle{
     position:absolute; width:6px; height:6px; pointer-events:none; z-index:2;
     background:radial-gradient(circle, #fff, currentColor 45%, transparent 72%);
@@ -1175,19 +671,7 @@ function imgFallback(img){
     animation:sparkle-twinkle ease-in-out infinite;
   }
   @keyframes sparkle-twinkle{0%,100%{opacity:0; transform:scale(.3) rotate(0deg);} 50%{opacity:1; transform:scale(1) rotate(45deg);}}
-  @keyframes mist-drift{0%,100%{transform:translateX(0);} 50%{transform:translateX(10%);}}
-  
-  .pollen{
-    position:absolute; top:8px; left:50%; width:5px; height:5px; border-radius:50%;
-    background:currentColor; box-shadow:0 0 10px 3px currentColor;
-    opacity:0; pointer-events:none; z-index:3;
-    animation:pollen-rise 1.5s ease-out forwards;
-  }
-  @keyframes pollen-rise{
-    0%{opacity:0; transform:translate(-50%,0) scale(.4);}
-    18%{opacity:1;}
-    100%{opacity:0; transform:translate(calc(-50% + var(--dx,0px)), -68px) scale(1);}
-  }
+
   .spark{
     position:absolute; width:5px; height:5px; border-radius:50%;
     background:currentColor; box-shadow:0 0 14px 5px currentColor;
@@ -1198,22 +682,6 @@ function imgFallback(img){
     0%{opacity:0; transform:translate(0,0) scale(.5);}
     14%{opacity:.95;}
     100%{opacity:0; transform:translate(var(--sx,10px), calc(-1 * var(--sy,60px))) scale(.8);}
-  }
-  @keyframes petal-breathe{0%,100%{opacity:.82; filter:brightness(1);} 50%{opacity:1; filter:brightness(1.22);}}
-  @keyframes orbit-twinkle{
-    0%,100%{opacity:0; transform:translate(-50%,-50%) rotate(var(--a)) translateX(var(--r)) scale(.4);}
-    50%{opacity:1; transform:translate(-50%,-50%) rotate(calc(var(--a) + 25deg)) translateX(var(--r)) scale(1);}
-  }
-  .orchid-throat{
-    position:absolute; width:10px; height:10px; border-radius:50%; z-index:2;
-    background:radial-gradient(circle at 35% 30%,#fff,#ff9ee6 55%,#c078ff 90%);
-    box-shadow:0 0 12px 4px rgba(255,180,240,.7);
-  }
-  @keyframes bud-sway{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
-  @keyframes bloom-sway{0%,100%{transform:rotate(-1.5deg);}50%{transform:rotate(1.5deg);}}
-  @keyframes bioluminescence {
-    0% { filter: drop-shadow(0 0 8px currentColor) brightness(1); }
-    100% { filter: drop-shadow(0 0 20px currentColor) brightness(1.25); }
   }
 
   /* --- GARDEN UPGRADES (Dimming, Ethereal Sparks) --- */
@@ -1226,62 +694,19 @@ function imgFallback(img){
      roots read as "planted" rather than just floating on a fixed anchor. */
 
   /* The Flowers */
-  @keyframes petals-blow-away {
-    0% { transform: scale(1) rotate(0deg); opacity: 1; filter: blur(0); }
-    100% { transform: scale(1.8) translate(30px, -120px) rotate(45deg); opacity: 0; filter: blur(6px); }
-  }
 
   /* --- THE BOW: drop your own bow.png next to this file and it renders here --- */
 
   /* --- OLD SATIN BOW: retired, the vase artwork has its own bow painted in --- */
 
   /* Wings: wide satin flags that taper to a point at the knot, pinched at the waist */
-  .ribbon-loop {
-    position: absolute; top: -6px; width: 66px; height: 82px;
-    background: linear-gradient(135deg, #ff7086 0%, #e0334f 38%, #9c1730 72%, #6e0e1f 100%);
-  }
-  .ribbon-loop::after {
-    content: ''; position: absolute; top: 12%; width: 34%; height: 50%;
-    background: linear-gradient(160deg, rgba(255,255,255,0.55), rgba(255,255,255,0) 70%);
-    filter: blur(1.5px); pointer-events: none;
-  }
-  .ribbon-loop.left {
-    left: -40px; transform: rotate(-6deg);
-    clip-path: polygon(100% 48%, 78% 36%, 42% 0%, 0% 6%, 0% 94%, 42% 100%, 78% 64%);
-  }
-  .ribbon-loop.left::after { left: 40%; }
-  .ribbon-loop.right {
-    right: -40px; transform: rotate(6deg);
-    clip-path: polygon(0% 48%, 22% 36%, 58% 0%, 100% 6%, 100% 94%, 58% 100%, 22% 64%);
-  }
-  .ribbon-loop.right::after { left: 26%; }
 
   /* Center knot, wrapped tight over the wing points */
-  .ribbon-knot {
-    position: absolute; top: 32px; left: 30px; width: 30px; height: 26px;
-    background: linear-gradient(160deg, #f0475f, #d92e49 45%, #8f1428 100%);
-    border-radius: 6px; z-index: 10;
-    box-shadow: inset 0 3px 6px rgba(255,255,255,0.35), inset 0 -4px 8px rgba(0,0,0,0.4), 0 4px 15px rgba(0,0,0,0.5);
-  }
 
   /* Long tails, tapering to a single sharp point like real satin ribbon */
-  .ribbon-tail {
-    position: absolute; top: 48px; width: 26px; height: 92px;
-    background: linear-gradient(160deg, #f0475f 0%, #c92844 45%, #6e0e1f 100%);
-    clip-path: polygon(18% 0%, 82% 0%, 55% 100%, 45% 100%);
-    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
-    z-index: 5;
-  }
-  .ribbon-tail.left { left: 6px; transform: rotate(14deg); }
-  .ribbon-tail.right { right: 6px; transform: rotate(-14deg); }
 
   /* The End Message */
-  @keyframes soul-flight {
-    0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
-    20% { opacity: 1; transform: translate(calc(var(--tx) * 0.2), calc(var(--ty) * 0.1 - 40px)) scale(1.5); }
-    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
-  }
-  @keyframes panel-breathe{ from{opacity:.45;} to{opacity:1;} }
+
   /* Tappable idiom/slang words inside a question, with a Ukrainian gloss
      that drops into #translationChip on tap instead of cluttering the
      question itself. */
@@ -1365,11 +790,7 @@ function imgFallback(img){
   .back-btn:hover{background:rgba(18,8,33,.75);}
 
   /* ---------- host dashboard (inline controls on the main screen) ---------- */
-  .host-inline-controls {
-    display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.3); border: 1px solid var(--gold); border-radius: 12px;
-    padding: 12px; margin-top: -6px; margin-bottom: 6px;
-  }
+  
   .host-inline-btn {
     background: rgba(255,255,255,0.1); border: 1px solid rgba(244,233,255,0.25);
     color: var(--mist); padding: 8px 14px; border-radius: 6px; font-size: 12px;
@@ -1385,11 +806,7 @@ function imgFallback(img){
     font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--gold); text-align: center; margin-bottom: 10px;
   }
-  .host-map-deck-row { margin-bottom: 10px; }
-  .host-map-deck-row:last-child { margin-bottom: 0; }
-  .host-map-deck-label {
-    display: block; font-family: 'Jost', sans-serif; font-size: 12px; color: var(--dim); margin-bottom: 4px;
-  }
+
   /* ---------- host: run-of-show cards (one per stop, in route order) ---------- */
   .hs-card{
     position:relative; padding:12px; margin-bottom:10px; border-radius:14px;
@@ -1515,6 +932,8 @@ function imgFallback(img){
     border-left-color: var(--gold);
   }
 
+  .match-check{ flex:none; width:26px; height:26px; margin-right:10px; padding:0; border-radius:8px; border:2px solid rgba(242,193,78,.6); background:transparent; color:#2a0a10; font:700 16px/1 'Jost',sans-serif; display:grid; place-items:center; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .match-check.on{ background:var(--gold,#f2c14e); border-color:var(--gold,#f2c14e); }
   .host-row .guest-avatar {
     width: 42px; height: 42px;
     background: rgba(0,0,0,0.3) !important;
@@ -1617,6 +1036,9 @@ function imgFallback(img){
   }
   .toast-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:7px; padding-bottom:7px; border-bottom:1px solid rgba(119,25,39,.18); }
   .toast-time{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:14px; color:rgba(119,25,39,.6); }
+  .toast-head .toast-time{ margin-left:auto; }
+  .toast-x{ flex:none; width:26px; height:26px; padding:0; margin:-2px -4px 0 4px; border:1.5px solid rgba(119,25,39,.55); border-radius:50%; background:transparent; color:#771927; font:400 18px/1 'Jost',sans-serif; display:grid; place-items:center; cursor:pointer; -webkit-tap-highlight-color:transparent; align-self:center; }
+  .toast-x:active{ background:rgba(119,25,39,.12); }
   .toast-title{ font-family:'Bodoni Moda','Playfair Display',serif; font-weight:700; text-transform:uppercase; letter-spacing:.16em; font-size:16px; color:#771927; }
   .toast-body{
     font-family:'Cormorant Garamond',serif; font-weight:600; font-size:20px; line-height:1.3; color:#4a0f1b;
@@ -1632,24 +1054,7 @@ function imgFallback(img){
   .imessage-toast.full-text .toast-body{
     display:block; -webkit-line-clamp:unset; overflow:visible;
   }
-  .host-section-label{
-    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
-    color:var(--dim); margin:30px 0 12px; text-align:center;
-  }
-  .aita-tally{display:none; flex-direction:column; gap:10px; align-items:center; width:100%; max-width:380px; margin:14px auto 0;}
-  .aita-tally-bar{width:100%; height:14px; border-radius:999px; overflow:hidden; display:flex; background:rgba(255,255,255,.08);}
-  .aita-tally-fill{height:100%; transition:width .3s ease; width:0;}
-  .aita-tally-red{background:#b31f47; box-shadow:0 0 10px rgba(179,31,71,.5);}
-  .aita-tally-green{background:#1b8c5e; box-shadow:0 0 10px rgba(27,140,94,.5);}
-  .aita-tally-counts{display:flex; justify-content:space-between; width:100%; font-family:'Space Mono',monospace; font-size:11px; color:var(--dim);}
-  .aita-picked{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; text-align:center; margin-top:8px; min-height:24px; color:var(--gold);}
-  
-  .aita-toggle-row{
-    display:flex; align-items:center; justify-content:space-between; gap:12px;
-    width:100%; max-width:380px; margin:0 auto 16px;
-    font-family:'Jost',sans-serif; font-size:14px; color:var(--mist);
-  }
-  
+
   .offline-badge{
     position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:50;
     font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.05em;
@@ -1658,199 +1063,30 @@ function imgFallback(img){
   }
 
   /* --- DYNAMIC SPOTLIGHT TOUR --- */
-  #tour-overlay { display: none; position: fixed; inset: 0; z-index: 100010; pointer-events: none; }
-  #tour-overlay.show { display: block; }
-  #tour-backdrop { position: fixed; inset: 0; background: transparent; pointer-events: none; }
-
-  #tour-spotlight {
-    position: fixed; pointer-events: none; border-radius: 14px;
-    /* The massive shadow that dims the background */
-    box-shadow: 0 0 0 9999px rgba(18,8,33,0.85);
-    outline: 2px solid var(--gold); outline-offset: 4px;
-    /* No transition here — position is driven every frame by JS while tracking. */
-  }
-
-  #tour-tooltip {
-    position: fixed; z-index: 100011; width: min(84vw, 320px);
-    background: rgba(30,15,45,0.95); backdrop-filter: blur(10px);
-    border: 1px solid rgba(244,233,255,0.2); border-radius: 16px;
-    padding: 18px; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-    /* No transition here — position is driven every frame by JS while tracking. */
-    pointer-events: auto;
-  }
-
-  #tour-tooltip .tt-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-  #tour-tooltip .tt-avatar {
-    width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
-    border: 2px solid var(--gold); box-shadow: 0 4px 15px rgba(242, 193, 78, 0.3);
-  }
-  #tour-tooltip .tt-step { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 4px; }
-  #tour-tooltip .tt-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--mist); line-height: 1.1; }
-  #tour-tooltip .tt-desc { font-family: 'Jost', sans-serif; font-size: 14px; color: #d1c5df; line-height: 1.5; margin-bottom: 16px; }
-
-  #tour-tooltip .tt-row { display: flex; align-items: center; justify-content: flex-end; }
-  #tour-next { background: var(--gold); color: var(--ink); border: none; border-radius: 20px; padding: 8px 18px; font-weight: 600; cursor: pointer; }
-
-  #tour-dots { display: flex; gap: 6px; margin-top: 12px; }
-  #tour-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.2); }
-  #tour-dots span.tour-dot-done { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
 
   /* --- ROUTE GUIDE (the "?" button): Elegant Timeline --- */
-  .route-guide-overlay {
-    display: none; position: fixed; inset: 0; z-index: 100050;
-    align-items: center; justify-content: center; padding: 16px;
-    background: rgba(18,8,33,0.75); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
-  }
-  .route-guide-overlay.show { display: flex; }
-
-  .route-guide-card {
-    width: min(92vw, 440px); max-height: min(86vh, 680px);
-    display: flex; flex-direction: column;
-    /* Deep, luxurious gradient to match the night sky */
-    background: linear-gradient(160deg, rgba(42,17,66,0.96), rgba(24,9,38,0.98));
-    border: 1px solid rgba(242, 193, 78, 0.25); border-radius: 20px;
-    padding: 24px 20px 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-  }
-  .route-guide-card .rg-head { text-align: center; margin-bottom: 20px; flex-shrink: 0; }
-  .route-guide-card .rg-eyebrow { font-family: 'Space Mono', monospace; font-size: 10.5px; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px; }
-  .route-guide-card .rg-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--mist); line-height: 1.1; }
-
-  .route-guide-card .rg-list {
-    position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto;
-    overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-    padding-bottom: 10px;
-  }
 
   /* The Golden Thread connecting the stops */
-  .route-guide-card .rg-list::before {
-    content: ''; position: absolute;
-    top: 24px; bottom: 40px; left: 14px; width: 1px;
-    background: linear-gradient(to bottom, transparent, rgba(242,193,78,0.4) 10%, rgba(242,193,78,0.4) 90%, transparent);
-    z-index: 0;
-  }
-
-  .rg-stop {
-    display: grid; grid-template-columns: 30px 64px 1fr; gap: 16px; align-items: start;
-    padding: 18px 0; position: relative; z-index: 1;
-  }
-  .rg-stop:first-child { padding-top: 0; }
-
-  .rg-number-col { display: flex; justify-content: center; padding-top: 18px; }
-  .rg-number-node {
-    width: 28px; height: 28px; border-radius: 50%;
-    background: var(--ink); border: 1px solid var(--gold);
-    color: var(--gold); font-family: 'Space Mono', monospace; font-size: 11px;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 10px rgba(242, 193, 78, 0.2); z-index: 2;
-  }
-
-  .rg-photo-col { display: flex; flex-direction: column; align-items: center; position: relative; }
-  .rg-photo {
-    position: relative; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    border: 1.5px solid rgba(244,233,255,0.2);
-    background: linear-gradient(160deg, var(--rose), var(--magenta) 60%, var(--twilight));
-    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
-  }
-  .rg-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-  .rg-text-col { padding-top: 4px; }
-  .rg-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--mist); line-height: 1.1; margin-bottom: 6px; }
-  .rg-desc { font-family: 'Jost', sans-serif; font-size: 13.5px; color: rgba(244, 233, 255, 0.65); line-height: 1.45; }
 
   /* Optional external link in the Route Guide: a tiny "?" badge on the
      stop's photo instead of a footnote in the copy. Tapping it opens the
      real-place link in a new tab; it's otherwise easy to miss/ignore. */
-  .rg-learn-badge {
-    position: absolute;
-    bottom: -2px; right: -2px; /* sits at the photo's bottom-right edge */
-    width: 18px; height: 18px;
-    border-radius: 50%;
-    background: var(--ink);
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-    text-decoration: none;
-    box-shadow: 0 0 6px rgba(242, 193, 78, 0.35);
-    z-index: 3;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .rg-learn-badge:active { transform: scale(0.88); box-shadow: 0 0 10px rgba(242, 193, 78, 0.6); }
-
-  .route-guide-card .rg-close {
-    flex-shrink: 0; margin-top: 20px; width: 100%;
-    background: var(--gold); color: var(--ink); border: none; border-radius: 20px;
-    padding: 12px 22px; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 14.5px;
-    cursor: pointer; box-shadow: 0 4px 15px rgba(242, 193, 78, 0.2); transition: transform 0.2s ease;
-  }
-  .route-guide-card .rg-close:active { transform: scale(0.97); }
-  .route-guide-card .rg-close:disabled { opacity: 0.4; cursor: default; box-shadow: none; transform: none; }
 
   /* First-time reveal animations */
-  .rg-stop.rg-reveal, .rg-break.rg-reveal { transition: opacity 0.9s ease, transform 0.9s ease; }
-  .rg-stop.rg-await, .rg-break.rg-await { opacity: 0; transform: translateY(14px); }
 
   /* "One more thing" break line */
-  .rg-break { display: flex; align-items: center; gap: 12px; margin: 16px 0 8px; position: relative; z-index: 1; }
-  .rg-break::before, .rg-break::after {
-    content: ''; flex: 1; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(242,193,78,0.4));
-  }
-  .rg-break::after { background: linear-gradient(270deg, transparent, rgba(242,193,78,0.4)); }
-  .rg-break span { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); opacity: 0.8; }
-  .rg-stop.rg-bonus { padding-top: 12px; }
 
   /* --- SASHA'S GAME STYLES --- */
-  @keyframes float-icon { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
 
   /* --- LEADERBOARD --- */
-  .lb-row {
-    display: flex; align-items: center; padding: 8px 12px;
-    background: rgba(255,255,255,0.05); border-radius: 12px;
-  }
-  .lb-rank { font-family: 'Space Mono', monospace; color: var(--dim); width: 24px; font-size: 12px; }
-  .lb-rank.rank-1 { color: var(--gold); font-size: 14px; font-weight: bold; }
-  .lb-name { flex: 1; font-weight: 500; font-size: 15px; color: var(--mist); }
-  .lb-score { font-family: 'Space Mono', monospace; color: var(--gold); }
-/* --- PARISIAN SKYLINE HORIZON --- */
-.paris-horizon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 240px;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
 
-.paris-skyline-img {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-  filter: drop-shadow(0 -4px 15px rgba(242, 193, 78, 0.15));
-}
+/* --- PARISIAN SKYLINE HORIZON --- */
 
 /* Warm, romantic city lights glow behind the buildings */
-.paris-city-glow {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 90px;
-  background: radial-gradient(ellipse at 50% 100%, rgba(242, 193, 78, 0.25) 0%, rgba(217, 79, 140, 0.12) 50%, transparent 80%);
-}
 
 /* --- ATMOSPHERIC PHASE TRANSITIONS --- */
 body { transition: background-color 2s ease; }
 .sky { transition: background 3s ease, opacity 3s ease; }
-.paris-city-glow { transition: opacity 2s ease, background 2s ease; }
 
 /* Phase: Garden (Deep Violet) */
 
@@ -1858,7 +1094,7 @@ body { transition: background-color 2s ease; }
 body[data-phase="aita"] .sky {
   background: linear-gradient(200deg, #0a0311 0%, #120821 25%, #230c33 60%, #4a1949 100%);
 }
-body[data-phase="aita"] .paris-city-glow { opacity: 0.5; }
+
 body[data-phase="aita"] .stardust-mote { animation-duration: 40s !important; }
 
 /* Phase: Closer (Pre-Dawn Blush) */
@@ -1867,236 +1103,24 @@ body[data-phase="closer"] .sky {
 }
 
 /* --- TYPEWRITER CURSOR --- */
-#tour-desc.typing::after {
-  content: '|';
-  color: var(--gold);
-  opacity: 1;
-  animation: cursor-blink 0.8s infinite;
-  margin-left: 2px;
-  display: inline-block;
-}
-@keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
+
 /* --- PAST EVENTS / MEMORY LANE: A POSTCARD FROM THE PLACE --- */
-.memory-lane-card {
-  position: relative;
-  width: 100%;
-  max-width: 340px;
-  margin: 36px auto 20px;
-  padding: 0 0 4px;
-  border-radius: 16px;
-  background:
-    linear-gradient(160deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.01) 100%),
-    linear-gradient(200deg, #341251 0%, #4a1a49 100%);
-  border: 1px solid rgba(242, 193, 78, 0.35);
-  cursor: pointer;
-  overflow: visible;
-  box-shadow:
-    0 22px 45px rgba(0,0,0,0.45),
-    0 0 0 6px rgba(5,2,10,0.5),
-    inset 0 0 0 1px rgba(255,255,255,0.06);
-  transform: rotate(-1.6deg);
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease, border-color 0.5s ease;
-  text-align: left;
-}
-.memory-lane-card:hover {
-  transform: rotate(0deg) translateY(-5px) scale(1.015);
-  border-color: rgba(242, 193, 78, 0.6);
-  box-shadow:
-    0 32px 60px rgba(0,0,0,0.55),
-    0 0 0 6px rgba(5,2,10,0.5),
-    0 0 34px rgba(242, 193, 78, 0.18);
-}
-.memory-lane-card:active { transform: rotate(0deg) scale(0.985); }
 
 /* The framed "window" onto the place — your photo lives here */
-.postcard-frame {
-  position: relative;
-  margin: 12px 12px 0;
-  border-radius: 11px;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border: 1px solid rgba(242, 193, 78, 0.5);
-  box-shadow: inset 0 0 0 4px rgba(5,2,10,0.55), inset 0 0 34px rgba(0,0,0,0.55);
-  background: linear-gradient(160deg, #3a1550, #160726);
-}
-.postcard-photo {
-  width: 100%; height: 100%;
-  object-fit: cover; display: block;
-  filter: saturate(0.92) contrast(1.02) sepia(0.08);
-}
-.postcard-photo-vignette {
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(120% 100% at 50% 30%, transparent 45%, rgba(5,2,10,0.55) 100%),
-    linear-gradient(to top, rgba(5,2,10,0.7) 0%, transparent 48%);
-  pointer-events: none;
-}
+
 /* Holographic sheen sweeping across the photo, like light through a windshield */
-.memory-glass-sheen {
-  position: absolute; top: 0; left: -150%;
-  width: 100%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), rgba(220, 180, 255, 0.18), transparent);
-  transform: skewX(-20deg);
-  animation: memory-sweep 8s infinite cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-  z-index: 2;
-}
-@keyframes memory-sweep {
-  0%, 75% { left: -150%; }
-  100% { left: 200%; }
-}
+
 /* Viewfinder-style corner brackets, like a little frame around the destination */
-.postcard-corner { position: absolute; width: 18px; height: 18px; border-color: var(--gold); opacity: 0.85; pointer-events: none; }
-.postcard-corner.tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; border-radius: 4px 0 0 0; }
-.postcard-corner.tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; border-radius: 0 4px 0 0; }
-.postcard-corner.bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; border-radius: 0 0 0 4px; }
-.postcard-corner.br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; border-radius: 0 0 4px 0; }
 
 /* Wax-seal postmark stamped onto the corner of the photo */
-.postcard-postmark {
-  position: absolute; top: -14px; right: 16px; z-index: 3;
-  width: 56px; height: 56px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffe6a8, var(--gold) 55%, #b9862c 100%);
-  border: 2px dashed rgba(5,2,10,0.55);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  transform: rotate(-11deg);
-  box-shadow: 0 8px 18px rgba(0,0,0,0.45), 0 0 0 4px rgba(5,2,10,0.35);
-}
-.postcard-postmark .pm-star { font-size: 13px; color: #2c1804; line-height: 1; animation: pulse-fade 3s ease-in-out infinite; }
-.postcard-postmark .pm-label {
-  font-family: 'Space Mono', monospace; font-size: 6.5px; font-weight: 700;
-  color: #2c1804; letter-spacing: 0.08em; margin-top: 2px;
-}
 
 /* Torn ticket tag resting on the seam between photo and caption */
-.postcard-tag {
-  position: relative; z-index: 2;
-  margin: -13px 20px 0;
-  background: var(--mist); color: #2c1440;
-  padding: 7px 14px 7px 22px; border-radius: 3px;
-  font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
-  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  width: fit-content; max-width: calc(100% - 40px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.35);
-}
-.postcard-tag::before {
-  content: ''; position: absolute; left: 7px; top: 50%; transform: translateY(-50%);
-  width: 6px; height: 6px; border-radius: 50%;
-  background: #2a0e3f; box-shadow: 0 0 0 2px var(--mist);
-}
 
-.memory-lane-text { position: relative; }
-.postcard-caption { padding: 22px; position: relative; }
-.postcard-caption::before {
-  content: ''; position: absolute; top: 0; left: 22px; right: 22px; height: 0;
-  border-top: 1px dashed rgba(244, 233, 255, 0.16);
-}
-.memory-date, .postcard-title-row { display: flex; align-items: center; gap: 8px; }
-.memory-lane-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 25px;
-  color: var(--mist);
-  margin: 6px 0 6px;
-  text-shadow: 0 2px 10px rgba(255,255,255,0.15);
-}
-.memory-lane-desc {
-  font-family: 'Jost', sans-serif;
-  font-size: 13.5px;
-  color: rgba(244, 233, 255, 0.72);
-  line-height: 1.5;
-  margin-bottom: 14px;
-}
-.memory-lane-icon {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold);
-}
-.memory-lane-icon svg { transition: transform 0.3s ease; }
-.memory-lane-card:hover .memory-lane-icon svg { transform: translateX(4px); }
 /* --- THE BURNING QUESTION --- */
-.ember-line {
-  position: absolute;
-  bottom: 0; left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--gold), #ff4d5e);
-  width: 0%;
-  opacity: 0;
-  box-shadow: 0 0 15px #ff4d5e, 0 0 8px var(--gold);
-}
-@keyframes burn-across {
-  0% { width: 0%; }
-  100% { width: 100%; opacity: 0; }
-}
-@keyframes fade-to-ashes {
-  0% { opacity: 1; filter: blur(0); color: var(--mist); }
-  100% { opacity: 0; filter: blur(6px); color: rgba(244, 233, 255, 0.2); }
-}
 
 /* --- THE MINIMALIST ARCHIVE WRAPPER --- */
-.archive-footer-section {
-  width: 100%;
-  background: #000; /* Solid black strip for the archive/epilogue section */
-  padding: 10px 26px 40px;
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  z-index: 10;
-}
 
 /* --- SLEEK TOGGLE BUTTON --- */
-.archive-toggle-btn {
-  background: rgba(255, 255, 255, 0.05); /* Clean glass pill */
-  border: 1px solid rgba(244, 233, 255, 0.15);
-  border-radius: 30px;
-  color: var(--mist);
-  font-family: 'Jost', sans-serif;
-  font-size: 14.5px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  padding: 14px 28px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  outline: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-}
-
-.archive-toggle-btn .archive-toggle-chevron {
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.archive-toggle-btn.open .archive-toggle-chevron {
-  transform: rotate(180deg);
-}
-.archive-toggle-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--gold);
-  color: var(--gold);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 25px rgba(0,0,0,0.35), 0 0 15px rgba(242, 193, 78, 0.15);
-}
-
-.archive-content {
-  width: 100%; max-height: 0; opacity: 0;
-  overflow: hidden; display: flex; flex-direction: column; align-items: center;
-  transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
-  margin-top: 0;
-}
-.archive-content.open {
-  max-height: 1500px;
-  opacity: 1;
-  margin-top: 24px;
-}
 
 /* --- THE TIMELINE --- */
 .timeline-container {
@@ -2394,58 +1418,7 @@ body[data-phase="closer"] .sky {
 }
 
 /* --- EVENT FOOTER --- */
-.event-footer {
-  text-align: center;
-  margin-top: 70px;
-  width: 100%;
-}
 
-.footer-logo {
-  width: 44px;
-  height: auto;
-  margin: 0 auto 12px;
-  display: block;
-  opacity: 0.85;
-  filter: drop-shadow(0 0 10px rgba(242, 193, 78, 0.2));
-}
-
-.footer-credit {
-  font-family: 'Jost', sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.05em;
-  color: var(--dim);
-  opacity: 0.6;
-  margin-bottom: 24px;
-}
-
-.footer-message {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 20px;
-  color: var(--mist);
-  line-height: 1.4;
-  opacity: 0.8;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
-}
-
-.footer-instagram {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 20px;
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
-  text-decoration: none;
-  opacity: 0.85;
-  transition: opacity 0.2s ease;
-}
-
-.footer-instagram:hover {
-  opacity: 1;
-}
   /* --- MAGICAL CAR GATHERING --- */
   .magical-gathering-section {
     text-align: center;
@@ -2471,40 +1444,8 @@ body[data-phase="closer"] .sky {
   }
 
   /* The Car */
-  .gathering-car-wrap {
-    position: absolute;
-    bottom: 10px; left: 50%;
-    transform: translateX(-50%);
-    width: 220px; height: 120px;
-    display: flex; align-items: flex-end; justify-content: center;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6)) drop-shadow(0 0 20px rgba(242, 193, 78, 0.5));
-    animation: float-car 4s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 1;
-    will-change: transform;
-  }
 
-  .gathering-car-img {
-    max-width: 100%; max-height: 100%;
-    object-fit: contain;
-  }
-
-  .gathering-car-fallback {
-    font-size: 64px;
-    line-height: 1;
-  }
-
-  @keyframes float-car {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(-6px); }
-  }
-  
   /* Organic staggered floating */
-  
-  @keyframes float-orb {
-    0% { transform: translateY(0px); }
-    100% { transform: translateY(-8px); }
-  }
 
   .magical-gathering-section .guest-avatar {
     width: 56px; height: 56px; font-size: 26px; /* Bigger avatars */
@@ -2514,64 +1455,6 @@ body[data-phase="closer"] .sky {
   }
 
   /* --- GPS ROULETTE (WITH NAMES) --- */
-  .spin-container {
-    position: relative;
-    width: 100%; max-width: 340px;
-    height: 340px;
-    margin: 0 auto 20px;
-  }
-  .spin-circle {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-    border: 1px dashed rgba(242, 193, 78, 0.2);
-  }
-  .spin-avatar {
-    position: absolute;
-    width: 48px; height: 48px;
-    margin: -24px; /* Offset by half to center perfectly */
-    border-radius: 50%;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(244,233,255,0.25);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-  }
-  .spin-name {
-    position: absolute;
-    top: 54px; left: 50%;
-    transform: translateX(-50%);
-    width: 90px;
-    text-align: center;
-    font-family: 'Space Mono', monospace;
-    font-size: 9px;
-    color: var(--dim);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    line-height: 1.1;
-    transition: color 0.3s ease;
-    white-space: normal;
-  }
-  .spin-pronouns {
-    display: block;
-    font-size: 7.5px;
-    color: var(--gold);
-    opacity: 0.7;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-  .spin-avatar.is-target {
-    border-color: var(--gold);
-    box-shadow: 0 0 20px rgba(242, 193, 78, 0.6);
-    animation: target-pulse 2s infinite;
-  }
-  .spin-avatar.is-target .spin-name { color: var(--gold); font-weight: bold; }
-  
-  @keyframes target-pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-  }
 
   /* --- AVATARIA CHARACTER STYLING --- */
   /* Strip backgrounds, borders, and circular clipping from all avatar containers */
@@ -2602,59 +1485,11 @@ body[data-phase="closer"] .sky {
   /* Tiny glowing 'live' indicator light next to the name */
 
   /* Adjust GPS Roulette to fit the standing sprites */
-  .spin-avatar {
-    width: 60px !important;
-    height: 80px !important;
-    margin: -40px -30px !important; /* Offset by half to center */
-  }
-  .spin-avatar.is-target .avatar-sprite {
-    filter: drop-shadow(0 0 15px rgba(242, 193, 78, 0.8));
-  }
-  .spin-name {
-    top: auto !important;
-    bottom: -15px !important;
-    background: rgba(18, 8, 33, 0.9);
-    padding: 4px;
-    border-radius: 6px;
-    border: 1px solid rgba(244, 233, 255, 0.2);
-    z-index: 2;
-  }
-  
-  /* The Needle with Hardware Acceleration */
-  .needle-wrapper {
-    position: absolute; top: 50%; left: 50%;
-    width: 44px; height: 88px;
-    margin-top: -44px; margin-left: -22px;
-    display: flex; align-items: center; justify-content: center;
-    transform: translateZ(0) rotate(0deg); 
-    transform-origin: center center;
-    transition: transform 3.5s cubic-bezier(0.2, 0.8, 0.1, 1);
-    will-change: transform;
-  }
-  .needle-svg { width: 100%; height: 100%; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); }
 
-  .spin-question-display {
-    min-height: 40px; text-align: center;
-    transition: opacity 0.4s ease; opacity: 0; padding: 0 20px;
-  }
-  .spin-question-display.show { opacity: 1; }
-  .spin-q-text { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--mist); }
-  .spin-q-text.is-victim { font-size: 26px; color: var(--gold); font-weight: 600; line-height: 1.2; }
-  .spin-q-text.is-audience { font-size: 16px; color: var(--dim); }
-  .spin-q-target-name { font-family: 'Space Mono', monospace; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; color: var(--gold); font-weight: 700; }
+  /* The Needle with Hardware Acceleration */
 
   /* --- ROULETTE COMPLETED STATE --- */
-  .spin-avatar.is-completed {
-    opacity: 0.3;
-    filter: grayscale(100%);
-    border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: none;
-    pointer-events: none;
-  }
-  .spin-avatar.is-completed .spin-name {
-    text-decoration: line-through;
-    color: rgba(250, 241, 234, 0.3);
-  }
+
   /* ==========================================================
      ITINERARY MAP VIEW OVERRIDE
      Reuses the existing .hub-sections / .hub-card selectors —
@@ -2734,19 +1569,7 @@ body[data-phase="closer"] .sky {
 
   /* 5a. The French translation under the primary name, so it stays
      readable for guests who don't speak French — same pill, no clutter. */
-  .hub-card-title-en {
-    display: block;
-    font-family: 'Cormorant Garamond', serif !important; /* elegant italic serif, clearly different from the Jost English name */
-    font-size: 11px;
-    font-style: italic !important;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--gold); /* soft gold so the two lines don't blur together */
-    opacity: 0.85;
-    margin-top: 3px;
-    padding-top: 3px;
-    border-top: 1px solid rgba(242, 193, 78, 0.18); /* hairline divider */
-  }
+  
   /* 5b. On the map, the "We're here" badge used to be a normal flex
      child stacked above the icon — so the moment it appeared, it pushed
      the icon/title down and the whole pin visibly jumped. Floating it as
@@ -3029,7 +1852,7 @@ body[data-phase="closer"] .sky {
      Avataria override at .tt-avatar, which forces flat/borderless sprites —
      this photo is meant to stay circular with the gold frame and glow. */
   .lore-card .lore-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--gold); box-shadow: 0 4px 15px rgba(242, 193, 78, 0.3); }
-  .lore-card .tt-step { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 4px; }
+  
   .lore-card .tt-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--mist); line-height: 1.1; }
   .lore-card .tt-desc { font-family: 'Jost', sans-serif; font-size: 14.5px; color: #d1c5df; line-height: 1.5; margin-bottom: 20px; }
   .lore-card .btn-close {
@@ -3063,30 +1886,8 @@ body[data-phase="closer"] .sky {
      road and its dashes in real screen pixels, so it's an even width everywhere. */
 
   /* --- MAGICAL LIVING MAP ANIMATIONS --- */
-  @keyframes map-star-twinkle {
-    0%, 100% { opacity: 0.2; transform: scale(0.8); }
-    50% { opacity: 1; transform: scale(1.2); }
-  }
-  @keyframes window-flicker {
-    0%, 10%, 100% { opacity: 0.85; }
-    5%, 8% { opacity: 0.4; } /* subtle candle/TV flicker */
-  }
-  @keyframes window-switch {
-    0%, 45% { fill: #f2c14e; opacity: 0.8; } /* lights ON */
-    50%, 100% { fill: #1c0e2c; opacity: 1; } /* lights OFF */
-  }
 
   /* 9. Sasha's car, parked next to Home */
-  .hub-home-car {
-    position: absolute;
-    top: 1%; left: 3%;
-    width: 78px;
-    z-index: 2;
-    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.55));
-    pointer-events: none;
-  }
-  .hub-home-car img { width: 100%; display: block; }
-  .hub-home-car .hub-home-car-fallback { font-size: 46px; text-align: center; display: none; }
 
   /* 10. New guests, queued beside the car (not stacked on top of Home) */
   .hub-waiting-guests {
@@ -3109,52 +1910,6 @@ body[data-phase="closer"] .sky {
     display: none;
   }
 
-  .hub-waiting-chip {
-    flex: 0 0 auto; /* Prevents the avatars from squishing as more people join */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    width: 38px;
-  }
-  .hub-waiting-avatar {
-    width: 26px; height: 26px;
-    border-radius: 50%;
-    background: rgba(242, 193, 78, 0.15);
-    border: 1px solid rgba(242, 193, 78, 0.5);
-    box-shadow: 0 0 8px rgba(242, 193, 78, 0.35);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px;
-    color: var(--mist);
-    overflow: hidden; /* keeps a broken/oversized avatar image from spilling out */
-    animation: hub-waiting-bob 3s ease-in-out infinite alternate;
-  }
-  .hub-waiting-avatar img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-  }
-  .hub-waiting-chip:nth-child(odd) .hub-waiting-avatar { animation-delay: -1.1s; }
-  .hub-waiting-chip:nth-child(3n) .hub-waiting-avatar { animation-delay: -2s; }
-  .hub-waiting-avatar.is-me { border-color: var(--rose); box-shadow: 0 0 10px rgba(217, 79, 140, 0.5); }
-  .hub-waiting-name {
-    font-family: 'Jost', sans-serif;
-    font-size: 8.5px;
-    line-height: 1.1;
-    color: var(--mist);
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 38px;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
-  }
-  .hub-waiting-name.is-me { color: var(--rose); font-weight: 600; }
-  @keyframes hub-waiting-bob {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(-4px); }
-  }
-
   /* Restored above the itinerary — the map queue avatars are too small to
      make out standing characters, so this full-size roster is the primary
      place to see everyone. */
@@ -3174,9 +1929,6 @@ body[data-phase="closer"] .sky {
   }
 
   /* Reduce the blur radius on the car shadow */
-  .gathering-car-img {
-    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.6)) !important;
-  }
 
   /* Fix the ugly black boxes behind the itinerary map pins */
   .hub-sections .hub-card {
@@ -3219,37 +1971,13 @@ body[data-phase="closer"] .sky {
      pops in — the generic .pop-in keyframe only animates scale/translateY,
      which overwrites the popup's centering transform for the animation's
      duration and shoves it off-screen. */
-  @keyframes pop-in-center {
-    from { opacity: 0; transform: translate(-50%, -50%) scale(0.5) translateY(10px); }
-    to { opacity: 1; transform: translate(-50%, -50%) scale(1) translateY(0); }
-  }
 
   /* ==========================================================
      PARTNER REVEAL: Sasha rises from the bottom edge of the screen
      and speaks the reveal in a bubble above his head.
      ========================================================== */
-  .partner-reveal { position: fixed; inset: 0; z-index: 99999; display: none; flex-direction: column; justify-content: flex-end; align-items: center; }
-  .pr-backdrop { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,4,20,0.6), rgba(10,4,20,0.9)); opacity: 0; transition: opacity 0.5s ease; }
-  .partner-reveal.show .pr-backdrop { opacity: 1; }
-  .pr-close { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 16px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(244,233,255,0.2); background: rgba(22,10,35,0.7); color: var(--mist); font-size: 15px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity 0.4s ease 0.9s; }
-  .partner-reveal.show .pr-close { opacity: 0.85; }
-  .pr-stage { box-sizing: border-box; position: relative; z-index: 2; width: 100%; max-width: 420px; padding: 0 18px; display: flex; flex-direction: column; align-items: center; }
-  .pr-bubble { box-sizing: border-box; position: relative; width: 100%; max-width: 340px; margin-bottom: 14px; padding: 18px 20px 12px; border-radius: 20px; text-align: center;
-    background: linear-gradient(160deg, rgba(56,20,86,0.97), rgba(28,13,44,0.97)); border: 1px solid rgba(244,233,255,0.16); box-shadow: 0 10px 28px rgba(0,0,0,0.5);
-    opacity: 0; transform: translateY(14px) scale(0.92); transform-origin: 50% 100%;
-    transition: opacity 0.45s ease 0.8s, transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.8s; }
-  .pr-bubble::after { content: ''; position: absolute; bottom: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; transform: rotate(45deg);
-    background: rgba(28,13,44,0.97); border-right: 1px solid rgba(244,233,255,0.16); border-bottom: 1px solid rgba(244,233,255,0.16); }
-  .partner-reveal.show .pr-bubble { opacity: 1; transform: none; }
-  .pr-eyebrow { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 17px; line-height: 1.35; color: var(--gold); margin-bottom: 10px; }
-  .pr-names { font-family: 'Playfair Display', 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; line-height: 1.3; color: var(--mist); margin-bottom: 12px; overflow-wrap: break-word; hyphens: auto; }
-  .pr-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 17px; line-height: 1.42; color: var(--mist); margin-bottom: 10px; }
-  .pr-dismiss { background: none; border: none; color: var(--dim); font-family: 'Jost', sans-serif; font-size: 10px; opacity: 0.6; cursor: pointer; padding: 4px; text-decoration: underline; display: block; margin: 0 auto; }
+
   /* flush with the bottom edge of the screen, rising from below it */
-  .pr-sasha { display: block; height: clamp(220px, 42vh, 440px); width: auto; max-width: 90vw; object-fit: contain; object-position: bottom center; margin: 0;
-    transform: translateY(105%); transition: transform 0.85s cubic-bezier(0.2, 1.1, 0.3, 1) 0.1s; filter: drop-shadow(0 0 22px rgba(10,4,20,0.7)); }
-  .partner-reveal.show .pr-sasha { transform: none; }
-  @media (prefers-reduced-motion: reduce) { .pr-sasha, .pr-bubble, .pr-backdrop, .pr-close { transition: none; } }
 
   /* ==========================================================
      THE ITINERARY AS A FOUND OBJECT: an unfolded tourist map.
@@ -3291,64 +2019,9 @@ body[data-phase="closer"] .sky {
   /* the dog-ear: flap (paper's back side) folded over the cut-away corner */
 
   /* printed ink instead of glowing light */
-  #activitiesSection .map-title {
-    color: #110C09 !important;
-    text-shadow: 0 1px 0 rgba(255,255,255,.35) !important;
-  }
-  #activitiesSection .map-title-accent { color: var(--paper-accent) !important; }
-  #activitiesSection .map-title img {
-    filter: brightness(0) !important; /* printed-ink silhouettes */
-    mix-blend-mode: multiply;
-  }
-  #activitiesSection .map-sub { color: var(--paper-ink) !important; text-shadow: none !important; }
-  #activitiesSection .map-credit-by,
-  #activitiesSection .map-credit-label { color: #110C09 !important; opacity: 1 !important; }
-  #activitiesSection .map-credit-sig { color: var(--paper-ink) !important; }
-  #activitiesSection .map-credit-link { color: var(--paper-accent) !important; opacity: 1 !important; }
-  #activitiesSection .footer-logo {
-    mix-blend-mode: multiply; filter: none !important; opacity: .9 !important;
-  }
 
   /* Archive box button: the box itself is the button */
   /* Archive Box Wake-Up Animation */
-  .archive-flash .archive-box-img {
-    animation: archive-flare 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-
-  @keyframes archive-flare {
-    0% {
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(242, 193, 78, 0.14));
-      transform: scale(1);
-    }
-    30% {
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 45px rgba(242, 193, 78, 1)) drop-shadow(0 0 25px rgba(217, 79, 140, 0.8));
-      transform: scale(1.06);
-    }
-    100% {
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(242, 193, 78, 0.14));
-      transform: scale(1);
-    }
-  }
-
-    .archive-box-btn {
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    margin: 18px auto 0; padding: 0; background: none; border: 0;
-    cursor: pointer; -webkit-tap-highlight-color: transparent;
-  }
-  .archive-box-img {
-    width: min(150px, 42vw); height: auto; display: block;
-    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(242, 193, 78, 0.14));
-    transition: transform 0.2s ease;
-  }
-  .archive-box-btn:active .archive-box-img { transform: scale(0.96) translateY(2px); }
-  .archive-box-title {
-    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 24px;
-    letter-spacing: 0.03em; color: var(--gold); margin-top: 6px; line-height: 1.1;
-  }
-  .archive-box-cap {
-    font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--gold); opacity: 0.85;
-  }
 
   /* the night map is the map's printed panel: neatline instead of a gold glow */
   #activitiesSection .hub-sections {
@@ -3358,49 +2031,19 @@ body[data-phase="closer"] .sky {
   }
 
   /* --- ALTERNATING FLOATING HEARTS: couple 1's hearts rise --- */
-  .ink-heart {
-    position: absolute;
-    color: var(--paper-accent, #a02a5c); /* Deep ruby ink color */
-    opacity: 0;
-    bottom: 100%; left: 50%;
-  }
-
-  .heart-1 { width: 7px; height: 7px; margin-left: -10px; }
-  .heart-2 { width: 5px; height: 5px; margin-left: 6px; animation-delay: 0.3s; }
-  .heart-3 { width: 9px; height: 9px; margin-left: -2px; animation-delay: 0.6s; }
 
   /* Couple 1's hearts: active during the first half of the shared 8s cycle */
-  .ink-heart-a { animation: float-heart-a 8s ease-in-out infinite; }
-  @keyframes float-heart-a {
-    0% { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
-    8% { opacity: 0.8; transform: translateY(-6px) scale(1) rotate(-10deg); }
-    38% { opacity: 0.8; }
-    48% { opacity: 0; transform: translateY(-28px) scale(1.1) rotate(15deg); }
-    50%, 100% { opacity: 0; }
-  }
 
   /* --- AMBIENT CANDLELIGHT GLOW --- */
   /* Casts a flickering, warm glow over the parchment, as if a candle is sitting just off-screen to the top right.
      A real element, not ::after, since #activitiesSection::before/::after are disabled above. */
 
-  @keyframes candle-flicker {
-    0%   { opacity: 0.8; }
-    25%  { opacity: 1; }
-    50%  { opacity: 0.65; }
-    75%  { opacity: 0.9; }
-    100% { opacity: 0.85; }
-  }
 .bf{ position:absolute; left:0; top:0; opacity:0; will-change:transform,opacity;
   filter:drop-shadow(0 0 4px rgba(255,236,170,.95)) drop-shadow(0 0 14px rgba(255,200,90,.5)); }   /* smooth turn-around when she changes direction */
 .bf svg{ width:100%; height:100%; display:block; overflow:visible; }
 /* slow, graceful wingbeat, seen from the side: the wings swing and narrow */
-@keyframes bf-swing{ from{ transform:rotate(-6deg) scaleX(1); } to{ transform:rotate(16deg) scaleX(.55); } }
+
 /* sparkle trail */
-@keyframes bf-spark{
-  0%{ opacity:0; transform:translate(0,0) scale(.4) rotate(0); }
-  15%{ opacity:.95; transform:translate(calc(var(--dx) * .15),calc(var(--dy) * .15)) scale(1) rotate(30deg); }
-  100%{ opacity:0; transform:translate(var(--dx),var(--dy)) scale(.3) rotate(120deg); }
-}
 
 /* ==========================================================
    CYBER-ETHEREAL / ABYSSAL OVERRIDE
@@ -3425,21 +2068,14 @@ body[data-phase="closer"] .sky {
   position: fixed; inset: 0; z-index: 30; pointer-events: none;
   background: repeating-linear-gradient(to bottom, rgba(216,246,255,0.03) 0px, rgba(216,246,255,0.03) 1px, transparent 1px, transparent 3px);
 }
-.paris-city-glow {
-  background: radial-gradient(ellipse at 50% 100%, rgba(15, 56, 255, 0.3) 0%, rgba(56, 189, 248, 0.1) 50%, transparent 80%) !important;
-}
+
 #activitiesSection {
   background: rgba(4, 12, 24, 0.72) !important;
   border: 1px solid rgba(216, 246, 255, 0.22) !important;
   border-radius: 4px !important;
   box-shadow: 0 0 40px rgba(15, 56, 255, 0.18), inset 0 0 24px rgba(56, 189, 248, 0.06) !important;
 }
-#activitiesSection .map-sub {
-  font-family: 'Cormorant Garamond', serif !important;
-  font-style: italic !important;
-  color: var(--mist) !important;
-  text-shadow: 0 0 14px rgba(56, 189, 248, 0.45) !important;
-}
+
 #activitiesSection .hub-sections {
   background:
     radial-gradient(circle at 50% 45%, rgba(15, 56, 255, 0.25) 0%, transparent 65%),
@@ -3467,29 +2103,12 @@ body[data-phase="closer"] .sky {
   border-radius: 2px !important;
   box-shadow: 0 0 16px rgba(216, 246, 255, 0.8) !important;
 }
-.letter-paper {
-  background: rgba(4, 12, 24, 0.88) !important;
-  border: 1px solid rgba(216, 246, 255, 0.25) !important;
-  border-radius: 4px !important;
-  color: var(--mist) !important;
-  box-shadow: 0 0 40px rgba(15, 56, 255, 0.25) !important;
-}
-.letter-dogear { display: none !important; }
-.letter-line {
-  font-family: 'Cormorant Garamond', serif !important;
-  font-style: italic !important;
-  font-size: 24px !important;
-  color: var(--mist) !important;
-  text-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
-}
-.gold-flash { background: radial-gradient(circle, #ffffff 0%, #38bdf8 45%, transparent 75%) !important; }
 
 /* ==========================================================
    WELCOME SCREEN (dark background + name terminal)
    ========================================================== */
 #screen-welcome{ padding:0 !important; overflow:hidden !important; background:#010309; z-index:60; text-align:left; }
 #screen-welcome.active{ animation:none !important; opacity:1 !important; transform:none !important; }
-
 
 /* ---------- Terminal ---------- */
 .term{ position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; justify-content:center; padding:36px 28px; max-width:520px; margin:0 auto; width:100%;
@@ -3516,7 +2135,7 @@ body[data-phase="closer"] .sky {
 .term .btn{ font-family:'Space Mono',monospace !important; font-size:12px !important; letter-spacing:.22em; text-transform:uppercase; background:transparent !important; color:#d8f6ff !important; border:1px solid rgba(216,246,255,.55) !important; border-radius:2px !important; box-shadow:0 0 18px rgba(56,189,248,.3) !important; padding:14px 22px !important; width:100%; }
 .term .btn:active{ background:rgba(216,246,255,.15) !important; }
 .term .link-btn{ font-family:'Space Mono',monospace !important; font-size:10px !important; letter-spacing:.18em; text-transform:uppercase; color:rgba(216,246,255,.55) !important; margin-top:14px; }
-.term .pronoun-hint{ font-family:'Space Mono',monospace; }
+
 @media (prefers-reduced-motion: reduce){ .term, .term-bg{ transition-duration:.01ms; } }
 
 /* ==========================================================
@@ -3595,7 +2214,6 @@ body[data-phase="closer"] .sky {
   #activitiesSection .hub-sections .hub-card.is-current{ box-shadow:none !important; animation:none !important; }
   #activitiesSection .hub-sections .hub-card .current-badge{ position:static !important; transform:none !important; margin:0; order:5; }
 
-
 /* ---------- STOP 2: pink theme + LEVEL MAP ---------- */
 #state-garden.stop-empty::before{ background:linear-gradient(170deg,#4a0f20 0%,#7a1f3a 42%,#b8456b 100%); }
 #state-garden .display{ color:#fff1f6 !important; }
@@ -3624,11 +2242,7 @@ body[data-phase="closer"] .sky {
 
 /* ---------- PAIRS BONES (Stop 2) ---------- */
 .pb-note{ text-align:center; color:var(--mist); font-size:13px; letter-spacing:.04em; margin:6px 0 14px; min-height:1.2em; }
-.pb-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:420px; margin:0 auto 22px; }
-.pb-card{ aspect-ratio:1/1; border-radius:16px; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.06);
-  color:var(--gold); font:italic 22px 'Cormorant Garamond',serif; cursor:pointer; transition:opacity .7s, transform .7s, box-shadow .3s; }
-.pb-card:active{ transform:scale(.94); }
-.pb-card.picked{ opacity:.12; transform:scale(.8); pointer-events:none; }
+
 .pb-panel{ max-width:420px; margin:0 auto; padding:20px; border-radius:18px; border:1px solid rgba(255,255,255,.2);
   background:rgba(18,8,33,.75); min-height:130px; transition:box-shadow .4s; }
 .pb-panel.flash{ box-shadow:0 0 28px var(--flash-color, rgba(242,193,78,.4)); }
@@ -3800,7 +2414,7 @@ body[data-phase="closer"] .sky {
     font-family:'Cormorant Garamond',serif; font-weight:700; font-size:9px; letter-spacing:.1em; text-transform:uppercase;
     line-height:1; white-space:nowrap; color:var(--g-ink,#faf1ea); pointer-events:none;
   }
-  .inbox-badge{ top:-6px !important; right:-6px !important; min-width:16px !important; height:16px !important; font-size:9px !important; padding:0 4px !important; }
+  
   /* ---- Rooms sheet: picture cards ---- */
   #roomsOverlay{ }
   .rooms-list{ overflow-y:auto; overscroll-behavior:contain; display:flex !important; flex-direction:column; gap:16px; width:100%; max-width:440px; margin:0 auto; padding:2px 2px 24px; }
@@ -3818,17 +2432,7 @@ body[data-phase="closer"] .sky {
   .room-name{ font-family:'Bodoni Moda','Playfair Display',serif; text-transform:uppercase; letter-spacing:-.02em; font-size:26px; line-height:1.05; }
   .room-sub{ font-family:'Cormorant Garamond',serif; font-size:18px; line-height:1.25; margin-top:3px; opacity:.9; }
   .room-card.locked .room-meta{ opacity:.7; }
-  .inbox-badge{
-    position:absolute; top:-5px; right:-5px; min-width:19px; height:19px; padding:0 5px; border-radius:10px; box-sizing:border-box;
-    display:grid; place-items:center; background:#1b0a0e; color:#faf1ea; border:2px solid var(--g-ink,#faf1ea);
-    font:700 10px/1 'Space Mono',monospace;
-  }
-  .inbox-badge[hidden]{ display:none; }
-  #inboxOverlay{
-    position:fixed; inset:0; z-index:100000; display:none; background:rgba(20,2,8,.62);
-    align-items:flex-end; justify-content:center;
-  }
-  #inboxOverlay.show{ display:flex; }
+
   .inbox-sheet{
     width:min(440px,100%); max-height:84vh; display:flex; flex-direction:column; box-sizing:border-box;
     background:var(--g-bg,#771927); color:var(--g-ink,#faf1ea); border:2px solid var(--g-ink,#faf1ea); border-bottom:0;
@@ -3837,14 +2441,7 @@ body[data-phase="closer"] .sky {
   .inbox-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
   .inbox-title{ margin:0; font-family:'Bodoni Moda','Playfair Display',serif; font-weight:400; text-transform:uppercase; letter-spacing:-.03em; font-size:30px; line-height:1; }
   .inbox-close{ width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:inherit; font-size:26px; line-height:1; cursor:pointer; }
-  .inbox-list{ overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:10px; padding:2px 6px 6px 8px; }
-  .inbox-msg{ background:#faf1ea; color:#4a0f1b; border-radius:6px; padding:10px 14px 12px; box-shadow:4px 4px 0 rgba(20,2,8,.45); position:relative; }
-  .inbox-msg.unread::before{ content:''; position:absolute; top:12px; left:-5px; width:10px; height:10px; border-radius:50%; background:#f2c14e; border:2px solid #1b0a0e; }
-  .inbox-msg-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:5px; padding-bottom:5px; border-bottom:1px solid rgba(119,25,39,.18); }
-  .inbox-from{ font-family:'Bodoni Moda','Playfair Display',serif; font-weight:700; text-transform:uppercase; letter-spacing:.16em; font-size:14px; color:#771927; }
-  .inbox-time{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:14px; color:rgba(119,25,39,.65); white-space:nowrap; }
-  .inbox-text{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:20px; line-height:1.3; overflow-wrap:anywhere; }
-  .inbox-empty{ font-family:'Cormorant Garamond',serif; font-size:20px; line-height:1.4; text-align:center; opacity:.85; padding:34px 10px 40px; }
+
   #activitiesSection{ display:none !important; }   /* the stop cards stay in the DOM (pins press them) but are hidden */
   #house{
     /* ---- EDIT THESE ---- */
@@ -3868,7 +2465,7 @@ body[data-phase="closer"] .sky {
   @media (min-width:600px){ #house{ --pin-size:28px; } }
   .house-scene img{ position:absolute; display:block; image-rendering:pixelated; user-select:none; -webkit-user-drag:none; pointer-events:none; }
   .house-scene .hs-layer{ left:0; width:100%; height:auto; }
-  .house-scene .hs-wallL{ filter:brightness(.8); }
+  
   .house-scene .hs-wallM{ filter:brightness(.9); }   /* extra wall that closes the gap under the top floor */
   .house-scene .hs-floorU{ filter:drop-shadow(0 14px 12px rgba(0,0,0,.35)); }
   .house-scene .hs-obj{ height:auto; }
@@ -3962,38 +2559,6 @@ body[data-phase="closer"] .sky {
      idiom/slang words in QUESTIONS. See renderQuestionHTML / the delegated
      click listener. -->
 <div class="translation-chip" id="translationChip"></div>
-
-<!-- ROUTE GUIDE: opened by the "?" button. A static list of every stop. -->
-<div id="route-guide" class="route-guide-overlay" role="dialog" aria-modal="true" aria-labelledby="route-guide-title" onclick="if(event.target===this) closeRouteGuide()">
-  <div class="route-guide-card">
-    <div class="rg-head">
-      <div class="rg-eyebrow">City of Love Tour</div>
-      <div class="rg-title" id="route-guide-title">The Itinerary</div>
-    </div>
-    <div class="rg-list" id="route-guide-list"></div>
-    <button type="button" class="rg-close" id="route-guide-close" onclick="closeRouteGuide()">Got it</button>
-  </div>
-</div>
-
-<!-- DYNAMIC SPOTLIGHT TOUR -->
-<div id="tour-overlay">
-  <div id="tour-backdrop" onclick="tourNext()"></div>
-  <div id="tour-spotlight"></div>
-  <div id="tour-tooltip">
-    <div class="tt-head">
-      <img id="tour-avatar" class="tt-avatar" src="sasha.png" alt="Sasha">
-      <div class="tt-bubble">
-        <div class="tt-step" id="tour-step-label"></div>
-        <div class="tt-title" id="tour-title"></div>
-      </div>
-    </div>
-    <div class="tt-desc" id="tour-desc"></div>
-    <div class="tt-row">
-      <button id="tour-next" onclick="tourNext()">Next</button>
-    </div>
-    <div id="tour-dots"></div>
-  </div>
-</div>
 
 <div class="sky" id="sky">
 
@@ -4089,7 +2654,7 @@ body[data-phase="closer"] .sky {
 
       <!-- HOST ONLY: Roster -->
       <div id="hostRosterContainer" class="dashboard-section" style="display:none; border-color: var(--gold);">
-        <div class="section-header"><div class="eyebrow" style="color:var(--gold);">Host Roster</div></div>
+        <div class="section-header"><div class="eyebrow" style="color:var(--gold);">Host Roster</div><div id="matchCount" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:.06em; opacity:.8; margin-top:6px;"></div></div>
         <div class="host-list" id="hostList" style="max-height: 200px; overflow-y: auto;"></div>
 
         <div class="msg-composer">
@@ -4103,7 +2668,6 @@ body[data-phase="closer"] .sky {
           </div>
         </div>
       </div>
-
 
 <!-- ================= HOME (isometric house hub) =================
      Built only from your art. Tapping a pin presses the matching hidden STOP card,
@@ -4141,11 +2705,6 @@ body[data-phase="closer"] .sky {
           <svg class="tl-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50,0 C56,3 62,6 62,12.5 C62,20 56,22 50,25 C44,28 38,31 38,37.5 C38,44 44,47 50,50 C56,53 62,56 62,62.5 C62,69 56,72 50,75 C44,78 38,81 38,87.5 C38,94 44,97 50,100"/></svg>
           <svg class="tl-heart" style="top:25%" viewBox="0 0 24 22" aria-hidden="true"><use href="#connectorHeartPath"/></svg><svg class="tl-heart" style="top:50%" viewBox="0 0 24 22" aria-hidden="true"><use href="#connectorHeartPath"/></svg><svg class="tl-heart" style="top:75%" viewBox="0 0 24 22" aria-hidden="true"><use href="#connectorHeartPath"/></svg>
 
-
-          
-
-          
-
                     <!-- Stop 0: Dauphine Square -->
           <div class="hub-card locked" id="hubCardRoulette">
             <div class="current-badge">TAP TO ENTER ›</div>
@@ -4175,7 +2734,6 @@ body[data-phase="closer"] .sky {
             </defs>
           </svg>
 
-
           <!-- Stop 1 -->
           <div class="hub-card locked" id="hubCardGarden">
             <div class="current-badge">TAP TO ENTER ›</div>
@@ -4187,7 +2745,6 @@ body[data-phase="closer"] .sky {
             </div>
           </div>
 
-
           <!-- Stop 2 -->
           <div class="hub-card locked" id="hubCardAita">
             <div class="current-badge">TAP TO ENTER ›</div>
@@ -4198,7 +2755,6 @@ body[data-phase="closer"] .sky {
               <div class="hub-card-lock-note">The laptop is not open yet.</div>
             </div>
           </div>
-
 
           <!-- Stop 3 -->
           <div class="hub-card locked" id="hubCardCloser">
@@ -4469,7 +3025,6 @@ body[data-phase="closer"] .sky {
     </div>
   </div>
 
-
 </div>
 
 <!-- AITA VERDICT CARD (Overlays everything when vote is cast) -->
@@ -4599,7 +3154,7 @@ document.querySelectorAll('.hub-card-photo').forEach(img => {
 });
 
 /* ---------- state & data ---------- */
-const AVATARS = ['✦','🏮','🌸','🌙','✧','🪻'];
+
 // Each question carries a "depth" tag (light / medium / heavy) so the
 // bouquet draw can be balanced instead of pure chance — see buildGarden().
 // A few prompts that assumed dating experience or being out now include
@@ -4690,16 +3245,6 @@ const QUESTIONS = [
   { q: "What is a communication habit that will instantly, irreversibly kill your interest in someone?", depth: 'light' }
 ];
 
-const CLUSTERS = [
-  ['#d94f8c','#f2c14e'],   /* rose - gold */
-  ['#c9a4ff','#f2c14e'],   /* amethyst - gold */
-  ['#d94f8c','#e8b4d8'],   /* rose - blush */
-  ['#f2c14e','#e8b4d8'],   /* gold - blush */
-  ['#c9a4ff','#d94f8c']    /* amethyst - rose */
-];
-
-function seeded(n){ const x = Math.sin(n*12.9898)*43758.5453; return x - Math.floor(x); }
-
 let me = JSON.parse(localStorage.getItem('fsc_guest') || 'null');
 // Migrate any previously-cached identity that still has an old <img> sprite
 // avatar (from before the emoji switch) to a fresh animal emoji, and migrate
@@ -4783,8 +3328,6 @@ if (window.visualViewport) {
   window.visualViewport.addEventListener('scroll', pinFixedBottomBars);
   pinFixedBottomBars();
 }
-
-
 
 (function(){
   const h=document.querySelector('#gate h1'); if(!h) return;
@@ -4969,7 +3512,6 @@ const PAW_SVG = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stro
     leaveGate();
   });
 })();
-
 
 /* ================= HOME (house hub) =================
    Positions are in "scene units": the house is 1440 wide x 2080 tall. */
@@ -5317,362 +3859,28 @@ function enterLounge(tourDelayMs){
 }
 
 /* --- DYNAMIC SPOTLIGHT TOUR --- */
-let tourIdx = 0;
-let tourQueued = false;
-let typeInterval;
-let isTyping = false;
-let isTourOnBonusStep = false;
 
 // The full stop-by-stop walkthrough now lives in the Route Guide ("?"
 // window), which shows the whole route at a glance. So the welcome tour
 // just points guests to that button instead
 // of replaying every stop in typewriter text.
-const TOUR_STEPS = [];
 
 // Per-stop copy for the Route Guide ("?") window only — no longer walked
 // through step-by-step in the welcome tour, but still the source of truth
 // for each stop's name/photo/description in that window.
-const ROUTE_STOPS = [
-  { selector: '#hubCardRoulette', title: 'STOP 1', desc: 'Coming soon.', url: 'https://www.parisinsidersguide.com/place-dauphine-paris.html' },
-  { selector: '#hubCardGarden', title: 'Box', desc: 'Coming soon.', url: 'https://jardin.senat.fr/en.html' },
-  { selector: '#hubCardAita', title: 'Laptop', desc: 'Coming soon.', url: 'https://www.hotelparisjadore.com/blog/en/visit-paris/palais-de-justice-of-paris-a-journey-through-its-history-and-architecture/' },
-  { selector: '#hubCardCloser', title: 'Lamp', desc: 'Coming soon.', url: 'https://parisjetaime.com/eng/pro/la-poste-paris-louvre-p2711' }
-];
-
-function startTour() {
-  tourIdx = 0;
-  isTourOnBonusStep = false;
-
-  document.getElementById('tour-overlay').classList.add('show');
-  document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map(() => '<span></span>').join('');
-  showTourStep();
-}
-
-function showTourStep(bonus) {
-  const step = TOUR_STEPS[tourIdx];
-  const target = document.querySelector(step.selector);
-  if (!target) { finishTour(); return; }
-
-  // Scroll the targeted element into the center of the screen
-  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-  // Step counter + progress dots only matter once there's more than one step.
-  const isMultiStep = TOUR_STEPS.length > 1;
-  document.getElementById('tour-step-label').textContent = isMultiStep ? `${tourIdx + 1} of ${TOUR_STEPS.length}` : '';
-  document.getElementById('tour-dots').style.display = isMultiStep ? '' : 'none';
-  if (isMultiStep) {
-    document.querySelectorAll('#tour-dots span').forEach((dot, i) => {
-      dot.classList.toggle('tour-dot-done', i <= tourIdx);
-    });
-  }
-
-  // Typewriter Setup
-  const titleEl = document.getElementById('tour-title');
-  const descEl = document.getElementById('tour-desc');
-  const nextBtn = document.getElementById('tour-next');
-  
-  if (typeInterval) clearInterval(typeInterval);
-  titleEl.textContent = '';
-  descEl.textContent = '';
-  isTyping = true;
-  nextBtn.textContent = 'Skip'; // Let impatient users skip the typing animation
-  descEl.classList.add('typing');
-  
-  let titleIdx = 0;
-  let descIdx = 0;
-  
-  // The Typing Engine (25ms per letter)
-  typeInterval = setInterval(() => {
-    if (titleIdx < step.title.length) {
-      titleEl.textContent += step.title.charAt(titleIdx);
-      titleIdx++;
-    } else if (descIdx < step.desc.length) {
-      descEl.textContent += step.desc.charAt(descIdx);
-      descIdx++;
-    } else {
-      // Finished typing
-      clearInterval(typeInterval);
-      isTyping = false;
-      descEl.classList.remove('typing');
-      nextBtn.textContent = (tourIdx === TOUR_STEPS.length - 1) ? 'Show me tonight\'s itinerary' : 'Next';
-    }
-  }, 25);
-
-  // Smooth Spotlight Tracking Loop (Follows the element while the page scrolls)
-  if (window.tourTrackRAF) cancelAnimationFrame(window.tourTrackRAF);
-
-  const spot = document.getElementById('tour-spotlight');
-  const tooltip = document.getElementById('tour-tooltip');
-
-  const updateSpotlight = () => {
-    const rect = target.getBoundingClientRect();
-    spot.style.top = (rect.top - step.pad) + 'px';
-    spot.style.left = (rect.left - step.pad) + 'px';
-    spot.style.width = (rect.width + step.pad * 2) + 'px';
-    spot.style.height = (rect.height + step.pad * 2) + 'px';
-
-    const spaceBelow = window.innerHeight - (rect.bottom + step.pad);
-    const top = spaceBelow > tooltip.offsetHeight + 20 ? rect.bottom + step.pad + 16 : Math.max(16, rect.top - step.pad - tooltip.offsetHeight - 16);
-    let left = rect.left + rect.width / 2 - tooltip.offsetWidth / 2;
-    left = Math.max(16, Math.min(left, window.innerWidth - tooltip.offsetWidth - 16));
-    tooltip.style.top = top + 'px';
-    tooltip.style.left = left + 'px';
-
-    window.tourTrackRAF = requestAnimationFrame(updateSpotlight);
-  };
-
-  updateSpotlight();
-}
-
-function tourNext() {
-  const isLastStep = tourIdx === TOUR_STEPS.length - 1;
-
-  // If the text is still typing, clicking the button just fast-forwards to the end
-  if (isTyping) {
-    clearInterval(typeInterval);
-    isTyping = false;
-    const step = TOUR_STEPS[tourIdx];
-    document.getElementById('tour-title').textContent = step.title;
-    document.getElementById('tour-desc').textContent = step.desc;
-    document.getElementById('tour-desc').classList.remove('typing');
-    document.getElementById('tour-next').textContent = isLastStep ? 'Show me tonight\'s itinerary' : 'Next';
-    return;
-  }
-
-  // More steps left: advance to the next one instead of finishing.
-  if (!isLastStep) {
-    tourIdx++;
-    showTourStep();
-    return;
-  }
-
-  // Last step: finishing it opens the (required) map.
-  finishTour();
-}
 
 // Ends the pointer tooltip and drops the guest straight into the map, which
 // they can't close until every stop has been revealed.
-function finishTour() {
-  endTour();
-  tourQueued = false;
-  openRouteGuide({ required: true });
-}
 
 /* --- ROUTE GUIDE (the "?" button) ---
    A static window listing every stop: photo with the name underneath on
    the left, the description on the right. Everything is pulled from
    ROUTE_STOPS and the hub cards themselves, so editing the copy or a
    stop's photo updates this window automatically. */
-let routeGuideLocked = false;   // true while the first-time reveal is still running
-let routeGuideRequired = false; // true when this open counts as "they've seen it"
-let routeGuideTimers = [];
-let routeGuideObserver = null; // fades in "one more thing" when it scrolls into view
+   // true while the first-time reveal is still running
+ // true when this open counts as "they've seen it"
 
-function openRouteGuide(opts) {
-  const required = !!(opts && opts.required);
-  routeGuideRequired = required;
-  routeGuideTimers.forEach(clearTimeout);
-  routeGuideTimers = [];
-  if (routeGuideObserver) { routeGuideObserver.disconnect(); routeGuideObserver = null; }
-
-  const list = document.getElementById('route-guide-list');
-  const closeBtn = document.getElementById('route-guide-close');
-  list.innerHTML = '';
-
-  const numberedStops = ROUTE_STOPS.filter(s => !s.bonus);
-  ROUTE_STOPS.forEach(step => {
-    const card = document.querySelector(step.selector);
-    if (!card) return;
-    const titleEl = card.querySelector('.hub-card-title');
-    const titleClone = titleEl ? titleEl.cloneNode(true) : null;
-    if (titleClone) { const sub = titleClone.querySelector('.hub-card-title-en'); if (sub) sub.remove(); }
-    const name = (titleClone ? titleClone.textContent.trim() : '') || step.title;
-    const photoEl = card.querySelector('.hub-card-photo');
-    // Same photo as the map pin: its current src first, then any remaining
-    // fallback names, so the itinerary finds a photo whenever the pin can.
-    const photoQueue = photoEl
-      ? [photoEl.getAttribute('src')].concat((photoEl.getAttribute('data-fallbacks') || '').split(',')).filter(Boolean)
-      : [];
-    const fallbackIcon = card.querySelector('.icon-normal');
-
-    const row = document.createElement('div');
-    row.className = 'rg-stop';
-    if (step.bonus) row.classList.add('rg-bonus');
-
-    // Number node: bonus stops get a star instead of the next number in sequence.
-    const numberCol = document.createElement('div');
-    numberCol.className = 'rg-number-col';
-    const numberNode = document.createElement('div');
-    numberNode.className = 'rg-number-node';
-    numberNode.textContent = step.bonus ? '★' : String(numberedStops.indexOf(step));
-    numberCol.appendChild(numberNode);
-
-    const photoCol = document.createElement('div');
-    photoCol.className = 'rg-photo-col';
-
-    const photo = document.createElement('div');
-    photo.className = 'rg-photo';
-    // The stop's own icon is only a fallback: it shows when there is no
-    // photo, or when the photo fails to load. A photo never gets an icon on top.
-    const addFallbackIcon = () => {
-      if (!fallbackIcon || photo.querySelector('svg')) return;
-      const svg = fallbackIcon.cloneNode(true);
-      svg.removeAttribute('class');
-      svg.setAttribute('width', '30');
-      svg.setAttribute('height', '30');
-      photo.appendChild(svg);
-    };
-    if (photoQueue.length) {
-      const img = new Image();
-      img.decoding = 'async';
-      img.alt = name;
-      img.onerror = () => {
-        const next = photoQueue.shift();
-        if (next) { img.src = next; }
-        else { img.remove(); addFallbackIcon(); }
-      };
-      img.src = photoQueue.shift();
-      photo.appendChild(img);
-    } else {
-      addFallbackIcon();
-    }
-    photoCol.appendChild(photo);
-
-    const textCol = document.createElement('div');
-    textCol.className = 'rg-text-col';
-
-    const nameEl = document.createElement('div');
-    nameEl.className = 'rg-name';
-    nameEl.textContent = name;
-
-    const desc = document.createElement('div');
-    desc.className = 'rg-desc';
-    desc.textContent = step.desc;
-
-    textCol.appendChild(nameEl);
-    textCol.appendChild(desc);
-
-    // If a URL is provided, add a tiny "?" badge on the photo — tap it to
-    // open the real-place link in a new tab. Kept off the description text
-    // so it doesn't clutter the copy.
-    if (step.url) {
-      const badge = document.createElement('a');
-      badge.className = 'rg-learn-badge';
-      badge.href = step.url;
-      badge.target = '_blank';
-      badge.rel = 'noopener noreferrer';
-      badge.textContent = '?';
-      badge.setAttribute('aria-label', `Learn about ${name}`);
-      badge.setAttribute('title', `Learn about ${name}`);
-      badge.onclick = (e) => e.stopPropagation(); // don't trigger anything the photo/row might have
-      photoCol.appendChild(badge);
-    }
-
-    row.appendChild(numberCol);
-    row.appendChild(photoCol);
-    row.appendChild(textCol);
-    // First time: every stop starts hidden and fades in on its own.
-    if (required || step.bonus) row.classList.add('rg-reveal', 'rg-await');
-    // "One more thing": a break line before the bonus stop
-    if (step.bonus) {
-      const brk = document.createElement('div');
-      brk.className = 'rg-break' + ((required || step.bonus) ? ' rg-reveal rg-await' : '');
-      const brkLabel = document.createElement('span');
-      brkLabel.textContent = 'One more thing';
-      brk.appendChild(brkLabel);
-      list.appendChild(brk);
-    }
-    list.appendChild(row);
-  });
-
-  list.scrollTop = 0;
-
-  // Reveals one unit (a stop, or the "one more thing" break line) and keeps
-  // the newest one in view as the list grows past the card.
-  const revealUnit = (el) => {
-    el.classList.remove('rg-await');
-    const bottom = el.offsetTop + el.offsetHeight;
-    if (bottom > list.scrollTop + list.clientHeight) {
-      list.scrollTo({ top: bottom - list.clientHeight, behavior: 'smooth' });
-    }
-  };
-  const units = Array.from(list.children);
-  const GAP = 1900;        // time between stops, enough to actually read one
-  const BREAK_GAP = 1300;  // the break line lands, then the bonus stop follows it
-
-  if (required) {
-    routeGuideLocked = true;
-    closeBtn.disabled = true;
-    closeBtn.textContent = 'Revealing the route\u2026';
-
-    // Everything fades in one by one; the button unlocks after the last one.
-    let t = 600; // beat before the first stop appears
-    units.forEach(el => {
-      routeGuideTimers.push(setTimeout(() => revealUnit(el), t));
-      t += el.classList.contains('rg-break') ? BREAK_GAP : GAP;
-    });
-    routeGuideTimers.push(setTimeout(() => {
-      routeGuideLocked = false;
-      closeBtn.disabled = false;
-      closeBtn.textContent = "I'm ready";
-    }, t));
-  } else {
-    routeGuideLocked = false;
-    closeBtn.disabled = false;
-    closeBtn.textContent = 'Got it';
-
-    // Later opens: the stops are just there. "One more thing" waits below the
-    // fold and fades in (break line, then the Museum) the moment it scrolls
-    // into view, so it's always seen arriving instead of fading in off-screen.
-    const bonusUnits = units.filter(el => el.classList.contains('rg-await'));
-    const playBonus = () => {
-      let t = 500;
-      bonusUnits.forEach(el => {
-        routeGuideTimers.push(setTimeout(() => el.classList.remove('rg-await'), t));
-        t += BREAK_GAP;
-      });
-    };
-    if (bonusUnits.length && 'IntersectionObserver' in window) {
-      routeGuideObserver = new IntersectionObserver(entries => {
-        if (entries.some(e => e.isIntersecting)) {
-          routeGuideObserver.disconnect();
-          routeGuideObserver = null;
-          playBonus();
-        }
-      }, { root: list, threshold: 0.5 });
-      routeGuideObserver.observe(bonusUnits[0]);
-    } else if (bonusUnits.length) {
-      playBonus();
-    }
-  }
-
-  document.getElementById('route-guide').classList.add('show');
-}
-
-function closeRouteGuide() {
-  if (routeGuideLocked) return; // required first look: no escaping mid-reveal
-  routeGuideTimers.forEach(clearTimeout);
-  routeGuideTimers = [];
-  if (routeGuideObserver) { routeGuideObserver.disconnect(); routeGuideObserver = null; }
-  // They sat through the whole reveal, so it never has to be forced again.
-  if (routeGuideRequired) {
-    localStorage.setItem('fsc_route_seen', '1');
-    routeGuideRequired = false;
-  }
-  document.getElementById('route-guide').classList.remove('show');
-}
-
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeRouteGuide();
-});
-
-function endTour() {
-  document.getElementById('tour-overlay').classList.remove('show');
-  if (typeInterval) clearInterval(typeInterval);
-  if (window.tourTrackRAF) cancelAnimationFrame(window.tourTrackRAF);
-  isTourOnBonusStep = false;
-  document.getElementById('tour-dots').style.display = '';
-}
+ // fades in "one more thing" when it scrolls into view
 
 let stateGuests = [];
 let currentKnownState = 'lounge';
@@ -5776,18 +3984,7 @@ function listenPhase(){
 // Human-readable names + on-brand copy for the unlock toast, so it reads
 // like a text FROM that place ("Home", "Luxembourg Garden"...) rather than
 // a generic system message.
-const HUB_SECTION_NAMES = {
-  roulette: 'STOP 1',
-  garden: 'Box',
-  aita: 'Laptop',
-  closer: 'Lamp'
-};
-const HUB_UNLOCK_MESSAGES = {
-  roulette: "STOP 1 is open, darling. 💋",
-  garden: "The box is open, darling. 💋",
-  aita: "The laptop is open, darling. 💋",
-  closer: "The door is open, darling. 💋"
-};
+
 let hubsPrevState = null; // null = "haven't seen a snapshot yet", so we don't toast on first load
 let previousActiveHub = null; // tracks hubs.current so we can fire a synchronized haptic pulse on room changes
 
@@ -6136,6 +4333,14 @@ window.removeGuest = async function(id) {
   }
 };
 
+// Host checkmarks: everyone is matched by default; unchecking someone skips them
+let unmatchedIds = {};
+window.toggleMatch = function(id){
+  const r = ref(`events/${EVENT_ID}/unmatched/${id}`);
+  if (unmatchedIds[id]) r.set(null); else r.set(true);
+};
+const matchPool = () => (spinGuestsCache || []).filter(g => g && !unmatchedIds[g.id]);
+
 function renderHostList(guests){
   hostGuestsCache = guests;
   const list = document.getElementById('hostList');
@@ -6143,7 +4348,9 @@ function renderHostList(guests){
   guests.forEach(g=>{
     const row = document.createElement('div');
     row.className='host-row';
+    const included = !unmatchedIds[g.id];
     row.innerHTML = `
+      <button type="button" class="match-check${included ? ' on' : ''}" aria-pressed="${included}" aria-label="Include ${escapeHtml(g.name || 'guest')} in matching" onclick="toggleMatch('${g.id}')">${included ? '✓' : ''}</button>
       <div class="guest-avatar">${g.avatar || ''}</div>
       <div class="host-meta" style="flex:1;">
         <span class="guest-name-text">${escapeHtml(g.name || 'Unknown')}</span>
@@ -6153,6 +4360,8 @@ function renderHostList(guests){
     `;
     list.appendChild(row);
   });
+  const mc = document.getElementById('matchCount');
+  if (mc) { const n = guests.filter(g => g && !unmatchedIds[g.id]).length; mc.textContent = n + ' of ' + guests.length + ' will be matched'; }
   renderMsgChips(guests);
 }
 
@@ -6299,17 +4508,24 @@ function showSashaToast({ title = 'Sasha', body = '', vibrateMs = 40, holdMs = 5
   let actionHtml = '';
   if (actionLabel) {
     holdMs = 9999999; // Keep it on screen until they click it
-    actionHtml = `<div style="margin-top: 10px; color: #771927; font-family: 'Bodoni Moda','Playfair Display',serif; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 3px; display: flex; align-items: center; gap: 4px;">↳ ${escapeHtml(actionLabel)}</div>`;
+    actionHtml = `<div style="margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 22px; background: #771927; color: #faf1ea; border-radius: 999px; box-shadow: 0 2px 0 rgba(20,2,8,.35); font-family: 'Bodoni Moda','Playfair Display',serif; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em;">${escapeHtml(actionLabel)}</div>`;
   }
 
   el.innerHTML = `
     <div class="toast-head">
       <div class="toast-title">${escapeHtml(title)}</div>
       <span class="toast-time">now</span>
+      ${actionLabel ? '<button type="button" class="toast-x" aria-label="Close">&times;</button>' : ''}
     </div>
     <div class="toast-body">${bodyHtml}${actionHtml}</div>
   `;
   stack.appendChild(el);
+  const xBtn = el.querySelector('.toast-x');
+  if (xBtn) {
+    xBtn.addEventListener('pointerdown', e => e.stopPropagation());
+    xBtn.addEventListener('pointerup', e => e.stopPropagation());
+    xBtn.addEventListener('click', e => { e.stopPropagation(); dismiss(); });
+  }
   requestAnimationFrame(() => el.classList.add('show'));
   if(navigator.vibrate) navigator.vibrate(vibrateMs);
 
@@ -6439,7 +4655,7 @@ async function toggleLock(key) {
 async function ensurePairs() {
   const snap = await ref(`${hostEv()}/pairs`).once('value');
   if (snap.val()) return true; // already matched, so a re-open keeps everyone's partner
-  if (spinGuestsCache.length < 2) {
+  if (matchPool().length < 2) {
     return confirm("Fewer than 2 guests are checked in, so nobody can be matched yet. Open the Garden anyway?");
   }
   return matchPeople();
@@ -6579,8 +4795,6 @@ document.getElementById('btnResetEvent').addEventListener('click', async () => {
   // 2. Clear all local guest data and ghost scores
   localStorage.removeItem('fsc_guest');
   localStorage.removeItem('fsc_bunny_high');
-  localStorage.removeItem('fsc_tour_seen');
-  localStorage.removeItem('fsc_route_seen');
   localStorage.removeItem('fsc_hide_partner_reveal');
 
   // 3. Force a hard page reload to reset the UI completely
@@ -6595,37 +4809,9 @@ document.getElementById('btnToggleChallenge').addEventListener('click', function
 });
 
 /* ---------- THE STARTING POINT LOGIC ---------- */
-const ICEBREAKER_QUESTIONS = [
-  "They're a 10 but their primary love language is sending TikToks.",
-  "Would you rather date someone who talks during movies or someone who spoils the ending?",
-  "They're a 10 but they clap when the airplane lands.",
-  "Would you rather share your toothbrush or share your phone password?",
-  "They're a 10 but they text exclusively in lowercase.",
-  "Would you rather your partner have a terrible fashion sense or terrible music taste?",
-  "They're a 10 but they refuse to use GPS and always get lost.",
-  "Would you rather find true love today or win the lottery next year?",
-  "They're a 10 but they chew with their mouth open.",
-  "Would you rather your partner always be 20 minutes late or always leave 20 minutes early?",
-  "They're a 10 but they still use Internet Explorer.",
-  "Would you rather date someone who can't cook or someone who won't do dishes?",
-  "They're a 10 but they've never watched a single movie all the way through.",
-  "Would you rather your partner sing off-key in public or dance badly on purpose?",
-  "They're a 10 but they say 'no offense' right before something offensive.",
-  "Would you rather split the bill every time or never be allowed to?",
-  "They're a 10 but they have 47 unread group chats.",
-  "Would you rather your partner have terrible handwriting or terrible driving?",
-  "They're a 10 but they think ketchup belongs on everything.",
-  "Would you rather know how your love story ends or be surprised the whole way?",
-  "They're a 10 but they refuse to watch anything without subtitles, even in English.",
-  "Would you rather date your celebrity crush for a week or your actual crush forever?",
-  "They're a 10 but they narrate what they're doing while they do it.",
-  "Would you rather have a partner who never remembers your birthday or one who over-celebrates it?"
-];
 
-let currentNeedleRotation = 0;
 let spinGuestsCache = [];
 
-const originalListenRoster = listenRoster;
 // PERF: renderRoster()/renderSpinCircle() each wipe and rebuild a whole
 // container's innerHTML. If several guests join within the same moment,
 // Firebase fires this 'value' callback once per guest, and without a
@@ -6633,6 +4819,12 @@ const originalListenRoster = listenRoster;
 // classic freeze-on-simultaneous-joins bug. Coalesce bursts into one redraw.
 let rosterRedrawTimer = null;
 listenRoster = function() {
+  try {
+    ref(`events/${EVENT_ID}/unmatched`).on('value', snap => {
+      unmatchedIds = snap.val() || {};
+      if (isHost && typeof stateGuests !== 'undefined') renderHostList(stateGuests);
+    });
+  } catch(e) {}
   ref(`events/${EVENT_ID}/attendees`).on('value', snap => {
     stateGuests = Object.values(snap.val() || {}).sort((a,b) => a.joinedAt - b.joinedAt);
     // Normalize any attendee records saved before the emoji switch, which
@@ -6700,8 +4892,9 @@ document.getElementById('btnDimRecap')?.addEventListener('click', async () => {
 
 // HOST ACTION: Match People
 function matchPeople() {
-  if (spinGuestsCache.length < 2) {
-    alert("You need at least 2 guests to match people.");
+  const pool = matchPool();
+  if (pool.length < 2) {
+    alert("You need at least 2 checked guests to match people.");
     return false;
   }
   
@@ -6709,9 +4902,9 @@ function matchPeople() {
   // odd headcount she is always the third person in the trio. Identified by
   // the host_ id prefix (same check used elsewhere), not by name, so a guest
   // who happens to be called "Sasha" never gets rigged.
-  const sasha = (isHost && me && spinGuestsCache.find(g => g && g.id === me.id)) ||
-    spinGuestsCache.find(g => g && typeof g.id === 'string' && g.id.startsWith('host_'));
-  const others = spinGuestsCache.filter(g => g !== sasha);
+  const sasha = (isHost && me && pool.find(g => g && g.id === me.id)) ||
+    pool.find(g => g && typeof g.id === 'string' && g.id.startsWith('host_'));
+  const others = pool.filter(g => g !== sasha);
 
   // Shuffle everyone else, then put Sasha at the very end
   let shuffled = [...others].sort(() => Math.random() - 0.5);
@@ -6802,7 +4995,7 @@ function renderPartnerReveal(allPairings){
   const names = myPartners.map(p => (p.name || '').split(' ')[0]).filter(Boolean);
   const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : (names[0] || 'someone');
   const body = "You're with " + list + ".\nGo find each other across the room.";
-  showSashaToast({ title: 'Your Partner', body, fullText: true, vibrateMs: 60, actionLabel: 'Got it' });
+  showSashaToast({ title: 'Your Partner(s)', body, fullText: true, vibrateMs: 60, actionLabel: 'Got it' });
 }
 
 ref(`events/${EVENT_ID}/gpsRoulette/pairings`).on('value', snap => {
@@ -6821,18 +5014,9 @@ document.addEventListener('DOMContentLoaded', () => renderPartnerReveal(lastPair
          -> partner popup -> hubs.garden unlock toast -> guest enters -> pbEnter()
    Data: events/{id}/pairs/{pairId}/levelsDone/{levelIndex} = true  (shared progress)
    ===================================================================== */
-const PB_COUNT = 12;      // cards per pair
-const PB_HEAVY_CAP = 3;   // max "heavy" questions in one set
+      // cards per pair
+   // max "heavy" questions in one set
 let pbPairId = null, pbListenerFor = null;
-
-function pbHash(str){ let h = 1779033703 ^ str.length;
-  for (let i = 0; i < str.length; i++){ h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
-  return (h ^ (h >>> 16)) >>> 0; }
-function pbRng(seed){ let a = pbHash(String(seed));   // same seed => same set on both phones
-  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-function pbShuffle(arr, rng){ const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 async function pbEnter(){
   // always re-read my pair from the DB so a re-shuffle / clear is picked up
@@ -6952,23 +5136,7 @@ function pbPick(i, pairId, el){
   if (pairId) ref(`events/${EVENT_ID}/pairs/${pairId}/levelsDone/${i}`).set(true);   // sync to partner
 }
 
-function scrollToArchive() {
-  const archiveBox = document.querySelector('.archive-box-btn');
-  if (!archiveBox) return;
-
-  archiveBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  archiveBox.classList.remove('archive-flash');
-
-  setTimeout(() => {
-    archiveBox.classList.add('archive-flash');
-  }, 400);
-
-  setTimeout(() => {
-    archiveBox.classList.remove('archive-flash');
-  }, 2000);
-}
 </script>
-
 
 <style>
 /* ===== OBJECT CONTROLS: glow / tap hint / custom objects ===== */
