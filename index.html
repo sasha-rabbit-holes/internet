@@ -7148,6 +7148,22 @@ function scrollToArchive() {
 </style>
 
 <script>
+/* locked door on the left wall: dimmed art + small lock pin, like the other locked objects */
+(function(){
+  const W=1440, H=2080, D={x:30, y:380, w:100};
+  const up=document.getElementById('houseItemsUpper'), pins=document.getElementById('housePins'); if(!up||!pins) return;
+  const im=document.createElement('img'); im.id='leftDoor'; im.alt=''; im.className='hs-muted';
+  im.src='data:image/png;base64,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';
+  im.style.cssText='position:absolute;left:'+(D.x/W*100)+'%;top:'+(D.y/H*100)+'%;width:'+(D.w/W*100)+'%;';
+  up.appendChild(im);
+  const b=document.createElement('button'); b.type='button'; b.className='hs-pin locked'; b.id='leftDoorPin'; b.setAttribute('aria-label','Door (locked)');
+  b.style.left=((D.x+D.w/2)/W*100)+'%'; b.style.top=((D.y+D.w*468/144/2)/H*100)+'%';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="lk-arc" d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3"/><rect class="lk-body" x="4.5" y="10.5" width="15" height="11" rx="3"/><circle class="lk-hole" cx="12" cy="15.2" r="1.5"/><rect class="lk-hole" x="11.3" y="15.5" width="1.4" height="3.2" rx=".7"/></svg>';
+  b.addEventListener('click',()=>{ if(typeof showPatienceToast==='function') showPatienceToast(); });
+  pins.appendChild(b);
+})();
+</script>
+<script>
 (function(){
   const W = 1440, H = 2080;
   const scene = document.getElementById('houseScene'), pins = document.getElementById('housePins');
@@ -7366,6 +7382,143 @@ function scrollToArchive() {
       };
     }, true);
   }
+})();
+</script>
+
+<!-- ===== HOST DOCK: Roster + Controls, reachable from any screen ===== -->
+<style>
+#hdock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);max-width:440px;display:flex;gap:8px;z-index:100002}
+#hdock button{flex:1;min-height:50px;border-radius:14px;border:1px solid #771927;background:#faf1ea;color:#771927;font:600 15px 'Jost',sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#hdock button.on{background:#771927;color:#faf1ea;border-color:#faf1ea}
+#hsheet{position:fixed;inset:0;z-index:100001;display:none;overflow-y:auto;overscroll-behavior:contain;background:#2a0a11;padding:16px 12px calc(84px + env(safe-area-inset-bottom,0px));color:#faf1ea;font-family:'Jost',sans-serif;text-align:left}
+#hsheet.on{display:block}
+#hsheet>div{max-width:440px;margin:0 auto}
+#hsheet #hostRosterContainer{margin:0 auto;max-width:440px}
+#hsheet #hostList{max-height:none!important}
+.hc{background:#faf1ea;color:#4a0f1b;border-radius:16px;padding:14px;margin-bottom:12px;border:3px solid transparent}
+.hc.open{border-color:#4fae6e}
+.hc-kind{font:600 11px 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.hc-name{font:700 22px 'Jost',sans-serif;margin-bottom:10px}
+.hc button{min-height:46px;border-radius:12px;border:1px solid #771927;background:transparent;color:#771927;font:600 14px 'Jost',sans-serif;cursor:pointer;padding:0 10px}
+.hc button.main{width:100%;min-height:54px;font-size:17px;background:#771927;color:#faf1ea}
+.hc.open button.main{background:transparent;color:#771927}
+.hc button.on{background:#ffb3d1;border-color:#ffb3d1;color:#4a0f1b}
+.hc-row{display:flex;gap:8px;margin-top:8px;align-items:center}
+.hc-row>button{flex:1}
+.hc-row input{width:64px;min-height:46px;text-align:center;border-radius:12px;border:1px solid rgba(119,25,39,.4);background:#fff;color:#4a0f1b;font:600 17px 'Jost',sans-serif}
+.hc-left{font:600 14px 'Jost',sans-serif;min-width:48px;text-align:center}
+.hc .aita-tally{margin-top:10px;background:#2a0a11;color:#faf1ea;border-radius:12px;padding:10px}
+#hsheet .hc-extra{width:100%;min-height:44px;margin:0 0 10px;border-radius:12px;border:1px solid rgba(250,241,234,.4);background:transparent;color:#faf1ea;font:600 13px 'Jost',sans-serif;cursor:pointer}
+</style>
+<script>
+(function(){
+  if (!isHost) return;
+  const E = () => 'events/' + EVENT_ID;
+  const STOPS = [
+    { key:'garden', kind:'Pairs', name:'Box',    pairs:true },
+    { key:'aita',   kind:'Group', name:'Laptop' },
+    { key:'closer', kind:'Group', name:'Door' }
+  ];
+  let hubs = {}, fx = {}, custom = {}, end = null, owner = null;
+  const mins = {};                       // minutes typed per card (default 40)
+
+  const sheet = document.createElement('div'); sheet.id = 'hsheet';
+  sheet.innerHTML = '<div id="hsControls"><div id="hsCards"></div></div><div id="hsRoster"></div>';
+  const dock = document.createElement('div'); dock.id = 'hdock';
+  dock.innerHTML = '<button type="button" data-tab="hsRoster">Roster</button><button type="button" data-tab="hsControls">Controls</button>';
+  document.body.append(sheet, dock);
+  const $ = id => document.getElementById(id);
+
+  // reuse the real roster, add-object button and reset button; the old deck stays hidden
+  $('hsRoster').appendChild($('hostRosterContainer'));
+  const extra = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hc-extra'; b.textContent = label; b.onclick = fn; $('hsControls').appendChild(b); };
+  const close = () => { sheet.classList.remove('on'); dock.querySelectorAll('button').forEach(b => b.classList.remove('on')); };
+  extra('+ Add an object', () => { close(); setLoungeState('state-gathering'); $('btnAddObj').click(); });
+  extra('Reset entire event', () => $('btnResetEvent').click());
+  const css = document.createElement('style');
+  css.textContent = '#hostMapDeck,#hostNextBar,#btnResetEvent{display:none!important}';
+  document.head.appendChild(css);
+
+  dock.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('on')) return close();   // tap the same button again to close
+    dock.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('hsRoster').style.display = b.dataset.tab === 'hsRoster' ? '' : 'none';
+    $('hsControls').style.display = b.dataset.tab === 'hsControls' ? '' : 'none';
+    sheet.classList.add('on'); sheet.scrollTop = 0;
+  });
+
+  const all = () => STOPS.concat(Object.keys(custom).map(id => ({ key:id, kind:'Object', name:custom[id].name, custom:true })));
+  const isOpen = s => s.custom ? !!custom[s.key].open : !!hubs[s.key];
+  const running = key => owner === key && end && end > Date.now();
+  const left = () => { const t = Math.max(0, end - Date.now()); return Math.floor(t / 60000) + ':' + String(Math.floor(t % 60000 / 1000)).padStart(2, '0'); };
+
+  const tally = $('aitaTally');
+  function render(){
+    const box = $('hsCards'); box.innerHTML = '';
+    all().forEach(s => {
+      const open = isOpen(s), f = fx[s.key] || {}, tap = !!(f.glow || f.hint), run = running(s.key);
+      const c = document.createElement('div'); c.className = 'hc' + (open ? ' open' : ''); c.dataset.key = s.key;
+      c.innerHTML =
+        '<div class="hc-kind">' + s.kind + (open ? ' · open' : ' · locked') + '</div>' +
+        '<div class="hc-name">' + escapeHtml(s.name) + '</div>' +
+        '<button type="button" class="main" data-a="lock">' + (open ? 'Lock' : 'Unlock') + '</button>' +
+        '<div class="hc-row"><input type="number" min="0" inputmode="numeric" aria-label="Minutes" value="' + (mins[s.key] ?? 40) + '"><span>min</span>' +
+          (run ? '<span class="hc-left">' + left() + '</span>' : '') +
+          '<button type="button" data-a="start">' + (run ? 'Restart' : 'Start') + '</button>' +
+          (run ? '<button type="button" data-a="stop">Stop</button>' : '') + '</div>' +
+        '<div class="hc-row"><button type="button" data-a="tap" class="' + (tap ? 'on' : '') + '">' + (tap ? 'Untap' : '“Tap here” + glow') + '</button></div>' +
+        (s.pairs ? '<div class="hc-row"><button type="button" data-a="shuffle">Reshuffle pairs</button><button type="button" data-a="clear">Clear pairs</button></div>' : '') +
+        (s.custom ? '<div class="hc-row"><button type="button" data-a="remove">Remove</button></div>' : '');
+      if (s.key === 'aita' && open) c.appendChild(tally);
+      box.appendChild(c);
+    });
+  }
+
+  function startTimer(key){
+    const m = parseFloat(mins[key] ?? 40);
+    ref(E() + '/timerStop').set(m > 0 ? key : null);
+    ref(E() + '/gardenTimerEnd').set(m > 0 ? Date.now() + m * 60000 : null);   // the one countdown guests see
+  }
+  function stopTimer(){ ref(E() + '/timerStop').set(null); ref(E() + '/gardenTimerEnd').set(null); }
+
+  async function toggle(s){
+    const open = isOpen(s);
+    if (!open){
+      if (s.pairs && !(await ensurePairs())) return;
+      if (s.custom) await ref(E() + '/objects/' + s.key + '/open').set(true);
+      else { setLock(s.key, true); ref(E() + '/hubs/current').set(s.key); }
+      startTimer(s.key);
+    } else {
+      if (s.custom) ref(E() + '/objects/' + s.key + '/open').set(false);
+      else await closeStop(s.key);
+      ref(E() + '/fx/' + s.key).set(null);
+      if (owner === s.key) stopTimer();
+    }
+  }
+
+  $('hsCards').addEventListener('input', e => { if (e.target.matches('input')) mins[e.target.closest('.hc').dataset.key] = e.target.value; });
+  $('hsCards').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const s = all().find(x => x.key === b.closest('.hc').dataset.key); if (!s) return;
+    const a = b.dataset.a;
+    if (a === 'lock') hostGuard(() => toggle(s));
+    else if (a === 'start') startTimer(s.key);
+    else if (a === 'stop') stopTimer();
+    else if (a === 'tap'){ const f = fx[s.key] || {}; ref(E() + '/fx/' + s.key).set(f.glow || f.hint ? null : { glow:true, hint:true, hintText:'Tap here' }); }
+    else if (a === 'shuffle') $('btnMatchPeople').click();
+    else if (a === 'clear') $('btnUnmatchPeople').click();
+    else if (a === 'remove' && confirm('Remove ' + s.name + '?')){ ref(E() + '/objects/' + s.key).set(null); ref(E() + '/fx/' + s.key).set(null); }
+  });
+
+  ref(E() + '/hubs').on('value', s => { hubs = s.val() || {}; render(); });
+  ref(E() + '/fx').on('value', s => { fx = s.val() || {}; render(); });
+  ref(E() + '/objects').on('value', s => { custom = s.val() || {}; render(); });
+  ref(E() + '/gardenTimerEnd').on('value', s => { end = s.val(); render(); });
+  ref(E() + '/timerStop').on('value', s => { owner = s.val(); render(); });
+  // tick only the clock text, so typing in a minutes box is never interrupted
+  setInterval(() => { const el = sheet.querySelector('.hc-left'); if (el) el.textContent = left(); }, 1000);
+  render();
 })();
 </script>
 </body>
