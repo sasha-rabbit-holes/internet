@@ -7302,7 +7302,7 @@ function scrollToArchive() {
 .hold-close{display:block;width:100%;margin-top:8px;min-height:40px;border:0;background:transparent;color:rgba(250,241,234,.6);font:600 12px 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 #houseScene{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* ---- host-only status marker under each object ---- */
-.hs-mark{position:absolute;transform:translate(-50%,0);z-index:4;pointer-events:none;white-space:nowrap;
+.hs-mark{display:none!important;position:absolute;transform:translate(-50%,0);z-index:4;pointer-events:none;white-space:nowrap;
   font:400 7px/1 'Press Start 2P','Space Mono',monospace;text-transform:uppercase;color:#faf1ea;background:#1b0509;padding:4px 5px 3px;
   box-shadow:0 -2px 0 #1b0509,0 2px 0 #1b0509,-2px 0 0 #1b0509,2px 0 0 #1b0509}
 .hs-mark::before{content:'';display:inline-block;width:4px;height:4px;margin-right:4px;background:#9a8a8e;vertical-align:1px}
@@ -7413,6 +7413,8 @@ function scrollToArchive() {
   }
   function renderMarks(){
     const pins = $('housePins'); if (!pins) return;
+    pins.querySelectorAll('.hs-mark').forEach(m => m.remove());   // open/locked/timer tags removed
+    return;
     const list = all();
     pins.querySelectorAll('.hs-mark').forEach(m => { if (!list.some(s => s.key === m.dataset.key)) m.remove(); });
     list.forEach(s => {
