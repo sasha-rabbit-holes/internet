@@ -4327,6 +4327,12 @@ function initHost(){
 }
 
 // Kick Guest Logic
+window.renameGuest = function(id) {
+  const g = (typeof stateGuests !== 'undefined' ? stateGuests : []).find(x => x && x.id === id);
+  const n = prompt('New name for this guest:', g ? g.name : '');
+  if (n && n.trim()) ref(`events/${EVENT_ID}/attendees/${id}/name`).set(n.trim().slice(0, 40));
+};
+
 window.removeGuest = async function(id) {
   if(confirm("Remove this guest from the roster?")) {
     await ref(`events/${EVENT_ID}/attendees/${id}`).set(null);
@@ -4356,6 +4362,7 @@ function renderHostList(guests){
         <span class="guest-name-text">${escapeHtml(g.name || 'Unknown')}</span>
         ${g.pronouns ? `<span class="guest-pronouns">${escapeHtml(g.pronouns)}</span>` : ''}
       </div>
+      <button class="btn ghost" onclick="renameGuest('${g.id}')" style="margin:0 6px 0 0; padding:6px 12px; font-size:11px;">Rename</button>
       <button class="btn ghost" onclick="removeGuest('${g.id}')" style="margin:0; padding:6px 12px; font-size:11px; border-color:#ff4d5e; color:#ff4d5e;">Kick</button>
     `;
     list.appendChild(row);
