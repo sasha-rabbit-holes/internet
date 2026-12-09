@@ -2667,7 +2667,7 @@ body[data-phase="closer"] .sky {
 
       <!-- HOST ONLY: Roster -->
       <div id="hostRosterContainer" class="dashboard-section" style="display:none; border-color: var(--gold);">
-        <div class="section-header"><div class="roster-tabs" role="tablist"><button type="button" class="roster-tab active" id="tabRoster" role="tab" aria-selected="true">Host Roster</button><button type="button" class="roster-tab" id="tabPairs" role="tab" aria-selected="false">Pairs / Trios</button></div><div id="matchCount" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:.06em; opacity:.8; margin-top:6px;"></div></div>
+        <div class="section-header"><div class="eyebrow" style="color:var(--gold);">Host Roster</div><div id="matchCount" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:.06em; opacity:.8; margin-top:6px;"></div></div>
         <div class="host-list" id="hostList" style="max-height: 200px; overflow-y: auto;"></div>
 
         <div class="msg-composer">
@@ -6072,63 +6072,52 @@ function pbPick(i, pairId, el){
   setInterval(pos,400);
 })();
 </script>
-<!-- HOST ONLY: pair board. Three modes: Change existing / Pre-plan / Random. -->
+<!-- HOST ONLY: pair board. See, rearrange and plan the Shelf pairs. -->
 <style>
-  #pairBoard{ margin:14px 0 6px; text-align:left; color:#faf1ea; font-family:'Jost',sans-serif; }
-  .pb-modes{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 0 12px; }
-  .pb-modebtn{ font:600 13px 'Jost',sans-serif; color:#faf1ea; background:rgba(250,241,234,.06); border:1px solid rgba(250,241,234,.3); border-radius:12px; padding:10px 4px; min-height:56px; cursor:pointer; line-height:1.2; }
-  .pb-modebtn small{ display:block; font-weight:400; font-size:11px; opacity:.7; margin-top:3px; }
-  .pb-modebtn.on{ background:var(--gold,#f2c14e); border-color:var(--gold,#f2c14e); color:#2a0a11; }
-  .pb-modebtn.on small{ opacity:.8; }
-  .pb-modebtn:disabled{ opacity:.4; cursor:default; }
-  .pb-status{ font-size:13px; line-height:1.4; margin:0 0 12px; padding:9px 12px; border-radius:10px; background:rgba(242,193,78,.12); border:1px solid rgba(242,193,78,.35); }
-  .pb-status b{ color:var(--gold,#f2c14e); font-weight:600; }
-  .pb-hint{ font-size:14px; line-height:1.4; margin:0 0 12px; padding:10px 12px; border-radius:10px; background:rgba(250,241,234,.07); display:flex; gap:8px; align-items:center; }
-  .pb-hint.active{ background:var(--gold,#f2c14e); color:#2a0a11; }
-  .pb-hint span{ flex:1; }
-  .pb-label{ font:600 11px 'Space Mono',monospace; letter-spacing:.14em; text-transform:uppercase; opacity:.75; margin:14px 0 6px; }
+  #pairBoard{ margin:22px 0 6px; text-align:left; color:#faf1ea; font-family:'Jost',sans-serif; }
+  #pairBoard h3{ margin:0 0 4px; font:600 16px 'Jost',sans-serif; color:var(--gold,#f2c14e); }
+  .pb-mode{ margin:0 0 4px; font-size:13px; line-height:1.4; opacity:.85; }
+  .pb-hint{ margin:0 0 12px; font-size:13px; line-height:1.4; color:var(--gold,#f2c14e); min-height:18px; }
   .pb-group{ border:1px solid rgba(250,241,234,.28); border-radius:14px; padding:10px; margin:0 0 10px; }
   .pb-group.none{ border-style:dashed; }
   .pb-head{ display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:13px; font-weight:600; }
+  .pb-head .warn{ color:#ff8a95; font-weight:500; }
   .pb-head span:first-child{ flex:1; }
   .pb-chips{ display:flex; flex-wrap:wrap; gap:6px; min-height:34px; }
   .pb-empty{ font-size:13px; opacity:.6; align-self:center; }
   .pb-chip, .pb-mini, .pb-act{ font:500 14px 'Jost',sans-serif; color:#faf1ea; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .pb-chip{ padding:9px 14px; border-radius:999px; border:1px solid rgba(250,241,234,.45); background:rgba(250,241,234,.08); }
-  .pb-chip.sel{ background:var(--gold,#f2c14e); border-color:var(--gold,#f2c14e); color:#2a0a11; font-weight:600; }
-  .pb-mini{ padding:6px 12px; border-radius:999px; border:1px solid rgba(250,241,234,.4); background:none; font-size:12px; }
+  .pb-chip{ padding:7px 12px; border-radius:999px; border:1px solid rgba(250,241,234,.45); background:rgba(250,241,234,.08); }
+  .pb-chip.sel{ background:var(--gold,#f2c14e); border-color:var(--gold,#f2c14e); color:#2a0a11; }
+  .pb-mini{ padding:4px 10px; border-radius:999px; border:1px solid rgba(250,241,234,.4); background:none; font-size:12px; }
   .pb-mini.go{ background:var(--gold,#f2c14e); border-color:var(--gold,#f2c14e); color:#2a0a11; font-weight:600; }
   .pb-act{ display:block; width:100%; min-height:44px; margin:0 0 8px; border-radius:12px; border:1px solid rgba(250,241,234,.4); background:none; font-weight:600; font-size:13px; }
-  .pb-act.primary{ background:var(--gold,#f2c14e); border-color:var(--gold,#f2c14e); color:#2a0a11; }
   .pb-act.danger{ border-color:rgba(255,77,94,.5); color:#ff8a95; }
-  .pb-card{ border:1px solid rgba(250,241,234,.28); border-radius:14px; padding:16px; text-align:center; margin:0 0 10px; }
-  .pb-card .big{ font-size:30px; margin-bottom:6px; }
-  .pb-card p{ margin:0 0 12px; font-size:14px; line-height:1.45; opacity:.9; }
-  .pb-modebtn:focus-visible, .pb-chip:focus-visible, .pb-mini:focus-visible, .pb-act:focus-visible{ outline:2px solid var(--gold,#f2c14e); outline-offset:2px; }
+  .pb-chip:focus-visible, .pb-mini:focus-visible, .pb-act:focus-visible{ outline:2px solid var(--gold,#f2c14e); outline-offset:2px; }
 </style>
 <script>
 (function(){
-  var NONE='__none', MAXG=3;
-  var live=false, livePairs=null, planned=null, mode='random', view=null, sel=null, started=false;
+  var NONE='__none', live=false, livePairs=null, planned=null, sel=null, started=false;
   var pPath=function(){ return pairsPath('garden'); };
   var planPath=function(){ return 'events/'+EVENT_ID+'/plannedPairs'; };
-  var modePath=function(){ return 'events/'+EVENT_ID+'/pairMode'; };
   var guests=function(){ try{ return (spinGuestsCache||[]).filter(function(g){ return g && g.id; }); }catch(e){ return []; } };
   var pool=function(){ try{ return matchPool().map(function(g){ return g.id; }); }catch(e){ return []; } };
   function info(id, names){ var g=guests().find(function(x){ return x.id===id; }) || {}; return { id:id, name:g.name || (names&&names[id]) || 'Guest', avatar:g.avatar||'', pronouns:g.pronouns||'' }; }
   function newKey(){ return 'pair_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
   function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-  function read(src){ return Object.keys(src||{}).map(function(k){ return { key:k, members:((src[k]&&src[k].members)||[]).slice(), names:(src[k]&&src[k].names)||{} }; }).filter(function(g){ return g.members.length; }); }
-  function curView(){ var v=view; if(v==='existing' && !live) v=null; return v || (live ? 'existing' : mode); }
-  function editingLive(){ return curView()==='existing'; }
-  function current(){ return read(editingLive() ? livePairs : planned); }
 
+  /* the pairs as a simple list: [{key, members:[ids], names}] */
+  function read(src){ return Object.keys(src||{}).map(function(k){ return { key:k, members:((src[k]&&src[k].members)||[]).slice(), names:(src[k]&&src[k].names)||{} }; }).filter(function(g){ return g.members.length; }); }
+  function current(){ return read(live ? livePairs : planned); }
+
+  /* pair up a list of ids; an odd one out joins the smallest group */
   function pairUp(ids, groups){
     ids=shuffle(ids);
     while(ids.length>=2) groups.push({ key:newKey(), members:[ids.shift(), ids.shift()] });
-    if(ids.length){ var small=groups.filter(function(g){ return g.members.length<MAXG; }).sort(function(a,b){ return a.members.length-b.members.length; })[0]; if(small) small.members.push(ids[0]); else groups.push({ key:newKey(), members:[ids[0]] }); }
+    if(ids.length){ var small=groups.slice().sort(function(a,b){ return a.members.length-b.members.length; })[0]; if(small) small.members.push(ids[0]); else groups.push({ key:newKey(), members:[ids[0]] }); }
     return groups;
   }
+
+  /* save: live pairs keep their ids, so each pair keeps its jar progress */
   function payload(groups){
     var glob={}, indiv={};
     groups.forEach(function(g){
@@ -6146,143 +6135,107 @@ function pbPick(i, pairId, el){
     else {
       var up={};
       Object.keys(p.glob).forEach(function(k){ up[k+'/members']=p.glob[k].members; up[k+'/names']=p.glob[k].names; });
-      Object.keys(livePairs||{}).forEach(function(k){ if(!p.glob[k]) up[k]=null; });
+      Object.keys(livePairs||{}).forEach(function(k){ if(!p.glob[k]) up[k]=null; });   // a pair that was broken up
       ref(pPath()).update(up);
     }
     ref(base).set(p.indiv);
   }
   function save(groups){
-    groups=groups.filter(function(g){ return g.members.length>=2; });   // a lone person is just "unpaired"
-    if(editingLive()) writeLive(groups,false);
+    groups=groups.filter(function(g){ return g.members.length; });
+    if(live) writeLive(groups,false);
     else ref(planPath()).set(groups.length ? payload(groups).glob : null);
   }
 
-  /* Opening the Shelf: only uses the plan when the host chose Pre-plan */
+  /* opening the Shelf with a plan: keep planned pairs of people who are here, pair everyone else randomly */
   window.applyPlannedPairs = async function(){
-    var m=(await ref(modePath()).once('value')).val();
-    if(m!=='plan') return null;                       // Random: fall through to the normal random match
     var plan=(await ref(planPath()).once('value')).val();
     if(!plan) return null;
     var here=pool(), set={}; here.forEach(function(id){ set[id]=1; });
     var groups=[], left=[];
-    read(plan).forEach(function(g){ var m2=g.members.filter(function(id){ return set[id]; }); if(m2.length>=2) groups.push({ key:g.key, members:m2, names:g.names }); else left=left.concat(m2); });
+    read(plan).forEach(function(g){ var m=g.members.filter(function(id){ return set[id]; }); if(m.length>=2) groups.push({ key:g.key, members:m, names:g.names }); else left=left.concat(m); });
     var placed={}; groups.forEach(function(g){ g.members.forEach(function(id){ placed[id]=1; }); });
     here.forEach(function(id){ if(!placed[id] && left.indexOf(id)<0) left.push(id); });
     writeLive(pairUp(left, groups), true);
     return true;
   };
 
+  /* ---- editing ---- */
   function where(groups,id){ for(var i=0;i<groups.length;i++) if(groups[i].members.indexOf(id)>-1) return groups[i]; return null; }
-  function takeOut(groups,id){ var g=where(groups,id); if(g) g.members.splice(g.members.indexOf(id),1); return groups.filter(function(x){ return x.members.length>=2; }); }
   function act(kind, a, b){
     var groups=current();
-    if(kind==='add'){ groups=takeOut(groups,a); var to=groups.find(function(g){ return g.key===b; }); if(to && to.members.length<MAXG) to.members.push(a); }
-    else if(kind==='unpair'){ groups=takeOut(groups,a); }
+    if(kind==='move'){
+      var from=where(groups,a); if(from) from.members.splice(from.members.indexOf(a),1);
+      if(b!==NONE){ var to=groups.find(function(g){ return g.key===b; }); if(to) to.members.push(a); }
+    }
+    else if(kind==='new'){ var f=where(groups,a); if(f) f.members.splice(f.members.indexOf(a),1); groups.push({ key:newKey(), members:[a] }); }
     else if(kind==='split'){ groups=groups.filter(function(g){ return g.key!==a; }); }
     else if(kind==='rest'){ var placed={}; groups.forEach(function(g){ g.members.forEach(function(id){ placed[id]=1; }); }); groups=pairUp(pool().filter(function(id){ return !placed[id]; }), groups); }
     else if(kind==='clear'){ groups=[]; }
     sel=null; save(groups); render();
   }
 
-  function setMode(m){ mode=m; ref(modePath()).set(m); }
-
   function render(){
     var box=document.getElementById('pairBoard'); if(!box) return;
-    var v=curView(), isLive=editingLive();
     var groups=current(), placed={};
     groups.forEach(function(g){ g.members.forEach(function(id){ placed[id]=1; }); });
-    var everyone=pool(), unpaired=everyone.filter(function(id){ return !placed[id]; });
+    var unpaired=pool().filter(function(id){ return !placed[id]; });
     if(sel && !placed[sel] && unpaired.indexOf(sel)<0) sel=null;
     var nm=function(id,g){ var i=info(id,g&&g.names); return (i.avatar?i.avatar+' ':'')+escapeHtml(i.name); };
     var chip=function(id,g){ return '<button type="button" class="pb-chip'+(sel===id?' sel':'')+'" data-id="'+id+'">'+nm(id,g)+'</button>'; };
     var selName = sel ? escapeHtml(info(sel).name.split(' ')[0]) : '';
-
-    var h='<div class="pb-modes">'+
-      '<button type="button" class="pb-modebtn'+(v==='existing'?' on':'')+'" data-view="existing"'+(live?'':' disabled')+'>Change existing<small>'+(live?'live pairs':'none yet')+'</small></button>'+
-      '<button type="button" class="pb-modebtn'+(v==='plan'?' on':'')+'" data-view="plan">Pre-plan<small>you choose</small></button>'+
-      '<button type="button" class="pb-modebtn'+(v==='random'?' on':'')+'" data-view="random">Random<small>auto-pair</small></button></div>';
-
-    var n=read(planned).length;
-    h+='<div class="pb-status">When you unlock the Shelf: '+(live ? '<b>pairs are already live</b>, so nothing changes.' : (mode==='plan' ? '<b>your plan is used</b>'+(n?' ('+n+' group'+(n>1?'s':'')+')':' (empty, so everyone is paired randomly)')+'. Anyone not in it is paired randomly.' : '<b>everyone is paired randomly</b>.'))+'</div>';
-
-    if(v==='random'){
-      h+='<div class="pb-card"><div class="big">🎲</div><p>Random is on. When you unlock the Shelf, everyone who is here gets paired at random. If one person is left over, they join a pair to make a trio.</p>'+
-         '<button type="button" class="pb-act primary" data-act="randomnow">Pair everyone randomly right now</button></div>';
-      box.innerHTML=h; return;
-    }
-
-    if(v==='plan' && live) h+='<p class="pb-hint"><span>Pairs are already live. Changes here only matter after you clear them.</span><button type="button" class="pb-mini go" data-view="existing">Edit live pairs</button></p>';
-
-    var tip;
-    if(sel) tip='<b>'+selName+'</b> selected. Tap another person to '+(isLive?'swap, or tap':'pair up, or tap')+' “Add” on a pair to make a trio.';
-    else tip = isLive ? 'Tap a person to swap them or move them to another pair.' : 'Tap one person, then another, and they become a pair.';
-    h+='<p class="pb-hint'+(sel?' active':'')+'"><span>'+tip+'</span>'+(sel?'<button type="button" class="pb-mini" data-act="cancel">Cancel</button>':'')+'</p>';
-    if(sel && placed[sel]) h+='<button type="button" class="pb-act" data-act="unpair">Take '+selName+' out of their pair</button>';
-
-    h+='<div class="pb-label">Not paired yet · '+unpaired.length+'</div><div class="pb-group none"><div class="pb-chips">'+
-       (unpaired.length ? unpaired.map(function(id){ return chip(id); }).join('') : '<span class="pb-empty">Everyone has a partner.</span>')+'</div></div>';
-
-    h+='<div class="pb-label">'+(isLive?'Live pairs':'Planned pairs')+' · '+groups.length+'</div>';
-    if(!groups.length) h+='<div class="pb-group"><span class="pb-empty">'+(isLive?'No pairs yet.':'No pairs planned yet. Tap two people above.')+'</span></div>';
+    var h='<h3>Pairs</h3>';
+    h+='<p class="pb-mode">'+(live ? 'Live now. Changes reach guests right away, and each pair keeps its jar.' : 'Planning ahead. These pairs are used when you open the Shelf. Anyone you leave out gets paired randomly.')+'</p>';
+    h+='<p class="pb-hint">'+(sel ? selName+' selected. Tap someone to swap them, or tap “Move here.”' : 'Tap a name to move or swap them.')+'</p>';
     groups.forEach(function(g,i){
-      var size=g.members.length, label=(size===3?'Trio ':'Pair ')+(i+1);
-      var canAdd = sel && g.members.indexOf(sel)<0 && size<MAXG;
+      var n=g.members.length, label = n===1 ? '<span class="warn">Needs a partner</span>' : (n===2 ? 'Pair ' : n===3 ? 'Trio ' : 'Group ')+(i+1);
+      var canMove = sel && g.members.indexOf(sel)<0;
       h+='<div class="pb-group"><div class="pb-head"><span>'+label+'</span>'+
-         (canAdd ? '<button type="button" class="pb-mini go" data-act="add" data-key="'+g.key+'">Add '+selName+'</button>' : '')+
+         (canMove ? '<button type="button" class="pb-mini go" data-act="move" data-key="'+g.key+'">Move here</button>' : '')+
          '<button type="button" class="pb-mini" data-act="split" data-key="'+g.key+'">Split up</button></div>'+
          '<div class="pb-chips">'+g.members.map(function(id){ return chip(id,g); }).join('')+'</div></div>';
     });
-    if(unpaired.length>=2 || (unpaired.length && groups.length)) h+='<button type="button" class="pb-act" data-act="rest">Pair everyone left randomly</button>';
-    if(groups.length) h+='<button type="button" class="pb-act danger" data-act="clear">'+(isLive?'Clear all live pairs':'Clear the plan')+'</button>';
+    var canUnpair = sel && placed[sel];
+    h+='<div class="pb-group none"><div class="pb-head"><span>Not paired yet</span>'+(canUnpair ? '<button type="button" class="pb-mini go" data-act="move" data-key="'+NONE+'">Move here</button>' : '')+'</div>'+
+       '<div class="pb-chips">'+(unpaired.length ? unpaired.map(function(id){ return chip(id); }).join('') : '<span class="pb-empty">Everyone has a partner.</span>')+'</div></div>';
+    if(sel) h+='<button type="button" class="pb-act" data-act="new">Start a new pair with '+selName+'</button>';
+    if(unpaired.length && (unpaired.length>=2 || groups.length)) h+='<button type="button" class="pb-act" data-act="rest">Pair everyone left randomly</button>';
+    if(groups.length) h+='<button type="button" class="pb-act danger" data-act="clear">'+(live ? 'Clear all pairs' : 'Clear the plan')+'</button>';
     box.innerHTML=h;
   }
 
   function onClick(e){
-    var b=e.target.closest('button'); if(!b || b.disabled) return;
-    if(b.dataset.view){
-      view=b.dataset.view; sel=null;
-      if(view==='plan' || view==='random') setMode(view);
-      return render();
-    }
+    var b=e.target.closest('button'); if(!b) return;
     if(b.dataset.id){
       var id=b.dataset.id;
       if(!sel){ sel=id; return render(); }
       if(sel===id){ sel=null; return render(); }
       var groups=current(), ga=where(groups,sel), gb=where(groups,id);
-      if(!ga && !gb){ groups.push({ key:newKey(), members:[sel,id] }); sel=null; save(groups); return render(); }   // two loose people: make a pair
-      if(ga && gb && ga===gb){ sel=null; return render(); }
+      if(!ga && !gb){ sel=id; return render(); }            // both unpaired: just switch the selection
       if(ga) ga.members[ga.members.indexOf(sel)]=id;
       if(gb) gb.members[gb.members.indexOf(id)]=sel;
+      if(ga && gb && ga===gb){ sel=null; return render(); }  // same pair: nothing to swap
       sel=null; save(groups); return render();
     }
     var a=b.dataset.act;
-    if(a==='cancel'){ sel=null; return render(); }
-    if(a==='add') return act('add', sel, b.dataset.key);
-    if(a==='unpair') return act('unpair', sel);
+    if(a==='move') return act('move', sel, b.dataset.key);
+    if(a==='new') return act('new', sel);
     if(a==='split') return act('split', b.dataset.key);
     if(a==='rest') return act('rest');
-    if(a==='randomnow'){
-      if(live && !confirm('Everyone already has a partner. Re-shuffle and give everyone a new one?')) return;
-      if(matchPeople()) view='existing';
-      return render();
-    }
     if(a==='clear'){
-      if(!confirm(editingLive() ? 'Clear all pairs? Everyone loses their partner and their jar progress.' : 'Clear the planned pairs?')) return;
+      if(!confirm(live ? 'Clear all pairs? Everyone loses their partner and their jar progress.' : 'Clear the planned pairs?')) return;
       return act('clear');
     }
   }
 
   window.initPairBoard=function(){
     if(started) return; started=true;
-    var list=document.getElementById('hostList');
+    var host=document.getElementById('hostRosterContainer'), list=document.getElementById('hostList');
     var box=document.createElement('div'); box.id='pairBoard';
     list.parentNode.insertBefore(box, list.nextSibling);
-    if(window.__rosterTab!=='pairs') box.style.display='none';
     box.addEventListener('click', onClick);
     ref(pPath()).on('value', function(s){ livePairs=s.val(); live=!!(livePairs && Object.keys(livePairs).length); render(); });
     ref(planPath()).on('value', function(s){ planned=s.val(); render(); });
-    ref(modePath()).on('value', function(s){ mode = s.val()==='plan' ? 'plan' : 'random'; render(); });
-    var later=function(){ setTimeout(render,80); };
+    var later=function(){ setTimeout(render,80); };     // wait for the roster to refresh first
     ref('events/'+EVENT_ID+'/attendees').on('value', later);
     ref('events/'+EVENT_ID+'/unmatched').on('value', later);
     render();
@@ -6291,31 +6244,5 @@ function pbPick(i, pairId, el){
 })();
 </script>
 
-<style>
-  .roster-tabs{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
-  .roster-tab{ font:600 11px 'Space Mono',monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--dim,#d1c1e0); background:none; border:1px solid rgba(242,193,78,.35); border-radius:999px; padding:9px 14px; min-height:40px; cursor:pointer; }
-  .roster-tab.active{ background:var(--gold,#f2c14e); border-color:var(--gold,#f2c14e); color:var(--ink,#120821); }
-  .roster-tab:focus-visible{ outline:2px solid var(--gold,#f2c14e); outline-offset:2px; }
-</style>
-<script>
-(function(){
-  function show(which){
-    var pairs = which==='pairs';
-    var list=document.getElementById('hostList'), cnt=document.getElementById('matchCount'), box=document.getElementById('pairBoard');
-    if(pairs && !box && window.initPairBoard){ window.initPairBoard(); box=document.getElementById('pairBoard'); }
-    if(list) list.style.display = pairs ? 'none' : '';
-    if(cnt) cnt.style.display = pairs ? 'none' : '';
-    if(box) box.style.display = pairs ? '' : 'none';
-    [['tabRoster',!pairs],['tabPairs',pairs]].forEach(function(t){ var el=document.getElementById(t[0]); if(el){ el.classList.toggle('active',t[1]); el.setAttribute('aria-selected',t[1]); } });
-    window.__rosterTab = which;
-  }
-  document.addEventListener('click', function(e){
-    var b=e.target.closest && e.target.closest('.roster-tab'); if(!b) return;
-    show(b.id==='tabPairs' ? 'pairs' : 'roster');
-  });
-  // the board is created after load: keep it hidden until the Pairs tab is chosen
-  var t=setInterval(function(){ var box=document.getElementById('pairBoard'); if(box){ if(window.__rosterTab!=='pairs') box.style.display='none'; clearInterval(t); } },300);
-})();
-</script>
 </body>
 </html>
