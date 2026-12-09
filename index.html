@@ -2871,6 +2871,7 @@ body[data-phase="closer"] .sky {
               <button type="button" class="host-inline-btn" id="btnTimerGarden">Set / clear timer</button>
               <button type="button" class="host-inline-btn" id="btnMatchPeople">Re-shuffle pairs</button>
               <button type="button" class="host-inline-btn" id="btnUnmatchPeople">Clear pairs</button>
+              <button type="button" class="host-inline-btn action" id="btnEditPairs">👥 View / edit pairs</button>
             </div>
           </details>
         </div>
@@ -2964,16 +2965,14 @@ body[data-phase="closer"] .sky {
   </div>
   <div class="jr-tap" id="jrTap">Tap the jar to draw a scroll</div>
   <div class="jr-sub" id="jrSub" hidden>you know speaking in a foreign language isn’t always easy, but you did it! give yourself a pat on the back, smartie (˶ᵔ ᵕ ᵔ˶)</div>
-  <button type="button" class="jr-skip" id="jrSkip" hidden></button>
 
   <div class="jr-ov" id="jrOv">
     <div class="jr-scroll">
       <button type="button" class="jr-close" id="jrClose" aria-label="Close scroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg></button>
       <div class="jr-rod"></div>
-      <div class="jr-roll" id="jrRoll"><div class="jr-paper"><p id="jrQ"></p><div class="jr-hint">if you’d like a different question, you can always unroll another scroll ᥣ᭡.ִֶָ𓂃</div></div></div>
+      <div class="jr-roll" id="jrRoll"><div class="jr-paper"><p id="jrQ"></p><div class="jr-hint">not feeling this question? close it and unroll another one ᥣ᭡.ִֶָ𓂃</div></div></div>
       <div class="jr-rod"></div>
     </div>
-    <div class="jr-by" id="jrBy"></div>
   </div>
 </div>
 <style>
@@ -3017,6 +3016,12 @@ body[data-phase="closer"] .sky {
   .jr-skip{ margin:-30px auto 34px; padding:6px 10px; background:none; border:0; font-family:'Cormorant Garamond',serif; font-size:16px; color:#faf1ea; opacity:.7; text-decoration:underline; cursor:pointer; }
   .jr-skip[hidden]{ display:none; }
   .jr-by{ font-family:'Bodoni Moda','Playfair Display',serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#faf1ea; opacity:.75; text-align:center; }
+  .jr-by{ max-width:min(86vw,340px); line-height:1.7; }
+  .jr-next{ padding:13px 26px; border:0; border-radius:999px; background:#faf1ea; color:#771927; font-family:'Bodoni Moda','Playfair Display',serif; font-size:15px; font-weight:500; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.4); -webkit-tap-highlight-color:transparent; }
+  .jr-next:active{ transform:scale(.96); }
+  .jr-next:focus-visible{ outline:2px solid #faf1ea; outline-offset:4px; }
+  .jr-next[hidden], .jr-note[hidden]{ display:none; }
+  .jr-note{ max-width:min(86vw,320px); text-align:center; font-family:'Cormorant Garamond',serif; font-size:16px; line-height:1.4; color:#faf1ea; opacity:.8; }
   .jr-sc{ transition:transform .55s cubic-bezier(.4,0,.2,1), opacity .5s ease; }
   .jr-sc.lift{ transform:translateY(-62px); }
   .jr-sc.gone{ transform:translateY(-62px); opacity:0; }
@@ -3045,16 +3050,16 @@ body[data-phase="closer"] .sky {
   var svg=$('jrSvg'), ov=$('jrOv'), roll=$('jrRoll'), tap=$('jrTap');
 
   /* ---- the jar (SVG): 10 scrolls behind glass ---- */
-  var BX=[100,108,116,124,132,140,104,120,136,112], ANG=[-11,-6,-2,3,7,11,-8,0,5,9], LEN=[212,224,208,226,214,222,205,228,210,218];
+  var BX=[104,110,116,122,128,134,107,120,131,113], ANG=[-6,-3,-1,2,4,6,-5,0,3,5], LEN=[160,172,156,176,164,170,152,178,158,168];
   var GONE_ORDER=[7,3,9,1,5,0,8,2,6,4];
   var h='';
   for(var i=0;i<10;i++){
     var L=LEN[i], paper=(i%2?'#efe3cc':'#f6efe0');
-    h+='<g class="jr-sc" id="jrSc'+i+'"><g transform="translate('+BX[i]+',240) rotate('+ANG[i]+')">'+
-       '<rect x="-10" y="'+(-L)+'" width="20" height="'+L+'" rx="3" fill="'+paper+'"/>'+
-       '<rect x="2" y="'+(-L)+'" width="8" height="'+L+'" rx="3" fill="#000" opacity=".1"/>'+
-       '<ellipse cx="0" cy="'+(-L)+'" rx="10" ry="4" fill="#d8c8a4"/><ellipse cx="0" cy="'+(-L)+'" rx="6" ry="2.2" fill="#b9a276"/>'+
-       '<rect x="-10.5" y="'+(-L+34)+'" width="21" height="7" fill="#771927"/></g></g>';
+    h+='<g class="jr-sc" id="jrSc'+i+'"><g transform="translate('+BX[i]+',256) rotate('+ANG[i]+')">'+
+       '<rect x="-8" y="'+(-L)+'" width="16" height="'+L+'" rx="3" fill="'+paper+'"/>'+
+       '<rect x="1.5" y="'+(-L)+'" width="6.5" height="'+L+'" rx="3" fill="#000" opacity=".1"/>'+
+       '<ellipse cx="0" cy="'+(-L)+'" rx="8" ry="3.2" fill="#d8c8a4"/><ellipse cx="0" cy="'+(-L)+'" rx="4.8" ry="1.8" fill="#b9a276"/>'+
+       '<rect x="-8.5" y="'+(-L+28)+'" width="17" height="6" fill="#771927"/></g></g>';
   }
   h+='<path d="M70 52 L70 70 C70 90 40 100 40 130 L40 240 Q40 262 62 262 L178 262 Q200 262 200 240 L200 130 C200 100 170 90 170 70 L170 52 Z" fill="rgba(250,241,234,.12)" stroke="rgba(250,241,234,.6)" stroke-width="2.5" stroke-linejoin="round"/>'+
      '<path d="M52 128 L52 232" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round" fill="none"/>'+
@@ -3079,12 +3084,12 @@ body[data-phase="closer"] .sky {
   function ensureDeck(){ if(!deck) buildDeck(); }
 
   /* ---- who's who ---- */
-  var jar=$('jrJar'), skip=$('jrSkip'), by=$('jrBy');
+  var jar=$('jrJar'), jarRef=null, pairListening=false, pairNames={};
   var members=[], nameOf={}, resolved=false, waiters=[], force=false, shownN=0, lastBy=null, pairTried=false, round=0, sub=$('jrSub'), refillTxt=$('jrRefill');
   function first(x){ return String(x||'').split(' ')[0]; }
   function myId(){ try{ return (typeof me!=='undefined' && me) ? me.id : null; }catch(e){ return null; } }
   function buildNames(){
-    nameOf={};
+    nameOf={}; Object.keys(pairNames).forEach(function(id){ if(pairNames[id]) nameOf[id]=first(pairNames[id]); });
     try{ if(typeof me!=='undefined' && me && me.id) nameOf[me.id]=first(me.name)||'You'; }catch(e){}
     (window.myPartners||[]).forEach(function(p){ if(p && p.id) nameOf[p.id]=first(p.name); });
   }
@@ -3095,17 +3100,13 @@ body[data-phase="closer"] .sky {
   /* ---- UI (re-drawn from the shared state every time it changes) ---- */
   function render(){
     buildNames();
-    var done=drawn>=TOTAL, mine=myTurn(), wait=!done && !mine, paired=!!(pairId && members.length), left=TOTAL-drawn;
-    jar.classList.toggle('mine', !done && mine && paired);
-    jar.classList.toggle('wait', wait);
-    jar.setAttribute('aria-disabled', wait?'true':'false');
-    tap.classList.toggle('still', done||wait);
+    var done=drawn>=TOTAL, paired=!!(pairId && members.length), left=TOTAL-drawn;
+    tap.classList.toggle('still', done);
     sub.hidden=!done; refillTxt.style.display=done?'':'none';
-    skip.hidden=!wait;
-    if(done) tap.textContent='yayy, diva... the jar is empty.';
-    else if(wait){ var pn=nameFor(pullerId()); tap.textContent='Waiting for '+pn+' to unroll the scroll'; skip.textContent='Not here? Unroll it for '+pn+' instead'; }
-    else tap.textContent = (paired?'Your turn: ':'') + (left===1 ? (paired?'tap to unroll your last scroll':'Tap to unroll your last scroll') : (paired?'tap the jar to unroll a scroll':'Tap the jar to unroll a scroll'));
-    by.textContent = (paired && lastBy && drawn>0) ? (lastBy===myId() ? 'You unrolled this scroll' : nameFor(lastBy)+' unrolled this scroll') : '';
+    /* a gentle nudge, the same on both phones: names take turns, but anyone can tap */
+    var who = paired ? (nameOf[pullerId()] || 'Your partner') + ', please tap' : 'Tap';
+    if(done) tap.textContent='yayy, diva... the jar is empty. tap it to refill';
+    else tap.textContent = who + ' the jar to unroll ' + (left===1 ? 'the last scroll' : 'a scroll');
   }
   function showScroll(n){
     ensureDeck(); shownN=n;
@@ -3118,6 +3119,10 @@ body[data-phase="closer"] .sky {
   /* ---- shared state: pairs/<pair>/jar = {drawn, open, by}. Both phones render from it. ---- */
   function jarPath(){ return 'events/'+EVENT_ID+'/pairs/'+pairId+'/jar'; }
   function push(n,open){ if(!pairId) return; try{ ref(jarPath()).set({drawn:n, open:open, by:myId(), round:round, t:Date.now()}); }catch(e){} }
+  /* drawing uses a transaction: if both phones tap at the same moment, only the first counts and the other phone simply follows it */
+  function pushDraw(n){ if(!pairId) return; var r0=round, me0=myId(); try{ var jr=ref(jarPath());
+    if(jr.transaction) jr.transaction(function(cur){ var cd=Number(cur&&cur.drawn)||0, cr=Number(cur&&cur.round)||0; if(cr!==r0 || cd!==n-1) return; return {drawn:n, open:true, by:me0, round:r0, t:Date.now()}; });
+    else push(n,true); }catch(e){} }
   function resetJar(){ for(var k=0;k<10;k++){ var el=$('jrSc'+k); if(el) el.classList.remove('gone','lift'); } }
   function apply(st){
     var n=Math.min(TOTAL,Math.max(0,Number(st&&st.drawn)||0)), open=!!(st&&st.open)&&n>0;
@@ -3128,23 +3133,20 @@ body[data-phase="closer"] .sky {
     else if(ov.classList.contains('on')) hideScroll();
     render();
   }
-  function commit(n){ drawn=n; lastBy=myId(); markGone(n); showScroll(n); render(); push(n,true); }
+  function commit(n){ drawn=n; lastBy=myId(); markGone(n); showScroll(n); render(); pushDraw(n); }
   function refill(){ ready(function(){ round+=1; deck=null; drawn=0; lastBy=myId(); resetJar(); hideScroll(); render(); push(0,false); }); }
   function closeScroll(){ hideScroll(); render(); push(drawn,false); }          // X on either phone closes both
   function draw(){
     if(busy || ov.classList.contains('on')) return;
     if(drawn>=TOTAL){ refill(); return; }
-    if(resolved && !myTurn() && !force) return;
     busy=true;
     ready(function(){
-      if(!myTurn() && !force){ busy=false; render(); return; }
-      force=false; ensureDeck();
+      ensureDeck();
       var el=$('jrSc'+GONE_ORDER[drawn]); if(el) el.classList.add('lift');
       setTimeout(function(){ commit(drawn+1); busy=false; },550);
     });
   }
   jar.addEventListener('click',draw);
-  skip.addEventListener('click',function(){ force=true; draw(); });
   $('jrClose').addEventListener('click',closeScroll);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && ov.classList.contains('on')) closeScroll(); });
 
@@ -3152,13 +3154,16 @@ body[data-phase="closer"] .sky {
   function finish(){ if(resolved) return; resolved=true; var w=waiters; waiters=[]; w.forEach(function(f){ f(); }); render(); }
   function ready(cb){ if(resolved) return cb(); waiters.push(cb); initPair(); setTimeout(finish,3500); }
   function initPair(){ try{
-    if(pairId||pairTried||typeof me==='undefined'||!me||typeof ref!=='function') return;
-    pairTried=true;
-    ref('events/'+EVENT_ID+'/pairs').once('value').then(function(sn){
-      var all=sn.val()||{}, key=Object.keys(all).find(function(k){ return ((all[k]&&all[k].members)||[]).indexOf(me.id)>-1; });
-      if(!key){ finish(); return; }
-      pairId=key; members=((all[key].members)||[]).slice(); deck=null;
-      ref(jarPath()).on('value',function(snap){ apply(snap.val()); finish(); });
+    if(pairListening||typeof me==='undefined'||!me||typeof ref!=='function') return;
+    pairListening=true; pairTried=true;
+    ref('events/'+EVENT_ID+'/pairs').on('value',function(sn){
+      var all=sn.val()||{}, key=Object.keys(all).find(function(k){ return ((all[k]&&all[k].members)||[]).indexOf(me.id)>-1; }) || null;
+      var mem=key ? ((all[key].members)||[]).slice() : []; pairNames=(key && all[key].names) || {};
+      if(key===pairId && mem.join()===members.join()){ finish(); return; }   // nothing changed
+      if(jarRef && jarRef.off){ try{ jarRef.off(); }catch(e){} } jarRef=null;
+      pairId=key; members=mem; deck=null; drawn=0; round=0; lastBy=null; resetJar(); hideScroll();
+      if(pairId){ jarRef=ref(jarPath()); jarRef.on('value',function(snap){ apply(snap.val()); finish(); }); }
+      else { finish(); render(); }
     }, function(){ finish(); });
   }catch(e){ finish(); } }
 
@@ -3168,7 +3173,7 @@ body[data-phase="closer"] .sky {
     $('jrIntroText').textContent = 'Someone left a jar of scrolls on the shelf, meant for '+who+'. Unroll them one at a time and take turns answering the question inside, until the jar is empty.';
   }
   names(); var nt=0, ni=setInterval(function(){ names(); render(); if(++nt>20) clearInterval(ni); },1000);
-  setTimeout(initPair,1500);
+  var pi=setInterval(function(){ initPair(); if(pairListening) clearInterval(pi); },1000);
   render();
 })();
 </script>
@@ -4598,6 +4603,7 @@ function initHost(){
 
   // Unhide the inline host controls
   document.getElementById('hostRosterContainer').style.display = 'block';
+  if (window.initPairBoard) window.initPairBoard();
   document.getElementById('hostMapDeck').style.display = 'block';
   document.getElementById('hostNextBar').style.display = 'flex';
   ref(`events/${EVENT_ID}/court/timer`).on('value', snap => {
@@ -4960,6 +4966,7 @@ async function ensurePairs(key, label) {
   if (label && key !== 'garden') ref(`events/${EVENT_ID}/pairMeta/${key}/name`).set(label);
   const snap = await ref(pairsPath(key)).once('value');
   if (snap.val()) return true; // already matched, so a re-open keeps everyone's partner
+  if (key === 'garden' && window.applyPlannedPairs && await window.applyPlannedPairs()) return true; // host planned pairs in advance
   if (matchPool().length < 2) {
     return confirm("Fewer than 2 guests are checked in, so nobody can be matched yet. Open the Garden anyway?");
   }
@@ -6066,5 +6073,188 @@ function pbPick(i, pairId, el){
   setInterval(pos,400);
 })();
 </script>
+<!-- HOST ONLY: pair board. See, rearrange and plan the Shelf pairs. -->
+<style>
+  #pairBoard{ margin:22px 0 6px; text-align:left; color:#faf1ea; font-family:'Jost',sans-serif; }
+  #pairBoard h3{ margin:0 0 4px; font:600 16px 'Jost',sans-serif; color:var(--gold,#f2c14e); }
+  .pb-mode{ margin:0 0 4px; font-size:13px; line-height:1.4; opacity:.85; }
+  .pb-hint{ margin:0 0 12px; font-size:13px; line-height:1.4; color:var(--gold,#f2c14e); min-height:18px; }
+  .pb-group{ border:1px solid rgba(250,241,234,.28); border-radius:14px; padding:10px; margin:0 0 10px; }
+  .pb-group.none{ border-style:dashed; }
+  .pb-head{ display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:13px; font-weight:600; }
+  .pb-head .warn{ color:#ff8a95; font-weight:500; }
+  .pb-head span:first-child{ flex:1; }
+  .pb-chips{ display:flex; flex-wrap:wrap; gap:6px; min-height:34px; }
+  .pb-empty{ font-size:13px; opacity:.6; align-self:center; }
+  .pb-chip, .pb-mini, .pb-act{ font:500 14px 'Jost',sans-serif; color:#faf1ea; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .pb-chip{ padding:7px 12px; border-radius:999px; border:1px solid rgba(250,241,234,.45); background:rgba(250,241,234,.08); }
+  .pb-chip.sel{ background:var(--gold,#f2c14e); border-color:var(--gold,#f2c14e); color:#2a0a11; }
+  .pb-mini{ padding:4px 10px; border-radius:999px; border:1px solid rgba(250,241,234,.4); background:none; font-size:12px; }
+  .pb-mini.go{ background:var(--gold,#f2c14e); border-color:var(--gold,#f2c14e); color:#2a0a11; font-weight:600; }
+  .pb-act{ display:block; width:100%; min-height:44px; margin:0 0 8px; border-radius:12px; border:1px solid rgba(250,241,234,.4); background:none; font-weight:600; font-size:13px; }
+  .pb-act.danger{ border-color:rgba(255,77,94,.5); color:#ff8a95; }
+  .pb-chip:focus-visible, .pb-mini:focus-visible, .pb-act:focus-visible{ outline:2px solid var(--gold,#f2c14e); outline-offset:2px; }
+</style>
+<script>
+(function(){
+  var NONE='__none', live=false, livePairs=null, planned=null, sel=null, started=false;
+  var pPath=function(){ return pairsPath('garden'); };
+  var planPath=function(){ return 'events/'+EVENT_ID+'/plannedPairs'; };
+  var guests=function(){ try{ return (spinGuestsCache||[]).filter(function(g){ return g && g.id; }); }catch(e){ return []; } };
+  var pool=function(){ try{ return matchPool().map(function(g){ return g.id; }); }catch(e){ return []; } };
+  function info(id, names){ var g=guests().find(function(x){ return x.id===id; }) || {}; return { id:id, name:g.name || (names&&names[id]) || 'Guest', avatar:g.avatar||'', pronouns:g.pronouns||'' }; }
+  function newKey(){ return 'pair_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  /* the pairs as a simple list: [{key, members:[ids], names}] */
+  function read(src){ return Object.keys(src||{}).map(function(k){ return { key:k, members:((src[k]&&src[k].members)||[]).slice(), names:(src[k]&&src[k].names)||{} }; }).filter(function(g){ return g.members.length; }); }
+  function current(){ return read(live ? livePairs : planned); }
+
+  /* pair up a list of ids; an odd one out joins the smallest group */
+  function pairUp(ids, groups){
+    ids=shuffle(ids);
+    while(ids.length>=2) groups.push({ key:newKey(), members:[ids.shift(), ids.shift()] });
+    if(ids.length){ var small=groups.slice().sort(function(a,b){ return a.members.length-b.members.length; })[0]; if(small) small.members.push(ids[0]); else groups.push({ key:newKey(), members:[ids[0]] }); }
+    return groups;
+  }
+
+  /* save: live pairs keep their ids, so each pair keeps its jar progress */
+  function payload(groups){
+    var glob={}, indiv={};
+    groups.forEach(function(g){
+      var names={}; g.members.forEach(function(id){ names[id]=info(id,g.names).name; });
+      glob[g.key]={ members:g.members, names:names };
+      g.members.forEach(function(id){ indiv[id]=g.members.filter(function(x){ return x!==id; }).map(function(x){ return info(x,g.names); }); });
+    });
+    return { glob:glob, indiv:indiv };
+  }
+  function writeLive(groups, fresh){
+    groups=groups.filter(function(g){ return g.members.length; });
+    var p=payload(groups), base='events/'+EVENT_ID+'/gpsRoulette/pairings';
+    if(!groups.length){ ref(pPath()).set(null); ref(base).set(null); return; }
+    if(fresh){ ref(pPath()).set(p.glob); }
+    else {
+      var up={};
+      Object.keys(p.glob).forEach(function(k){ up[k+'/members']=p.glob[k].members; up[k+'/names']=p.glob[k].names; });
+      Object.keys(livePairs||{}).forEach(function(k){ if(!p.glob[k]) up[k]=null; });   // a pair that was broken up
+      ref(pPath()).update(up);
+    }
+    ref(base).set(p.indiv);
+  }
+  function save(groups){
+    groups=groups.filter(function(g){ return g.members.length; });
+    if(live) writeLive(groups,false);
+    else ref(planPath()).set(groups.length ? payload(groups).glob : null);
+  }
+
+  /* opening the Shelf with a plan: keep planned pairs of people who are here, pair everyone else randomly */
+  window.applyPlannedPairs = async function(){
+    var plan=(await ref(planPath()).once('value')).val();
+    if(!plan) return null;
+    var here=pool(), set={}; here.forEach(function(id){ set[id]=1; });
+    var groups=[], left=[];
+    read(plan).forEach(function(g){ var m=g.members.filter(function(id){ return set[id]; }); if(m.length>=2) groups.push({ key:g.key, members:m, names:g.names }); else left=left.concat(m); });
+    var placed={}; groups.forEach(function(g){ g.members.forEach(function(id){ placed[id]=1; }); });
+    here.forEach(function(id){ if(!placed[id] && left.indexOf(id)<0) left.push(id); });
+    writeLive(pairUp(left, groups), true);
+    return true;
+  };
+
+  /* ---- editing ---- */
+  function where(groups,id){ for(var i=0;i<groups.length;i++) if(groups[i].members.indexOf(id)>-1) return groups[i]; return null; }
+  function act(kind, a, b){
+    var groups=current();
+    if(kind==='move'){
+      var from=where(groups,a); if(from) from.members.splice(from.members.indexOf(a),1);
+      if(b!==NONE){ var to=groups.find(function(g){ return g.key===b; }); if(to) to.members.push(a); }
+    }
+    else if(kind==='new'){ var f=where(groups,a); if(f) f.members.splice(f.members.indexOf(a),1); groups.push({ key:newKey(), members:[a] }); }
+    else if(kind==='split'){ groups=groups.filter(function(g){ return g.key!==a; }); }
+    else if(kind==='rest'){ var placed={}; groups.forEach(function(g){ g.members.forEach(function(id){ placed[id]=1; }); }); groups=pairUp(pool().filter(function(id){ return !placed[id]; }), groups); }
+    else if(kind==='clear'){ groups=[]; }
+    sel=null; save(groups); render();
+  }
+
+  function render(){
+    var box=document.getElementById('pairBoard'); if(!box) return;
+    var groups=current(), placed={};
+    groups.forEach(function(g){ g.members.forEach(function(id){ placed[id]=1; }); });
+    var unpaired=pool().filter(function(id){ return !placed[id]; });
+    if(sel && !placed[sel] && unpaired.indexOf(sel)<0) sel=null;
+    var nm=function(id,g){ var i=info(id,g&&g.names); return (i.avatar?i.avatar+' ':'')+escapeHtml(i.name); };
+    var chip=function(id,g){ return '<button type="button" class="pb-chip'+(sel===id?' sel':'')+'" data-id="'+id+'">'+nm(id,g)+'</button>'; };
+    var selName = sel ? escapeHtml(info(sel).name.split(' ')[0]) : '';
+    var h='<h3>Pairs</h3>';
+    h+='<p class="pb-mode">'+(live ? 'Live now. Changes reach guests right away, and each pair keeps its jar.' : 'Planning ahead. These pairs are used when you open the Shelf. Anyone you leave out gets paired randomly.')+'</p>';
+    h+='<p class="pb-hint">'+(sel ? selName+' selected. Tap someone to swap them, or tap “Move here.”' : 'Tap a name to move or swap them.')+'</p>';
+    groups.forEach(function(g,i){
+      var n=g.members.length, label = n===1 ? '<span class="warn">Needs a partner</span>' : (n===2 ? 'Pair ' : n===3 ? 'Trio ' : 'Group ')+(i+1);
+      var canMove = sel && g.members.indexOf(sel)<0;
+      h+='<div class="pb-group"><div class="pb-head"><span>'+label+'</span>'+
+         (canMove ? '<button type="button" class="pb-mini go" data-act="move" data-key="'+g.key+'">Move here</button>' : '')+
+         '<button type="button" class="pb-mini" data-act="split" data-key="'+g.key+'">Split up</button></div>'+
+         '<div class="pb-chips">'+g.members.map(function(id){ return chip(id,g); }).join('')+'</div></div>';
+    });
+    var canUnpair = sel && placed[sel];
+    h+='<div class="pb-group none"><div class="pb-head"><span>Not paired yet</span>'+(canUnpair ? '<button type="button" class="pb-mini go" data-act="move" data-key="'+NONE+'">Move here</button>' : '')+'</div>'+
+       '<div class="pb-chips">'+(unpaired.length ? unpaired.map(function(id){ return chip(id); }).join('') : '<span class="pb-empty">Everyone has a partner.</span>')+'</div></div>';
+    if(sel) h+='<button type="button" class="pb-act" data-act="new">Start a new pair with '+selName+'</button>';
+    if(unpaired.length && (unpaired.length>=2 || groups.length)) h+='<button type="button" class="pb-act" data-act="rest">Pair everyone left randomly</button>';
+    if(groups.length) h+='<button type="button" class="pb-act danger" data-act="clear">'+(live ? 'Clear all pairs' : 'Clear the plan')+'</button>';
+    box.innerHTML=h;
+  }
+
+  function onClick(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.id){
+      var id=b.dataset.id;
+      if(!sel){ sel=id; return render(); }
+      if(sel===id){ sel=null; return render(); }
+      var groups=current(), ga=where(groups,sel), gb=where(groups,id);
+      if(!ga && !gb){ sel=id; return render(); }            // both unpaired: just switch the selection
+      if(ga) ga.members[ga.members.indexOf(sel)]=id;
+      if(gb) gb.members[gb.members.indexOf(id)]=sel;
+      if(ga && gb && ga===gb){ sel=null; return render(); }  // same pair: nothing to swap
+      sel=null; save(groups); return render();
+    }
+    var a=b.dataset.act;
+    if(a==='move') return act('move', sel, b.dataset.key);
+    if(a==='new') return act('new', sel);
+    if(a==='split') return act('split', b.dataset.key);
+    if(a==='rest') return act('rest');
+    if(a==='clear'){
+      if(!confirm(live ? 'Clear all pairs? Everyone loses their partner and their jar progress.' : 'Clear the planned pairs?')) return;
+      return act('clear');
+    }
+  }
+
+  /* "View / edit pairs" button on the Shelf card: jump to the board and flash it */
+  document.addEventListener('click', function(e){
+    var b=e.target.closest && e.target.closest('#btnEditPairs'); if(!b) return;
+    if(window.initPairBoard) window.initPairBoard();
+    render();
+    var box=document.getElementById('pairBoard'); if(!box) return;
+    box.scrollIntoView({behavior:'smooth', block:'start'});
+    box.style.transition='box-shadow .3s'; box.style.boxShadow='0 0 0 2px var(--gold,#f2c14e)';
+    setTimeout(function(){ box.style.boxShadow='none'; }, 1400);
+  });
+
+  window.initPairBoard=function(){
+    if(started) return; started=true;
+    var host=document.getElementById('hostRosterContainer'), list=document.getElementById('hostList');
+    var box=document.createElement('div'); box.id='pairBoard';
+    list.parentNode.insertBefore(box, list.nextSibling);
+    box.addEventListener('click', onClick);
+    ref(pPath()).on('value', function(s){ livePairs=s.val(); live=!!(livePairs && Object.keys(livePairs).length); render(); });
+    ref(planPath()).on('value', function(s){ planned=s.val(); render(); });
+    var later=function(){ setTimeout(render,80); };     // wait for the roster to refresh first
+    ref('events/'+EVENT_ID+'/attendees').on('value', later);
+    ref('events/'+EVENT_ID+'/unmatched').on('value', later);
+    render();
+  };
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ try{ if(isHost && typeof ref==='function') window.initPairBoard(); }catch(e){} }, 1200); });
+})();
+</script>
+
 </body>
 </html>
