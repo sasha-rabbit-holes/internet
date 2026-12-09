@@ -2581,7 +2581,6 @@ body[data-phase="closer"] .sky {
       <hr class="credits-rule">
       <h3 class="credits-sub">Credits</h3>
       <p>concept, design &amp; direction by <a href="https://www.instagram.com/z3xhwi14" target="_blank" rel="noopener">Sasha</a></p>
-      <p>technical build: Claude (code)</p>
       <p>visual assets: room art by <a href="https://itch.io/profile/bongseng" target="_blank" rel="noopener">Bongseng</a>, flower dome by <a href="https://codepen.io/editor/sumit011/pen/01a25663-4d4c-713b-b2fb-edb0513faea3" target="_blank" rel="noopener">sumit011</a>, candle by <a href="https://codepen.io/antoniandre" target="_blank" rel="noopener">Antoni Andre</a></p>
     </div>
   </div>
@@ -2955,32 +2954,69 @@ body[data-phase="closer"] .sky {
      order) taken from QUESTIONS. Both partners get the same scrolls in the same order, and a draw shows up on both phones. -->
 <div class="jr" id="scrollJar">
   <div class="jr-intro">
-    <h2 class="jr-title">The Shelf</h2>
     <p class="jr-text" id="jrIntroText">Someone left a jar of scrolls on the shelf, meant for you and your partner. Unroll them one at a time and take turns answering the question inside, until the jar is empty.</p>
   </div>
-  <button type="button" class="jr-jar" id="jrJar" aria-label="Draw a scroll"><svg id="jrSvg" viewBox="0 0 240 275" aria-hidden="true"></svg></button>
+  <div class="jr-stage">
+    <div class="jr-glow" aria-hidden="true"></div>
+    <div class="jr-dark" id="jrDark" aria-hidden="true"></div>
+    <div class="jr-candle" aria-hidden="true"><span class="hs-candle" style="--t:1.30s;--d:-0.00s"><span class="wick"><span class="flame-intensity"><span class="flame"></span></span></span></span></div>
+    <button type="button" class="jr-jar" id="jrJar" aria-label="Draw a scroll"><svg id="jrSvg" viewBox="0 0 240 275" aria-hidden="true"></svg></button>
+  </div>
   <div class="jr-tap" id="jrTap">Tap the jar to draw a scroll</div>
+  <div class="jr-sub" id="jrSub" hidden>you know speaking in a foreign language isn’t always easy, but you did it! give yourself a pat on the back, smartie (˶ᵔ ᵕ ᵔ˶)</div>
+  <button type="button" class="jr-skip" id="jrSkip" hidden></button>
 
   <div class="jr-ov" id="jrOv">
     <div class="jr-scroll">
       <button type="button" class="jr-close" id="jrClose" aria-label="Close scroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg></button>
       <div class="jr-rod"></div>
-      <div class="jr-roll" id="jrRoll"><div class="jr-paper"><p id="jrQ"></p></div></div>
+      <div class="jr-roll" id="jrRoll"><div class="jr-paper"><p id="jrQ"></p><div class="jr-hint">if you’d like a different question, you can always unroll another scroll ᥣ᭡.ִֶָ𓂃</div></div></div>
       <div class="jr-rod"></div>
     </div>
+    <div class="jr-by" id="jrBy"></div>
   </div>
 </div>
 <style>
   .jr{ flex:none; position:relative; width:100%; display:flex; flex-direction:column; align-items:center; }
-  .jr-intro{ width:min(88vw,360px); margin:14px auto 0; text-align:center; }
+  .jr-intro{ width:min(88vw,360px); margin:62px auto 0; text-align:center; }
   .jr-title{ margin:0 0 clamp(16px,3vh,26px); font-family:'Bodoni Moda','Playfair Display',serif; font-weight:400; text-transform:uppercase; letter-spacing:-.05em; font-size:clamp(32px,10vw,44px); line-height:1; white-space:nowrap; color:#faf1ea; text-shadow:none; }
   .jr-text{ margin:0; font-family:'Bodoni Moda','Playfair Display',serif; font-weight:400; font-size:13.5px; line-height:1.5; color:#faf1ea; text-wrap:balance; }
-  .jr-jar{ margin:clamp(18px,4vh,34px) auto 0; padding:0; width:min(56vw,220px); background:none; border:0; cursor:pointer; filter:drop-shadow(0 16px 18px rgba(0,0,0,.35)); }
+  /* the shelf, the candle and its glow */
+  .jr-stage{ --jw:min(56vw,220px); position:relative; display:flex; justify-content:center; align-items:flex-end; width:100%; margin:clamp(34px,7vh,60px) auto 0; }
+  .jr-stage::after{ content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:calc(var(--jw)*13/240 - 7px); width:min(94vw,372px); height:7px; border-radius:3px; background:linear-gradient(180deg,rgba(250,241,234,.34),rgba(250,241,234,.12)); box-shadow:0 10px 18px rgba(0,0,0,.28); z-index:1; pointer-events:none; }
+  .jr-candle{ position:absolute; z-index:2; bottom:calc(var(--jw)*13/240 - 1px); left:calc(50% + var(--jw)/2 + 8px); width:58px; height:70px; pointer-events:none; }
+  .jr-candle .hs-candle{ left:50%; top:auto; bottom:0; transform:translateX(-50%); font-size:19px; }
+  .jr-candle .hs-candle::before{ display:none; }
+  .jr-candle svg{ display:block; width:100%; height:auto; overflow:visible; }
+  /* real-candle lighting: bright at the flame, darker the further you get */
+  .jr-dark{ position:fixed; inset:0; z-index:4; pointer-events:none; opacity:0; transition:opacity .6s; --cx:50%; --cy:50%;
+    background:radial-gradient(circle at var(--cx) var(--cy), rgba(8,4,2,0) 0, rgba(8,4,2,.06) 70px, rgba(8,4,2,.38) 190px, rgba(8,4,2,.62) 330px, rgba(8,4,2,.76) 520px); }
+  .jr-dark.on{ opacity:1; animation:jrDarkFlick 3.1s ease-in-out infinite; }
+  @keyframes jrDarkFlick{ 0%,100%{ opacity:1; } 25%{ opacity:.9; } 50%{ opacity:.97; } 75%{ opacity:.88; } }
+  @media (prefers-reduced-motion:reduce){ .jr-dark.on{ animation:none; } }
+  .jr-glow{ position:absolute; z-index:0; pointer-events:none; width:340px; height:340px; left:calc(50% + var(--jw)/2 + 37px); bottom:calc(var(--jw)*13/240 + 62px); margin-left:-170px; margin-bottom:-170px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,184,100,.42) 0%, rgba(255,150,80,.2) 30%, rgba(255,130,70,.07) 55%, rgba(255,130,70,0) 70%); animation:jrGlowPulse 3.4s ease-in-out infinite; }
+  .jr-flame{ transform-box:fill-box; transform-origin:50% 100%; animation:jrFlame 2.6s ease-in-out infinite; }
+  @keyframes jrFlame{ 0%,100%{ transform:scale(1,1) skewX(0deg); } 18%{ transform:scale(.96,1.05) skewX(-2.5deg); } 40%{ transform:scale(1.04,.96) skewX(2deg); } 62%{ transform:scale(.97,1.04) skewX(-1.5deg); } 82%{ transform:scale(1.02,.98) skewX(1.8deg); } }
+  @keyframes jrGlowPulse{ 0%,100%{ opacity:.82; transform:scale(1); } 30%{ opacity:1; transform:scale(1.04); } 55%{ opacity:.76; transform:scale(.97); } 80%{ opacity:.95; transform:scale(1.02); } }
+  @media (prefers-reduced-motion:reduce){ .jr-flame,.jr-glow{ animation:none; } }
+  .jr-jar{ position:relative; z-index:2; margin:0; padding:0; width:min(56vw,220px); background:none; border:0; cursor:pointer; filter:drop-shadow(0 16px 18px rgba(0,0,0,.35)); }
   .jr-jar svg{ display:block; width:100%; height:auto; overflow:visible; }
   .jr-jar:active svg{ transform:scale(.98); }
   .jr-tap{ margin:clamp(14px,3vh,26px) auto clamp(24px,5vh,48px); font-family:'Bodoni Moda','Playfair Display',serif; font-weight:500; font-size:15px; letter-spacing:.2em; text-transform:uppercase; color:#faf1ea; text-align:center; padding:0 20px; animation:jrFlick 1.8s ease-in-out infinite; }
   .jr-tap.still{ animation:none; }
   @keyframes jrFlick{ 0%,100%{ opacity:1; } 50%{ opacity:.25; } }
+  .jr-jar.wait{ cursor:default; opacity:.55; }
+  .jr-jar.mine{ animation:jrGlow 2s ease-in-out infinite; }
+  @keyframes jrGlow{ 0%,100%{ filter:drop-shadow(0 16px 18px rgba(0,0,0,.35)); } 50%{ filter:drop-shadow(0 0 22px rgba(250,241,234,.55)); } }
+  .jr-sub{ width:min(84vw,340px); margin:-22px auto 34px; text-align:center; font-family:'Cormorant Garamond',serif; font-size:15px; line-height:1.4; color:#faf1ea; opacity:.85; }
+  .jr-sub[hidden]{ display:none; }
+  #jrRefill{ font-family:'Bodoni Moda','Playfair Display',serif; font-size:13px; letter-spacing:.22em; text-transform:uppercase; fill:#faf1ea; }
+  .jr-hint{ margin:-14px 0 0; padding:0 26px 22px; text-align:center; font-family:'Cormorant Garamond',serif; font-size:14px; line-height:1.35; color:#2b2118; opacity:0; transition:opacity .6s ease .6s; }
+  .jr-roll.open .jr-hint{ opacity:.55; }
+  .jr-skip{ margin:-30px auto 34px; padding:6px 10px; background:none; border:0; font-family:'Cormorant Garamond',serif; font-size:16px; color:#faf1ea; opacity:.7; text-decoration:underline; cursor:pointer; }
+  .jr-skip[hidden]{ display:none; }
+  .jr-by{ font-family:'Bodoni Moda','Playfair Display',serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#faf1ea; opacity:.75; text-align:center; }
   .jr-sc{ transition:transform .55s cubic-bezier(.4,0,.2,1), opacity .5s ease; }
   .jr-sc.lift{ transform:translateY(-62px); }
   .jr-sc.gone{ transform:translateY(-62px); opacity:0; }
@@ -3022,7 +3058,8 @@ body[data-phase="closer"] .sky {
   }
   h+='<path d="M70 52 L70 70 C70 90 40 100 40 130 L40 240 Q40 262 62 262 L178 262 Q200 262 200 240 L200 130 C200 100 170 90 170 70 L170 52 Z" fill="rgba(250,241,234,.12)" stroke="rgba(250,241,234,.6)" stroke-width="2.5" stroke-linejoin="round"/>'+
      '<path d="M52 128 L52 232" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round" fill="none"/>'+
-     '<rect x="62" y="44" width="116" height="12" rx="6" fill="rgba(250,241,234,.2)" stroke="rgba(250,241,234,.75)" stroke-width="2.5"/>';
+     '<rect x="62" y="44" width="116" height="12" rx="6" fill="rgba(250,241,234,.2)" stroke="rgba(250,241,234,.75)" stroke-width="2.5"/>'+
+     '<text id="jrRefill" x="120" y="178" text-anchor="middle" style="display:none">tap to refill</text>';
   svg.innerHTML=h;
   function markGone(n){ for(var k=0;k<n&&k<10;k++){ var el=$('jrSc'+GONE_ORDER[k]); if(el){ el.classList.remove('lift'); el.classList.add('gone'); } } }
 
@@ -3031,7 +3068,7 @@ body[data-phase="closer"] .sky {
   function rng(seed){ var a=seed>>>0; return function(){ a=(a+0x6D2B79F5)|0; var t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
   function buildDeck(){
     var Q=(typeof QUESTIONS!=='undefined' && QUESTIONS && QUESTIONS.length)?QUESTIONS:[{q:'What is the best thing that happened to you this week?',depth:'light'}];
-    var r=rng(hash('jar:'+(pairId||soloSeed)));
+    var r=rng(hash('jar:'+(pairId||soloSeed)+':'+round));
     function shuf(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
     function pick(d,n){ return shuf(Q.filter(function(x){ return x.depth===d; })).slice(0,n); }
     var d=pick('light',4).concat(pick('medium',3),pick('heavy',3));
@@ -3041,54 +3078,98 @@ body[data-phase="closer"] .sky {
   }
   function ensureDeck(){ if(!deck) buildDeck(); }
 
-  /* ---- UI ---- */
-  function tapText(){
-    tap.classList.toggle('still', drawn>=TOTAL);
-    tap.textContent = drawn>=TOTAL ? 'The jar is empty. Beautifully done.' : (drawn===0 ? 'Tap the jar to draw a scroll' : 'Tap the jar to draw another');
+  /* ---- who's who ---- */
+  var jar=$('jrJar'), skip=$('jrSkip'), by=$('jrBy');
+  var members=[], nameOf={}, resolved=false, waiters=[], force=false, shownN=0, lastBy=null, pairTried=false, round=0, sub=$('jrSub'), refillTxt=$('jrRefill');
+  function first(x){ return String(x||'').split(' ')[0]; }
+  function myId(){ try{ return (typeof me!=='undefined' && me) ? me.id : null; }catch(e){ return null; } }
+  function buildNames(){
+    nameOf={};
+    try{ if(typeof me!=='undefined' && me && me.id) nameOf[me.id]=first(me.name)||'You'; }catch(e){}
+    (window.myPartners||[]).forEach(function(p){ if(p && p.id) nameOf[p.id]=first(p.name); });
+  }
+  function pullerId(){ return members.length ? members[drawn % members.length] : myId(); }   // turns rotate: you, partner, you, ...
+  function myTurn(){ return !pairId || !members.length || pullerId()===myId(); }
+  function nameFor(id){ return id===myId() ? 'You' : (nameOf[id] || 'Your partner'); }
+
+  /* ---- UI (re-drawn from the shared state every time it changes) ---- */
+  function render(){
+    buildNames();
+    var done=drawn>=TOTAL, mine=myTurn(), wait=!done && !mine, paired=!!(pairId && members.length), left=TOTAL-drawn;
+    jar.classList.toggle('mine', !done && mine && paired);
+    jar.classList.toggle('wait', wait);
+    jar.setAttribute('aria-disabled', wait?'true':'false');
+    tap.classList.toggle('still', done||wait);
+    sub.hidden=!done; refillTxt.style.display=done?'':'none';
+    skip.hidden=!wait;
+    if(done) tap.textContent='yayy, diva... the jar is empty.';
+    else if(wait){ var pn=nameFor(pullerId()); tap.textContent='Waiting for '+pn+' to unroll the scroll'; skip.textContent='Not here? Unroll it for '+pn+' instead'; }
+    else tap.textContent = (paired?'Your turn: ':'') + (left===1 ? (paired?'tap to unroll your last scroll':'Tap to unroll your last scroll') : (paired?'tap the jar to unroll a scroll':'Tap the jar to unroll a scroll'));
+    by.textContent = (paired && lastBy && drawn>0) ? (lastBy===myId() ? 'You unrolled this scroll' : nameFor(lastBy)+' unrolled this scroll') : '';
   }
   function showScroll(n){
-    ensureDeck();
-    function fill(){ $('jrQ').textContent=deck[n-1].q.replace(/"([^"]*)"/g,'\u201C$1\u201D').replace(/'/g,'\u2019'); roll.classList.add('open'); }
+    ensureDeck(); shownN=n;
+    function fill(){ if(shownN!==n) return; $('jrQ').textContent=deck[n-1].q.replace(/"([^"]*)"/g,'\u201C$1\u201D').replace(/'/g,'\u2019'); roll.classList.add('open'); }
     if(ov.classList.contains('on')){ roll.classList.remove('open'); setTimeout(fill,700); }
     else { roll.classList.remove('open'); ov.classList.add('on'); setTimeout(fill,120); }
   }
-  function commit(n,local){
-    drawn=n; markGone(n); tapText();
-    if(local && pairId){ try{ ref('events/'+EVENT_ID+'/pairs/'+pairId+'/jarDrawn').set(n); }catch(e){} }
-    showScroll(n);
+  function hideScroll(){ ov.classList.remove('on'); roll.classList.remove('open'); shownN=0; }
+
+  /* ---- shared state: pairs/<pair>/jar = {drawn, open, by}. Both phones render from it. ---- */
+  function jarPath(){ return 'events/'+EVENT_ID+'/pairs/'+pairId+'/jar'; }
+  function push(n,open){ if(!pairId) return; try{ ref(jarPath()).set({drawn:n, open:open, by:myId(), round:round, t:Date.now()}); }catch(e){} }
+  function resetJar(){ for(var k=0;k<10;k++){ var el=$('jrSc'+k); if(el) el.classList.remove('gone','lift'); } }
+  function apply(st){
+    var n=Math.min(TOTAL,Math.max(0,Number(st&&st.drawn)||0)), open=!!(st&&st.open)&&n>0;
+    if(st&&st.by) lastBy=st.by;
+    var r=Number(st&&st.round)||0; if(r!==round){ round=r; deck=null; resetJar(); }
+    drawn=n; ensureDeck(); markGone(n);
+    if(open){ if(!ov.classList.contains('on') || shownN!==n) showScroll(n); }
+    else if(ov.classList.contains('on')) hideScroll();
+    render();
   }
+  function commit(n){ drawn=n; lastBy=myId(); markGone(n); showScroll(n); render(); push(n,true); }
+  function refill(){ ready(function(){ round+=1; deck=null; drawn=0; lastBy=myId(); resetJar(); hideScroll(); render(); push(0,false); }); }
+  function closeScroll(){ hideScroll(); render(); push(drawn,false); }          // X on either phone closes both
   function draw(){
-    if(busy || ov.classList.contains('on') || drawn>=TOTAL) return;
-    busy=true; initPair(); ensureDeck();
-    var el=$('jrSc'+GONE_ORDER[drawn]); if(el) el.classList.add('lift');
-    setTimeout(function(){ commit(drawn+1,true); busy=false; },550);
+    if(busy || ov.classList.contains('on')) return;
+    if(drawn>=TOTAL){ refill(); return; }
+    if(resolved && !myTurn() && !force) return;
+    busy=true;
+    ready(function(){
+      if(!myTurn() && !force){ busy=false; render(); return; }
+      force=false; ensureDeck();
+      var el=$('jrSc'+GONE_ORDER[drawn]); if(el) el.classList.add('lift');
+      setTimeout(function(){ commit(drawn+1); busy=false; },550);
+    });
   }
-  $('jrJar').addEventListener('click',draw);
-  function closeScroll(){ ov.classList.remove('on'); roll.classList.remove('open'); tapText(); }
+  jar.addEventListener('click',draw);
+  skip.addEventListener('click',function(){ force=true; draw(); });
   $('jrClose').addEventListener('click',closeScroll);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && ov.classList.contains('on')) closeScroll(); });
 
-  /* ---- partners: names in the intro + same deck + a draw shows on both phones ---- */
+  /* ---- find my pair (the deck is only built once the pair is known, so both phones draw the same order) ---- */
+  function finish(){ if(resolved) return; resolved=true; var w=waiters; waiters=[]; w.forEach(function(f){ f(); }); render(); }
+  function ready(cb){ if(resolved) return cb(); waiters.push(cb); initPair(); setTimeout(finish,3500); }
+  function initPair(){ try{
+    if(pairId||pairTried||typeof me==='undefined'||!me||typeof ref!=='function') return;
+    pairTried=true;
+    ref('events/'+EVENT_ID+'/pairs').once('value').then(function(sn){
+      var all=sn.val()||{}, key=Object.keys(all).find(function(k){ return ((all[k]&&all[k].members)||[]).indexOf(me.id)>-1; });
+      if(!key){ finish(); return; }
+      pairId=key; members=((all[key].members)||[]).slice(); deck=null;
+      ref(jarPath()).on('value',function(snap){ apply(snap.val()); finish(); });
+    }, function(){ finish(); });
+  }catch(e){ finish(); } }
+
   function names(){
     var n=(window.myPartners||[]).map(function(p){ return (p.name||'').split(' ')[0]; }).filter(Boolean);
-    var who = n.length ? 'you and '+(n.length>1 ? n.slice(0,-1).join(', ')+' and '+n[n.length-1] : n[0]) : 'you and your partner';
+    var all=['you'].concat(n), who = n.length ? (all.length>2 ? all.slice(0,-1).join(', ')+' and '+all[all.length-1] : 'you and '+n[0]) : 'you and your partner';
     $('jrIntroText').textContent = 'Someone left a jar of scrolls on the shelf, meant for '+who+'. Unroll them one at a time and take turns answering the question inside, until the jar is empty.';
   }
-  names(); var nt=0, ni=setInterval(function(){ names(); if(++nt>20) clearInterval(ni); },1000);
-  function initPair(){ try{
-    if(pairId||typeof me==='undefined'||!me||typeof ref!=='function') return;
-    ref('events/'+EVENT_ID+'/pairs').once('value').then(function(sn){
-      var all=sn.val()||{}, key=Object.keys(all).find(function(k){ return ((all[k]&&all[k].members)||[]).indexOf(me.id)>-1; }); if(!key) return;
-      pairId=key; if(drawn===0) deck=null;                       // switch to the pair's shared order before anything is drawn
-      if(!listening){ listening=true; ref('events/'+EVENT_ID+'/pairs/'+key+'/jarDrawn').on('value',function(snap){
-        var n=Math.min(TOTAL,Math.max(0,Number(snap.val())||0));
-        if(firstSnap){ firstSnap=false; if(n>drawn){ ensureDeck(); drawn=n; markGone(n); tapText(); } return; }
-        if(n>drawn){ ensureDeck(); drawn=n; markGone(n); tapText(); showScroll(n); }
-      }); }
-    });
-  }catch(e){} }
+  names(); var nt=0, ni=setInterval(function(){ names(); render(); if(++nt>20) clearInterval(ni); },1000);
   setTimeout(initPair,1500);
-  tapText();
+  render();
 })();
 </script>
 
@@ -4834,6 +4915,8 @@ const HOST_STOP_NAMES = {
 const HOST_STOP_SHORT = { roulette: 'STOP 1', garden: 'Shelf', aita: 'Laptop', closer: 'Painting' };
 
 const hostEv = () => `events/${EVENT_ID}`;
+// Pairs are kept per object: the Shelf ('garden') keeps its original path, every other object gets its own list.
+const pairsPath = key => (!key || key === 'garden') ? `events/${EVENT_ID}/pairs` : `events/${EVENT_ID}/pairings/${key}`;
 
 // --- LOCK / UNLOCK a single stop (same behaviour each stop always had) ---
 function setLock(key, unlock) {
@@ -4872,13 +4955,15 @@ async function toggleLock(key) {
 }
 
 // --- GARDEN: pair everyone up, but never reshuffle if pairs already exist ---
-async function ensurePairs() {
-  const snap = await ref(`${hostEv()}/pairs`).once('value');
+async function ensurePairs(key, label) {
+  key = key || 'garden';
+  if (label && key !== 'garden') ref(`events/${EVENT_ID}/pairMeta/${key}/name`).set(label);
+  const snap = await ref(pairsPath(key)).once('value');
   if (snap.val()) return true; // already matched, so a re-open keeps everyone's partner
   if (matchPool().length < 2) {
     return confirm("Fewer than 2 guests are checked in, so nobody can be matched yet. Open the Garden anyway?");
   }
-  return matchPeople();
+  return matchPeople(key);
 }
 
 // --- THE ONE BUTTON: open a stop = match/timer (Garden only) + unlock + "We're here" ---
@@ -5111,7 +5196,8 @@ document.getElementById('btnDimRecap')?.addEventListener('click', async () => {
 });
 
 // HOST ACTION: Match People
-function matchPeople() {
+function matchPeople(key) {
+  key = key || 'garden';
   const pool = matchPool();
   if (pool.length < 2) {
     alert("You need at least 2 checked guests to match people.");
@@ -5158,8 +5244,11 @@ function matchPeople() {
   }
 
   // Push personal pairings to the driveway display, and global pairs to the Garden
-  ref(`events/${EVENT_ID}/gpsRoulette/pairings`).set(individualPairings);
-  ref(`events/${EVENT_ID}/pairs`).set(globalPairs);
+  // remember names inside each pair so any screen can say who your partner is
+  const nm = {}; pool.forEach(g => { if (g && g.id) nm[g.id] = g.name || ''; });
+  Object.keys(globalPairs).forEach(k => { globalPairs[k].names = {}; globalPairs[k].members.forEach(id => { globalPairs[k].names[id] = nm[id] || ''; }); });
+  if (key === 'garden') ref(`events/${EVENT_ID}/gpsRoulette/pairings`).set(individualPairings);   // Shelf popup + driveway display
+  ref(pairsPath(key)).set(globalPairs);
   return true;
 }
 
@@ -5179,6 +5268,72 @@ document.getElementById('btnUnmatchPeople')?.addEventListener('click', () => {
   ref(`events/${EVENT_ID}/gpsRoulette/pairings`).set(null);
   ref(`events/${EVENT_ID}/pairs`).set(null);
 });
+
+
+/* =====================================================================
+   PAIRS, PER OBJECT
+   Every object can have its own set of pairs (host card -> Pairs: Match / Reshuffle / Clear).
+   Shelf = 'garden' (original path). Any other object = events/<id>/pairings/<objectKey>/<pairId>.
+   Inside a screen for an object:
+     const p = await Pairs.mine('o_abc');     // null if not matched, else {id, members, partners:[{id,name}], ref(sub)}
+     p.ref('answers').on('value', ...)        // shared data between the pair, private to this object+pair
+     Pairs.watch('o_abc', p => ...)           // re-runs when the host matches / reshuffles / clears
+   To add one: put { key:'myobj', name:'My Object', pairs:true } in STOPS (host panel). That key IS its pair id space.
+   ===================================================================== */
+async function reshufflePairs(key){
+  key = key || 'garden';
+  const snap = await ref(pairsPath(key)).once('value');
+  if (snap.val() && !confirm('Everyone already has a partner here. Re-shuffle and give everyone a new one?')) return;
+  matchPeople(key);
+}
+function clearPairs(key){
+  key = key || 'garden';
+  if (!confirm('Clear the pairs for this object? This removes the popup for everyone.')) return;
+  if (key === 'garden') ref(`events/${EVENT_ID}/gpsRoulette/pairings`).set(null);
+  ref(pairsPath(key)).set(null);
+}
+window.Pairs = (function(){
+  async function mine(key){
+    if (typeof me === 'undefined' || !me) return null;
+    const all = (await ref(pairsPath(key)).once('value')).val() || {};
+    const id = Object.keys(all).find(k => ((all[k] && all[k].members) || []).includes(me.id));
+    if (!id) return null;
+    const pr = all[id], nm = pr.names || {};
+    return { key, id, members: pr.members || [],
+      partners: (pr.members || []).filter(m => m !== me.id).map(m => ({ id: m, name: nm[m] || '' })),
+      ref: sub => ref(pairsPath(key) + '/' + id + (sub ? '/' + sub : '')) };
+  }
+  function watch(key, cb){ const r = ref(pairsPath(key)); const h = () => mine(key).then(cb); r.on('value', h); return () => r.off('value', h); }
+  return { mine, watch, path: pairsPath };
+})();
+
+// popup for every non-Shelf object: "You're with X for <object>" (once per exact pairing; a reshuffle brings it back)
+(function(){
+  let started = false;
+  function start(){
+    if (started || typeof me === 'undefined' || !me || typeof ref !== 'function' || typeof EVENT_ID === 'undefined') return;
+    started = true;
+    ref(`events/${EVENT_ID}/pairings`).on('value', async snap => {
+      const all = snap.val() || {};
+      const known = Object.keys(all);
+      for (const key of known){
+        const pairs = all[key] || {}, id = Object.keys(pairs).find(k => ((pairs[k] && pairs[k].members) || []).includes(me.id));
+        const lsKey = 'fsc_pair_toast_' + EVENT_ID + '_' + key;
+        if (!id){ localStorage.removeItem(lsKey); continue; }
+        const mem = pairs[id].members || [], nm = pairs[id].names || {}, sig = mem.slice().sort().join(',');
+        if (localStorage.getItem(lsKey) === sig) continue;
+        localStorage.setItem(lsKey, sig);
+        const others = mem.filter(m => m !== me.id).map(m => (nm[m] || '').split(' ')[0]).filter(Boolean);
+        const list = others.length > 1 ? others.slice(0, -1).join(', ') + ' and ' + others[others.length - 1] : (others[0] || 'someone');
+        let oname = 'this one'; try { oname = (await ref(`events/${EVENT_ID}/pairMeta/${key}/name`).once('value')).val() || (await ref(`events/${EVENT_ID}/objects/${key}/name`).once('value')).val() || oname; } catch(e){}
+        showSashaToast({ title: 'Your Partner(s)', body: "For the " + oname + ", you're with " + list + ".", fullText: true, vibrateMs: 60, actionLabel: 'Got it' });
+      }
+      // objects whose pairs were wiped entirely: forget the seen-marker so a new match pops again
+      Object.keys(localStorage).forEach(k => { const pre = 'fsc_pair_toast_' + EVENT_ID + '_'; if (k.indexOf(pre) === 0 && known.indexOf(k.slice(pre.length)) < 0) localStorage.removeItem(k); });
+    });
+  }
+  const t = setInterval(() => { start(); if (started) clearInterval(t); }, 800);
+})();
 
 // EVERYONE (the host included, since Sasha is matched like any other guest):
 // listen for the match execution and show the partner reveal.
@@ -5858,7 +6013,7 @@ function pbPick(i, pairId, el){
   /* ---- THE button: UNLOCK does everything, LOCK undoes everything ---- */
   async function toggle(s){
     if (!isOpen(s)){
-      if (s.pairs && !(await ensurePairs())) return;                       // match everyone (keeps existing pairs)
+      if (s.pairs && !(await ensurePairs(s.key, s.name))) return;                       // match everyone (keeps existing pairs)
       if (s.custom) await ref(E() + '/objects/' + s.key + '/open').set(true);
       else { setLock(s.key, true); ref(E() + '/hubs/current').set(s.key); }   // unlock for everyone + "we're here"
       startTimer(s.key);                                                   // 40 min timer
@@ -5881,9 +6036,9 @@ function pbPick(i, pairId, el){
     else if (a === 'stop') stopTimer();
     else if (a === 'glow') setFx(s.key, { glow:!f.glow });
     else if (a === 'hint') setFx(s.key, { hint:!f.hint });
-    else if (a === 'match') ensurePairs();
-    else if (a === 'shuffle') $('btnMatchPeople').click();
-    else if (a === 'clear') $('btnUnmatchPeople').click();
+    else if (a === 'match') ensurePairs(s.key, s.name);
+    else if (a === 'shuffle') reshufflePairs(s.key);
+    else if (a === 'clear') clearPairs(s.key);
     else if (a === 'remove' && s.key !== 'leftdoor' && confirm('Remove ' + s.name + '?')){ ref(E() + '/objects/' + s.key).set(null); ref(E() + '/fx/' + s.key).set(null); }
     if (a === 'main' && fromHold) setTimeout(closeHold, 700);   // from the room: do it, then let you see it happen
   };
@@ -5897,6 +6052,18 @@ function pbPick(i, pairId, el){
   // tick only the clock text, so typing in a minutes box is never interrupted
   setInterval(() => { document.querySelectorAll('.hc-left').forEach(el => { el.textContent = left(); }); renderMarks(); }, 1000);
   render();
+})();
+</script>
+<script>
+(function(){
+  var d=document.getElementById('jrDark'), jr=document.getElementById('scrollJar');
+  if(!d||!jr) return;
+  var c=jr.querySelector('.jr-candle .hs-candle'), vis=false;
+  function pos(){ if(!vis) return; var r=c.getBoundingClientRect(); d.style.setProperty('--cx',(r.left+r.width/2)+'px'); d.style.setProperty('--cy',(r.top-8)+'px'); }
+  function set(v){ vis=v; d.classList.toggle('on',v); pos(); }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ set(e[0].isIntersecting); },{threshold:.15}).observe(jr); else set(true);
+  addEventListener('scroll',pos,true); addEventListener('resize',pos);
+  setInterval(pos,400);
 })();
 </script>
 </body>
