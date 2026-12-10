@@ -5016,6 +5016,13 @@ function lapToggleBank(){ const b=document.getElementById('lapBank'); b.style.di
 function lapClear(){ if(confirm('Empty the inbox for everyone?')) ref(lapPath()).set(null); }
 (function(){
   if(isHost){ document.getElementById('lapHost').style.display='flex'; document.getElementById('state-aita').classList.add('lap-ishost'); }
+  function lapFitHost(){
+    const d=document.getElementById('hdock'), el=document.getElementById('state-aita');
+    let pad=120;
+    if(d){ const r=d.getBoundingClientRect(); if(r.height>0) pad=Math.ceil(innerHeight-r.top)+14; }
+    el.style.paddingBottom=pad+'px';
+  }
+  if(isHost){ lapFitHost(); setInterval(lapFitHost,800); addEventListener('resize',lapFitHost); }
   lapRender();
   ref(lapPath()).on('value',snap=>{
     const v=snap.val()||{};
