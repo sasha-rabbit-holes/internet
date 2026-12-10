@@ -5309,15 +5309,14 @@ function lapBuildStory(si){
 }
 function lapStoryUI(){
   var n=lapChunksCur.length, shown=lapProg[lapSi], done=shown>=n, r=document.getElementById('lapRead');
-  var nb=document.getElementById('cfNext'); nb.style.display=done?'none':'block'; nb.textContent='READ MORE ▸  '+shown+' / '+n;
+  var nb=document.getElementById('cfNext'); nb.style.display=done?'none':'block'; nb.textContent='READ MORE ▸';
   r.querySelectorAll('.cf-ruling,.lap-votes,.cf-backbottom').forEach(function(e){ e.style.display=done?'':'none'; });
 }
 function lapNextChunk(){
   if(lapSi===null) return; var n=lapChunksCur.length, shown=lapProg[lapSi]; if(shown>=n) return;
-  var el=lapAddChunk(shown,true); lapProg[lapSi]=shown+1; lapStoryUI();
+  var el=lapAddChunk(shown,true); for(var k=shown+1;k<n;k++) lapAddChunk(k,true); lapProg[lapSi]=n; lapStoryUI();
   setTimeout(function(){
-    if(lapProg[lapSi]>=n){ var rl=document.querySelector('#lapRead .cf-ruling'); if(rl) rl.scrollIntoView({behavior:'smooth',block:'start'}); }
-    else el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    el.scrollIntoView({behavior:'smooth',block:'start'});
   },60);
 }
 function lapOpen(i){
