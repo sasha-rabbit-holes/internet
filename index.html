@@ -2596,6 +2596,9 @@ body[data-phase="closer"] .sky {
   #lapCount{display:none;}
   #state-aita .back-btn{top:calc(env(safe-area-inset-top,0px) + 5px);width:30px;height:30px;font-size:16px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;}
   .lap-titlebar{min-height:calc(env(safe-area-inset-top,0px) + 40px);}
+  /* host: leave room for the host dock (Roster / Pairs / Controls) that sits over the bottom of the screen */
+  #state-aita.lap-ishost{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px);}
+  .lap-status{padding-bottom:8px;}
 </style>
 <style>
 /* candlelit room: the art is dimmed, the candles sit above it and are not */
@@ -3412,7 +3415,7 @@ body[data-phase="closer"] .sky {
     <div class="lap-device">
       <div class="lap-bezel">
         <div class="lap-screen">
-          <div class="lap-titlebar"><span class="lap-tt">INBOX</span><span class="lap-tr"><span id="lapCount">NEW 0/0</span><button class="lap-rm" id="lapRm" style="display:none" onclick="lapClear()">REMOVE</button></span></div>
+          <div class="lap-titlebar"><span class="lap-tt">INBOX</span><span class="lap-tr"><span id="lapCount">NEW 0/0</span></span></div>
           <div class="lap-main" id="lapMain">
             <div id="lapEmpty" class="lap-empty">
               <svg class="lap-bigicon" viewBox="0 0 12 9" shape-rendering="crispEdges"><path fill="#771927" d="M0 0h12v9H0z"/><path fill="#faf1ea" d="M1 1h10v7H1z"/><path fill="#771927" d="M1 1h1v1h1v1h1v1h1v1h2V4h1V3h1V2h1V1h-1v0zM2 2h1v1h1v1h4V3h1V2h1"/></svg>
@@ -3434,6 +3437,7 @@ body[data-phase="closer"] .sky {
             <div id="lapBank" class="lap-bank" style="display:none;"></div>
             <button class="lap-pbtn" onclick="lapAddRandom()">+ RANDOM</button>
             <button class="lap-pbtn" onclick="lapToggleBank()">PICK ▴</button>
+            <button class="lap-pbtn lap-dim" onclick="lapClear()">REMOVE</button>
           </div>
         </div>
       </div>
@@ -5011,7 +5015,7 @@ function lapAddRandom(){
 function lapToggleBank(){ const b=document.getElementById('lapBank'); b.style.display=b.style.display==='none'?'block':'none'; }
 function lapClear(){ if(confirm('Empty the inbox for everyone?')) ref(lapPath()).set(null); }
 (function(){
-  if(isHost){ document.getElementById('lapHost').style.display='flex'; document.getElementById('lapRm').style.display='inline-block'; }
+  if(isHost){ document.getElementById('lapHost').style.display='flex'; document.getElementById('state-aita').classList.add('lap-ishost'); }
   lapRender();
   ref(lapPath()).on('value',snap=>{
     const v=snap.val()||{};
