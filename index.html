@@ -2816,7 +2816,7 @@ body[data-phase="closer"] .sky {
 /* arrows sit on the card's left and right edges; small READ MORE button inside the card */
 .cf-stage{position:relative;width:100%;max-width:380px;margin-top:26px;}
 .cf-stage .cf-card{margin-top:0;}
-.cf-stage .cf-csheet{padding:26px 30px 22px;}
+.cf-stage .cf-csheet{padding:26px 30px 24px;min-height:0;justify-content:flex-start;gap:20px;}
 .cf-stage .cf-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;font-size:20px;box-shadow:3px 3px 0 #14040a;}
 .cf-arr-l{left:-16px;} .cf-arr-r{right:-16px;}
 .cf-stage .cf-arr:active{transform:translate(3px,calc(-50% + 3px));box-shadow:none;}
@@ -3650,7 +3650,7 @@ body[data-phase="closer"] .sky {
                   <div class="lap-body" id="lapBody"></div>
                 </div>
               </div>
-              <button class="lap-pbtn cf-next" id="cfNext" onclick="lapNextChunk()">NEXT ▸</button>
+              <button class="lap-pbtn cf-next" id="cfNext" onclick="lapNextChunk()">READ MORE ▸</button>
               <div class="cf-ruling">HOW DO YOU RULE?</div>
               <div class="lap-votes">
                 <button class="lap-pbtn lap-vote lap-yta" id="btnVoteYTA">GUILTY<br>(ASSHOLE)</button>
@@ -5247,7 +5247,7 @@ function lapRender(){
     if(st){
       const isRead=lapReadSet.has(si), wrap=document.createElement('div'); wrap.className='cf-car';
       wrap.innerHTML='<div class="cf-stage"><button class="cf-arr cf-arr-l" '+(lapCur<=0?'disabled':'')+' onclick="lapNav(-1)" aria-label="Previous case">‹</button>'+
-        '<div class="cf-card '+(isRead?'read':'unread')+(lapDir?' in-'+lapDir:'')+'"><div class="cf-ctab"></div><div class="cf-csheet"><div class="cf-ctitle"></div><div class="lap-pbtn cf-open">READ MORE ▸</div></div></div>'+
+        '<div class="cf-card '+(isRead?'read':'unread')+(lapDir?' in-'+lapDir:'')+'"><div class="cf-ctab"></div><div class="cf-csheet"><div class="cf-ctitle"></div><div class="lap-pbtn cf-open">OPEN CASE ▸</div></div></div>'+
         '<button class="cf-arr cf-arr-r" '+(lapCur>=len-1?'disabled':'')+' onclick="lapNav(1)" aria-label="Next case">›</button></div>';
       wrap.querySelector('.cf-ctab').textContent='CASE NO. '+String(lapCur+1).padStart(3,'0');
       wrap.querySelector('.cf-ctitle').textContent=st.subject;
@@ -5284,7 +5284,7 @@ function lapClear(){ if(confirm('Empty the inbox for everyone?')) ref(lapPath())
     const v=snap.val()||{};
     lapInbox=Object.entries(v).sort((a,b)=>a[1]-b[1]).map(e=>+e[0].slice(1));
     if(!lapInbox.length) lapSeen.clear();
-    if(lapSeenInit){ const fresh=lapInbox.filter(x=>!lapSeen.has(x)); if(fresh.length) lapAnnounce(); }
+    if(lapSeenInit){ const fresh=lapInbox.filter(x=>!lapSeen.has(x)); if(fresh.length){ lapAnnounce(); if(document.getElementById('lapRead').style.display==='block') lapClose(); } }
     lapInbox.forEach(x=>lapSeen.add(x)); lapSeenInit=true;
     lapRender();
   });
@@ -5309,7 +5309,7 @@ function lapBuildStory(si){
 }
 function lapStoryUI(){
   var n=lapChunksCur.length, shown=lapProg[lapSi], done=shown>=n, r=document.getElementById('lapRead');
-  var nb=document.getElementById('cfNext'); nb.style.display=done?'none':'block'; nb.textContent='NEXT ▸  '+shown+' / '+n;
+  var nb=document.getElementById('cfNext'); nb.style.display=done?'none':'block'; nb.textContent='READ MORE ▸  '+shown+' / '+n;
   r.querySelectorAll('.cf-ruling,.lap-votes,.cf-backbottom').forEach(function(e){ e.style.display=done?'':'none'; });
 }
 function lapNextChunk(){
