@@ -2825,7 +2825,7 @@ body[data-phase="closer"] .sky {
 /* top-left back buttons: one small pixel style everywhere */
 .back-btn, #state-aita .back-btn{width:auto !important;height:24px !important;padding:0 8px !important;border-radius:0 !important;font-family:'Press Start 2P',monospace !important;font-size:6px !important;line-height:1 !important;text-transform:uppercase;white-space:nowrap;color:#faf1ea !important;background:rgba(20,4,10,.55) !important;border:2px solid #faf1ea !important;box-shadow:none;backdrop-filter:none;}
 #state-aita .back-btn{top:calc(env(safe-area-inset-top,0px) + 10px) !important;}
-#state-aita .lap-titlebar{padding-left:118px;}
+#state-aita .lap-titlebar{padding-left:132px;}
 #state-aita .lap-tt{font-size:9px;}
 </style>
 <style>
@@ -3636,12 +3636,12 @@ body[data-phase="closer"] .sky {
         <div class="lap-screen">
           <div class="lap-titlebar"><span class="lap-tt">CASE FILES</span><span class="lap-tr"><span id="lapCount">NEW 0/0</span><button id="lapVocabBtn" onclick="vocabOpen()">WORD BANK</button></span></div>
           <div class="lap-main" id="lapMain">
+            <div id="lapList" class="lap-list"></div>
             <div id="lapEmpty" class="lap-empty">
               <svg class="lap-bigicon" viewBox="0 0 12 9" shape-rendering="crispEdges"><path fill="#771927" d="M0 0h12v9H0z"/><path fill="#faf1ea" d="M1 1h10v7H1z"/><path fill="#771927" d="M1 1h1v1h1v1h1v1h1v1h2V4h1V3h1V2h1V1h-1v0zM2 2h1v1h1v1h4V3h1V2h1"/></svg>
-              <div class="lap-empty-t">NO OPEN CASES<span class="lap-cur">_</span></div>
-              <div class="lap-empty-s">waiting for a case to be filed…</div>
+              <div class="lap-empty-t">NO CASES YET<span class="lap-cur">_</span></div>
+              <div class="lap-empty-s">waiting for a case to appear…</div>
             </div>
-            <div id="lapList" class="lap-list"></div>
             <div id="lapRead" class="lap-read" style="display:none;">
               
               <div class="cf-folder">
@@ -3672,6 +3672,7 @@ body[data-phase="closer"] .sky {
             <button class="lap-pbtn cf-callnext" onclick="lapAddRandom()">CALL NEXT CASE</button>
             <button class="lap-pbtn" onclick="lapToggleBank()">PICK ▴</button>
             <button class="lap-pbtn lap-dim" onclick="lapClear()">REMOVE</button>
+            <button class="lap-pbtn" id="lapCloseBtn" onclick="lapToggleClosed()">CLOSE</button>
           </div>
         </div>
       </div>
@@ -5214,7 +5215,7 @@ const lapReadSet=new Set();
 const lapPath=()=>`events/${EVENT_ID}/aita/inbox`;
 const LAP_IC=(on)=>'<svg viewBox="0 0 12 9"><path fill="#14040a" d="M0 1h5v1h7v7H0z"/><path fill="'+(on?'#f2c14e':'#d9c7a0')+'" d="M1 2h4v1h6v5H1z"/><path fill="#771927" d="M3 5h6v1H3z"/></svg>';
 const lapDrawn=new Set();
-let lapCur=null, lapPrevLen=0, lapDir='', lapAnnUntil=0, lapPop=false, lapSeenInit=false; const lapSeen=new Set();
+let lapClosed=false; let lapCur=null, lapPrevLen=0, lapDir='', lapAnnUntil=0, lapPop=false, lapSeenInit=false; const lapSeen=new Set();
 function lapAnnounce(){
   lapAnnUntil=Date.now()+9000; lapPop=true;
   setTimeout(lapRender,9100);
@@ -5235,9 +5236,12 @@ function lapRender(){
   const list=document.getElementById('lapList');
   list.innerHTML='';
   if(document.getElementById('lapRead').style.display!=='block'){ const hd=document.createElement('div'); hd.className='cf-docket';
-    hd.innerHTML='<div class="cat-row"><div class="cat-col"><div class="cat-wrap"><img class="cat-img" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEsAAABjCAYAAADTsf2xAAAAAXNSR0IArs4c6QAAAx1JREFUeJztnL1u1EAURjGClhcgokBbEJCoIl6Any5Jg+AloEmegzSb0NMiGqBEvABQIZGlWFEgeA1CN7le+WbusWe8jvY7lbPyer2f7vEde2bTXNkMzpzXG3KQqwVOZGNQWIBr6z6BiiT1tu/spBcXP7/1PqAqC6CwAFPX0OtiWax6pVBlARQWAA3K1kxScj6fpxdfn7zpfcCVzpjNQpUFUFiAqXfDqqwMVm3n7VRSlQVQWIBL2Q1rDDgjnVGVBVBYgI3uht+/nNfK9Rv5/VVZAIUFmLqGRTqg1e3+g3+d2xFUWQCFBZjioBSpZweTVNULJi80KB2KwgJceg0tnpJbN29n3/vp81v7pzQcisICTEXDIoNPq9uKVhE0YVEShQVYp4bFn3yeLr6m7SePnnfuE+l6HqosgMICjK1hEfW8wafV0KNpWl9ZGtZCYQHG0HDM+b7zDz3rXgcnDUdCYQGmPmGRpdSy7QiqLIDCAtTSsPjTzgh2f9v1SnVhVRZAYQGKabh9915Sb3H6o/9xnO5WY0BLUWUBFBYAa2h1s1j1pqBMDVRZAIUFCGlo1fv44X3nPrPZrPdJ1L6n81jp4Jo3LInCArgaUvVq3ANSPen+9nvt7u1nlVRlARQWoKVhRL1SRLQd8z4xoqQqC6CwAFWelFplHj981rnPn7+/anx0VVRZAIUFaIZ0wMig1BsoWj2pknRA63XV5XKZ/azdvf20rcoCKCxAqxvakosoacvYU9LTxFt6PeZT1qPfT9P2wa132f1VWQCFBWhpePjyRdoupaQlomek09F7Rm+tqZ3iP8g3RlUWQWEBWoNSq6Hl1fw4bQ95dBPR0xJZL2pVCq4j7cReRuwlyKLKAigsQKs+x1TSQic+6MQEvQf0UGUBFBYAPyn1Bq4WqmdkQBt5L8Wev/1e9lKjCYueKCyAO1qLdEYPW8YeteclI90t0vGlYU8UFiD0eztvHSnV0xJRdQhDLh1aRVMAhQUY9LPfGnqOSUQ9iyoLoLAAVX597+lpGVNVr/NG1LOosgAKC7C2fwkVUbUUVDcPVRZAYQH+A0xSG0b/cF/OAAAAAElFTkSuQmCC"></div><div class="cat-name">MILO</div></div><div class="cat-bubble'+(lapPop?' pop':'')+'"><svg class="cat-tail" viewBox="0 0 6 5" shape-rendering="crispEdges"><g fill="#14040a"><rect x="4" y="0" width="2" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></g><g fill="#faf1ea"><rect x="4" y="1" width="2" height="1"/><rect x="3" y="2" width="3" height="1"/><rect x="4" y="3" width="2" height="1"/></g></svg>'+(lapAnnUntil>Date.now()?'A new case just walked in… 👀':'I can feel it’s gonna be a busy day for us... The people are desperately waiting for our verdicts. Soo, let’s get to work, divas👀')+'</div></div>'; list.appendChild(hd); lapPop=false; }
+    hd.innerHTML='<div class="cat-row"><div class="cat-col"><div class="cat-wrap"><img class="cat-img" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEsAAABjCAYAAADTsf2xAAAAAXNSR0IArs4c6QAAAx1JREFUeJztnL1u1EAURjGClhcgokBbEJCoIl6Any5Jg+AloEmegzSb0NMiGqBEvABQIZGlWFEgeA1CN7le+WbusWe8jvY7lbPyer2f7vEde2bTXNkMzpzXG3KQqwVOZGNQWIBr6z6BiiT1tu/spBcXP7/1PqAqC6CwAFPX0OtiWax6pVBlARQWAA3K1kxScj6fpxdfn7zpfcCVzpjNQpUFUFiAqXfDqqwMVm3n7VRSlQVQWIBL2Q1rDDgjnVGVBVBYgI3uht+/nNfK9Rv5/VVZAIUFmLqGRTqg1e3+g3+d2xFUWQCFBZjioBSpZweTVNULJi80KB2KwgJceg0tnpJbN29n3/vp81v7pzQcisICTEXDIoNPq9uKVhE0YVEShQVYp4bFn3yeLr6m7SePnnfuE+l6HqosgMICjK1hEfW8wafV0KNpWl9ZGtZCYQHG0HDM+b7zDz3rXgcnDUdCYQGmPmGRpdSy7QiqLIDCAtTSsPjTzgh2f9v1SnVhVRZAYQGKabh9915Sb3H6o/9xnO5WY0BLUWUBFBYAa2h1s1j1pqBMDVRZAIUFCGlo1fv44X3nPrPZrPdJ1L6n81jp4Jo3LInCArgaUvVq3ANSPen+9nvt7u1nlVRlARQWoKVhRL1SRLQd8z4xoqQqC6CwAFWelFplHj981rnPn7+/anx0VVRZAIUFaIZ0wMig1BsoWj2pknRA63XV5XKZ/azdvf20rcoCKCxAqxvakosoacvYU9LTxFt6PeZT1qPfT9P2wa132f1VWQCFBWhpePjyRdoupaQlomek09F7Rm+tqZ3iP8g3RlUWQWEBWoNSq6Hl1fw4bQ95dBPR0xJZL2pVCq4j7cReRuwlyKLKAigsQKs+x1TSQic+6MQEvQf0UGUBFBYAPyn1Bq4WqmdkQBt5L8Wev/1e9lKjCYueKCyAO1qLdEYPW8YeteclI90t0vGlYU8UFiD0eztvHSnV0xJRdQhDLh1aRVMAhQUY9LPfGnqOSUQ9iyoLoLAAVX597+lpGVNVr/NG1LOosgAKC7C2fwkVUbUUVDcPVRZAYQH+A0xSG0b/cF/OAAAAAElFTkSuQmCC"></div><div class="cat-name">MILO</div></div><div class="cat-bubble'+(lapPop?' pop':'')+'"><svg class="cat-tail" viewBox="0 0 6 5" shape-rendering="crispEdges"><g fill="#14040a"><rect x="4" y="0" width="2" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></g><g fill="#faf1ea"><rect x="4" y="1" width="2" height="1"/><rect x="3" y="2" width="3" height="1"/><rect x="4" y="3" width="2" height="1"/></g></svg>'+(lapClosed?'We so ate 💋 We got through all these cases and now we deserve some rest...':lapAnnUntil>Date.now()?'A new case just walked in… 👀':'I can feel it’s gonna be a busy day for us... The people are desperately waiting for our verdicts. Soo, let’s get to work, divas👀')+'</div></div>'; list.appendChild(hd); lapPop=false; }
   const reading=document.getElementById('lapRead').style.display==='block';
-  document.getElementById('lapEmpty').style.display=(lapInbox.length||reading)?'none':'flex';
+  document.getElementById('lapEmpty').style.display=((lapInbox.length&&!lapClosed)||reading)?'none':'flex';
+  document.querySelector('#lapEmpty .lap-empty-t').innerHTML=(lapClosed?'NO CASES LEFT':'NO CASES YET')+'<span class="lap-cur">_</span>';
+  document.querySelector('#lapEmpty .lap-empty-s').textContent=lapClosed?'court is adjourned':'waiting for a case to appear…';
+  var cb=document.getElementById('lapCloseBtn'); if(cb) cb.textContent=lapClosed?'REOPEN':'CLOSE';
   list.style.display=(!reading)?'flex':'none';
   const unread=lapInbox.filter(i=>!lapReadSet.has(i)).length;
   document.getElementById('lapCount').textContent='NEW '+unread+'/'+lapInbox.length;
@@ -5245,7 +5249,7 @@ function lapRender(){
   const len=lapInbox.length;
   if(lapCur===null||lapCur>=len||(len>lapPrevLen&&lapPrevLen>0)) lapCur=Math.max(0,len-1);
   lapPrevLen=len;
-  if(len&&!reading){
+  if(len&&!reading&&!lapClosed){
     const si=lapInbox[lapCur], st=LAPTOP_STORIES[si];
     if(st){
       const isRead=lapReadSet.has(si), wrap=document.createElement('div'); wrap.className='cf-car';
@@ -5272,6 +5276,7 @@ function lapAddRandom(){
   lapAdd(left[Math.floor(Math.random()*left.length)]);
 }
 function lapToggleBank(){ const b=document.getElementById('lapBank'); b.style.display=b.style.display==='none'?'block':'none'; }
+function lapToggleClosed(){ ref(`events/${EVENT_ID}/aita/closed`).set(lapClosed?null:true); }
 function lapClear(){ if(confirm('Empty the inbox for everyone?')) ref(lapPath()).set(null); }
 (function(){
   if(isHost){ document.getElementById('lapHost').style.display='flex'; document.getElementById('state-aita').classList.add('lap-ishost'); }
@@ -5283,6 +5288,7 @@ function lapClear(){ if(confirm('Empty the inbox for everyone?')) ref(lapPath())
   }
   if(isHost){ lapFitHost(); setInterval(lapFitHost,800); addEventListener('resize',lapFitHost); }
   lapRender();
+  ref(`events/${EVENT_ID}/aita/closed`).on('value',snap=>{ lapClosed=!!snap.val(); if(lapClosed&&document.getElementById('lapRead').style.display==='block') lapClose(); else lapRender(); });
   ref(lapPath()).on('value',snap=>{
     const v=snap.val()||{};
     lapInbox=Object.entries(v).sort((a,b)=>a[1]-b[1]).map(e=>+e[0].slice(1));
