@@ -2566,7 +2566,7 @@ body[data-phase="closer"] .sky {
   .lap-row.read{opacity:.55;}
   .lap-row.read .lap-s{font-weight:400;}
   .lap-read{padding:12px 12px 20px;text-align:left;}
-  .lap-subj{font-size:15px;font-weight:700;line-height:1.35;margin:14px 0 8px;}
+  .lap-subj{font-size:15px;font-weight:700;line-height:1.35;margin:14px 0 12px;padding-bottom:12px;border-bottom:2px dashed rgba(119,25,39,.35);}
   .lap-from{font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.7;opacity:.65;padding-bottom:12px;border-bottom:2px dashed rgba(119,25,39,.35);margin-bottom:14px;}
   .lap-body{font-size:13px;line-height:1.65;white-space:pre-wrap;}
   .lap-votes{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
@@ -2581,6 +2581,21 @@ body[data-phase="closer"] .sky {
   .lap-dim{background:#faf1ea;color:#771927;border-color:#771927;box-shadow:3px 3px 0 #771927;}
   .lap-bank{position:absolute;left:0;right:0;bottom:100%;max-height:230px;overflow-y:auto;background:#faf1ea;border-top:3px solid #771927;}
   .lap-bank .lap-row.added{opacity:.3;pointer-events:none;}
+  /* full-screen inbox: no bezel, no base */
+  #state-aita{padding:0;}
+  #state-aita .lap-device{max-width:none;width:100%;}
+  .lap-bezel{padding:0;border:none;background:none;box-shadow:none;}
+  .lap-bezel::before,.lap-base{display:none;}
+  .lap-screen{border:none;}
+  .lap-titlebar{padding:calc(env(safe-area-inset-top,0px) + 14px) 12px 14px 58px;font-size:11px;}
+  .lap-tr{display:flex;align-items:center;gap:12px;}
+  .lap-rm{font-family:'Press Start 2P',monospace;font-size:8px;color:#771927;background:#faf1ea;border:none;padding:6px 8px;cursor:pointer;display:none;}
+  .lap-rm:active{transform:translateY(2px);}
+  #state-aita .back-btn{top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;width:36px;height:36px;border-radius:0;background:none;border:3px solid #faf1ea;color:#faf1ea;z-index:100;}
+  .lap-status{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px);}
+  #lapCount{display:none;}
+  #state-aita .back-btn{top:calc(env(safe-area-inset-top,0px) + 5px);width:30px;height:30px;font-size:16px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;}
+  .lap-titlebar{min-height:calc(env(safe-area-inset-top,0px) + 40px);}
 </style>
 <style>
 /* candlelit room: the art is dimmed, the candles sit above it and are not */
@@ -3397,7 +3412,7 @@ body[data-phase="closer"] .sky {
     <div class="lap-device">
       <div class="lap-bezel">
         <div class="lap-screen">
-          <div class="lap-titlebar"><span>▪▪▪ MAIL.EXE</span><span id="lapCount">0 MSG</span></div>
+          <div class="lap-titlebar"><span class="lap-tt">INBOX</span><span class="lap-tr"><span id="lapCount">NEW 0/0</span><button class="lap-rm" id="lapRm" style="display:none" onclick="lapClear()">REMOVE</button></span></div>
           <div class="lap-main" id="lapMain">
             <div id="lapEmpty" class="lap-empty">
               <svg class="lap-bigicon" viewBox="0 0 12 9" shape-rendering="crispEdges"><path fill="#771927" d="M0 0h12v9H0z"/><path fill="#faf1ea" d="M1 1h10v7H1z"/><path fill="#771927" d="M1 1h1v1h1v1h1v1h1v1h2V4h1V3h1V2h1V1h-1v0zM2 2h1v1h1v1h4V3h1V2h1"/></svg>
@@ -3408,8 +3423,7 @@ body[data-phase="closer"] .sky {
             <div id="lapRead" class="lap-read" style="display:none;">
               <button class="lap-pbtn lap-backbtn" onclick="lapClose()">‹ INBOX</button>
               <div class="lap-subj" id="lapSubj"></div>
-              <div class="lap-from" id="lapFrom"></div>
-              <div class="lap-body" id="lapBody"></div>
+                            <div class="lap-body" id="lapBody"></div>
               <div class="lap-votes">
                 <button class="lap-pbtn lap-vote lap-yta" id="btnVoteYTA">ASSHOLE</button>
                 <button class="lap-pbtn lap-vote lap-nta" id="btnVoteNTA">NOT THE ASSHOLE</button>
@@ -3420,7 +3434,6 @@ body[data-phase="closer"] .sky {
             <div id="lapBank" class="lap-bank" style="display:none;"></div>
             <button class="lap-pbtn" onclick="lapAddRandom()">+ RANDOM</button>
             <button class="lap-pbtn" onclick="lapToggleBank()">PICK ▴</button>
-            <button class="lap-pbtn lap-dim" onclick="lapClear()">CLEAR</button>
           </div>
         </div>
       </div>
@@ -4970,14 +4983,14 @@ function lapRender(){
   document.getElementById('lapEmpty').style.display=(lapInbox.length||reading)?'none':'flex';
   list.style.display=(lapInbox.length&&!reading)?'flex':'none';
   const unread=lapInbox.filter(i=>!lapReadSet.has(i)).length;
-  document.getElementById('lapCount').textContent=lapInbox.length?(unread+' NEW / '+lapInbox.length):'0 MSG';
+  document.getElementById('lapCount').textContent='NEW '+unread+'/'+lapInbox.length;
   [...lapInbox].reverse().forEach((si,k)=>{
     const n=lapInbox.length-k, st=LAPTOP_STORIES[si]; if(!st) return;
     const isRead=lapReadSet.has(si);
     const r=document.createElement('div');
     r.className='lap-row '+(isRead?'read':'unread')+(lapDrawn.has(si)?'':' fresh');
     r.innerHTML='<div class="lap-ic">'+LAP_IC(!isRead)+'</div><div><div class="lap-n"></div><div class="lap-s"></div></div>';
-    r.querySelector('.lap-n').textContent='NO.'+String(n).padStart(3,'0')+' '+(st.name||'').toUpperCase();
+    r.querySelector('.lap-n').textContent='NO.'+String(n).padStart(3,'0');
     r.querySelector('.lap-s').textContent=st.subject;
     r.onclick=()=>lapOpen(si); list.appendChild(r);
     lapDrawn.add(si);
@@ -4998,7 +5011,7 @@ function lapAddRandom(){
 function lapToggleBank(){ const b=document.getElementById('lapBank'); b.style.display=b.style.display==='none'?'block':'none'; }
 function lapClear(){ if(confirm('Empty the inbox for everyone?')) ref(lapPath()).set(null); }
 (function(){
-  if(isHost) document.getElementById('lapHost').style.display='flex';
+  if(isHost){ document.getElementById('lapHost').style.display='flex'; document.getElementById('lapRm').style.display='inline-block'; }
   lapRender();
   ref(lapPath()).on('value',snap=>{
     const v=snap.val()||{};
@@ -5010,7 +5023,6 @@ function lapOpen(i){
   const st=LAPTOP_STORIES[i];
   lapReadSet.add(i);
   document.getElementById('lapSubj').textContent=st.subject;
-  document.getElementById('lapFrom').textContent='FROM: '+(st.name||'').toUpperCase()+' / '+(st.date||'').toUpperCase();
   document.getElementById('lapBody').textContent=st.text;
   document.getElementById('lapList').style.display='none';
   document.getElementById('lapRead').style.display='block';
