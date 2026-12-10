@@ -2599,6 +2599,9 @@ body[data-phase="closer"] .sky {
   /* host: leave room for the host dock (Roster / Pairs / Controls) that sits over the bottom of the screen */
   #state-aita.lap-ishost{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px);}
   .lap-status{padding-bottom:8px;}
+  /* readable story text */
+  .lap-body{font-family:'Jost',sans-serif;font-size:17px;line-height:1.65;font-weight:400;color:#2a0710;letter-spacing:.005em;}
+  .lap-subj{font-family:'Jost',sans-serif;font-size:20px;line-height:1.3;font-weight:600;}
 </style>
 <style>
 /* candlelit room: the art is dimmed, the candles sit above it and are not */
@@ -2623,6 +2626,172 @@ body[data-phase="closer"] .sky {
 @keyframes hs-flame{ 0%,100%{ transform:translateX(-50%) scale(1) rotate(-2deg); } 30%{ transform:translateX(-50%) scale(.85,1.18) rotate(3deg); } 65%{ transform:translateX(-50%) scale(1.08,.88) rotate(-4deg); } }
 @keyframes hs-light{ 0%,100%{ opacity:.9; } 30%{ opacity:1; } 55%{ opacity:.7; } 80%{ opacity:.95; } }
 @media (prefers-reduced-motion: reduce){ .hs-candle .flame-intensity, .hs-candle .flame, .hs-candle::before{ animation:none; } }
+</style>
+<style>
+/* ---- tap-a-word translator + vocabulary ---- */
+.lap-w{cursor:pointer;border-radius:3px;-webkit-user-select:none;user-select:none;}
+.lap-w:active,.lap-w.sel{background:rgba(242,193,78,.55);}
+.lap-w.saved{border-bottom:2px solid #d94f8c;}
+#wordPop{position:fixed;z-index:100000;display:none;min-width:190px;max-width:260px;background:#faf1ea;color:#2a0710;border:3px solid #14040a;box-shadow:4px 4px 0 #14040a;padding:10px 12px;font-family:'Jost',sans-serif;}
+#wordPop .wp-top{display:flex;align-items:center;gap:8px;}
+#wordPop .wp-word{font-size:12px;opacity:.65;flex:1;word-break:break-word;}
+#wordPop .wp-btn{width:30px;height:30px;font-size:17px;line-height:1;background:#faf1ea;color:#771927;border:2px solid #771927;cursor:pointer;padding:0;border-radius:0;}
+#wordPop .wp-btn.on{background:#f2c14e;color:#771927;}
+#wordPop .wp-tr{font-size:20px;font-weight:600;margin-top:6px;line-height:1.25;word-break:break-word;}
+#lapVocabBtn{font-family:'Press Start 2P',monospace;font-size:8px;color:#771927;background:#faf1ea;border:none;padding:7px 8px;cursor:pointer;}
+#lapVocabBtn:active{transform:translateY(2px);}
+.lap-screen{position:relative;}
+#vocabPanel{display:none;position:absolute;inset:0;z-index:20;background:#faf1ea;flex-direction:column;}
+#vocabPanel.open{display:flex;}
+.vp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#771927;color:#faf1ea;font-family:'Press Start 2P',monospace;font-size:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px 14px 58px;}
+.vp-list{flex:1;overflow-y:auto;padding:6px 12px;}
+.vp-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px dashed rgba(119,25,39,.35);}
+.vp-row .vp-en{font-size:17px;font-weight:600;flex:1;}
+.vp-row .vp-uk{font-size:17px;flex:1;color:#771927;}
+.vp-x{background:none;border:2px solid #771927;color:#771927;width:28px;height:28px;cursor:pointer;border-radius:0;}
+.vp-empty{padding:40px 20px;text-align:center;font-size:14px;opacity:.7;line-height:1.6;}
+.vp-foot{padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);background:#e8d3c6;border-top:3px solid #771927;}
+.vp-foot .lap-pbtn{width:100%;font-size:10px;padding:14px;}
+#vocabPrint{display:none;}
+@media print{
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important;}
+  body>*:not(#vocabPrint){display:none!important;}
+  #vocabPrint{display:block!important;position:static!important;color:#000;background:#fff;font-family:Arial,sans-serif;padding:24px;}
+  #vocabPrint h1{font-size:22px;margin:0 0 4px;}
+  #vocabPrint p{margin:0 0 16px;color:#555;font-size:12px;}
+  #vocabPrint table{width:100%;border-collapse:collapse;}
+  #vocabPrint td,#vocabPrint th{text-align:left;padding:8px 6px;border-bottom:1px solid #bbb;font-size:15px;}
+  #vocabPrint th{font-size:11px;text-transform:uppercase;color:#555;}
+}
+</style>
+<style>
+/* ---- case file look ---- */
+.lap-main{background:#3a0a13 repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 22px);}
+.lap-list{background:#faf1ea;}
+.lap-row{background:#f1dfb6;margin:10px 12px 0;border:3px solid #14040a;box-shadow:4px 4px 0 #14040a;border-bottom:3px solid #14040a;}
+.lap-row.read{opacity:.7;background:#e3d4b3;}
+.lap-row:active{background:#771927;}
+.lap-list{padding-bottom:14px;}
+.lap-read{padding:14px 12px 24px;}
+.lap-read .lap-backbtn{margin-bottom:6px;}
+.cf-folder{position:relative;margin-top:30px;}
+.cf-tab{position:absolute;top:-24px;left:0;background:#e9c98f;border:3px solid #14040a;border-bottom:none;padding:7px 12px;font-family:'Press Start 2P',monospace;font-size:9px;color:#771927;}
+.cf-sheet{position:relative;background:#fffaf0 repeating-linear-gradient(180deg,transparent 0 27px,rgba(119,25,39,.08) 27px 28px);border:3px solid #14040a;box-shadow:5px 5px 0 #14040a;padding:18px 16px 20px;outline:8px solid #e9c98f;outline-offset:-3px;margin:0;}
+.cf-stamp{position:absolute;top:12px;right:10px;transform:rotate(9deg);border:3px solid #b3202f;color:#b3202f;font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.5;text-align:center;padding:6px 8px;opacity:.8;pointer-events:none;}
+.cf-meta{font-family:'Space Mono',monospace;font-size:11px;line-height:1.7;color:#771927;max-width:62%;}
+.cf-label{font-family:'Press Start 2P',monospace;font-size:7px;color:#771927;opacity:.75;margin:18px 0 6px;letter-spacing:.05em;}
+.cf-sheet .lap-subj{margin:0 0 4px;font-size:19px;border-bottom:2px dashed rgba(119,25,39,.35);padding-bottom:12px;}
+.cf-sheet .lap-body{font-size:17px;}
+.cf-ruling{margin:30px 0 -8px;text-align:center;font-family:'Press Start 2P',monospace;font-size:9px;color:#f2c14e;line-height:1.6;}
+.lap-votes{margin-top:18px;}
+.lap-vote{line-height:1.7;}
+</style>
+<style>
+/* ---- courtroom drama ---- */
+.lap-list{background:transparent;}
+.cf-docket{text-align:center;padding:18px 14px 6px;color:#faf1ea;}
+.cf-session{display:inline-flex;align-items:center;gap:8px;font-family:'Press Start 2P',monospace;font-size:8px;color:#f2c14e;letter-spacing:.06em;}
+.cf-dot{width:9px;height:9px;background:#e8364a;display:inline-block;animation:lapBlink 1s steps(1) infinite;box-shadow:0 0 8px #e8364a;}
+.cf-jury{font-family:'Press Start 2P',monospace;font-size:17px;line-height:1.4;margin:12px 0 8px;text-shadow:3px 3px 0 #14040a;}
+.cf-sub{font-family:'Space Mono',monospace;font-size:10px;opacity:.75;line-height:1.6;}
+.lap-row{position:relative;padding-right:92px;align-items:center;}
+.lap-row.unread{background:#f6e3b4;border-left:10px solid #e8364a;animation:cfPulse 2.2s ease-in-out infinite;}
+@keyframes cfPulse{50%{box-shadow:4px 4px 0 #14040a,0 0 16px rgba(242,193,78,.55);}}
+.cf-v{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:#b3202f;letter-spacing:.04em;margin-bottom:6px;}
+.cf-st{position:absolute;top:50%;right:10px;transform:translateY(-50%) rotate(-8deg);border:3px solid #b3202f;color:#b3202f;font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.5;padding:5px 6px;text-align:center;max-width:76px;}
+.lap-row.read .cf-st{color:#6b5a50;border-color:#6b5a50;}
+.cf-allrise{text-align:center;font-family:'Press Start 2P',monospace;font-size:15px;color:#f2c14e;line-height:1.5;margin:14px 0 4px;text-shadow:3px 3px 0 #14040a;animation:cfDrop .5s steps(5) both;}
+.cf-allrise span{display:block;font-size:8px;color:#faf1ea;margin-top:8px;opacity:.85;}
+.cf-hint{text-align:center;font-family:'Space Mono',monospace;font-size:10px;color:#faf1ea;opacity:.6;margin:6px 0 2px;}
+@keyframes cfDrop{0%{transform:translateY(-30px);opacity:0;}100%{transform:none;opacity:1;}}
+.cf-folder{animation:cfRise .55s cubic-bezier(.2,1.2,.4,1) both;}
+@keyframes cfRise{0%{transform:translateY(60px);opacity:0;}100%{transform:none;opacity:1;}}
+.cf-stamp{animation:cfStamp .5s .5s cubic-bezier(.3,1.6,.5,1) both;}
+@keyframes cfStamp{0%{transform:rotate(9deg) scale(3);opacity:0;}100%{transform:rotate(9deg) scale(1);opacity:.8;}}
+.cf-ruling{font-size:14px;margin-top:34px;text-shadow:2px 2px 0 #14040a;}
+.cf-ruling span{display:block;font-size:7px;color:#faf1ea;opacity:.7;margin-top:8px;}
+#cfSlam{position:fixed;inset:0;z-index:100001;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(20,4,10,.88);font-family:'Press Start 2P',monospace;text-align:center;}
+#cfSlam.on{display:flex;animation:cfOut .45s 1.7s forwards;}
+#cfSlam .sl-g{font-size:46px;margin-bottom:14px;animation:cfGavel .5s cubic-bezier(.3,1.6,.5,1) both;}
+#cfSlam .sl-t{font-size:26px;line-height:1.5;padding:12px 18px;border:6px solid currentColor;transform:rotate(-7deg);animation:cfSlamT .45s .35s cubic-bezier(.3,1.7,.5,1) both;}
+#cfSlam .sl-s{font-size:9px;color:#faf1ea;margin-top:26px;opacity:0;animation:cfFade .4s .9s forwards;}
+#cfSlam.yta .sl-t{color:#ff4d5e;} #cfSlam.nta .sl-t{color:#6fd08c;}
+#cfSlam.on{animation:cfShake .4s .35s, cfOut .45s 1.7s forwards;}
+@keyframes cfGavel{0%{transform:translateY(-120px) rotate(-50deg);opacity:0;}100%{transform:none;opacity:1;}}
+@keyframes cfSlamT{0%{transform:rotate(-7deg) scale(4);opacity:0;}100%{transform:rotate(-7deg) scale(1);opacity:1;}}
+@keyframes cfFade{to{opacity:.8;}}
+@keyframes cfOut{to{opacity:0;visibility:hidden;}}
+@keyframes cfShake{25%{transform:translate(-8px,6px);}50%{transform:translate(7px,-6px);}75%{transform:translate(-4px,3px);}}
+</style>
+<style>
+/* ---- Reddit Court intro ---- */
+#cfIntro{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,#5a1426 0%,#2a0711 55%,#0d0206 100%);color:#faf1ea;}
+#cfIntro.on{display:flex;}
+#cfIntro.out{animation:ciOut .5s steps(6) forwards;}
+@keyframes ciOut{to{opacity:0;transform:scale(1.15);}}
+#cfIntro::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px);}
+#cfIntro::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.7) 100%);}
+.ci-stars{position:absolute;inset:0;z-index:1;background-image:radial-gradient(2px 2px at 12% 18%,#f2c14e,transparent),radial-gradient(2px 2px at 80% 12%,#fff,transparent),radial-gradient(2px 2px at 30% 70%,#f2c14e,transparent),radial-gradient(2px 2px at 88% 62%,#fff,transparent),radial-gradient(2px 2px at 55% 85%,#f2c14e,transparent),radial-gradient(2px 2px at 65% 30%,#fff,transparent),radial-gradient(2px 2px at 8% 50%,#fff,transparent);animation:ciTw 1.4s steps(2) infinite;}
+@keyframes ciTw{50%{opacity:.35;}}
+#cfIntro>*:not(.ci-stars){position:relative;z-index:2;}
+.ci-pre{font-family:'Press Start 2P',monospace;font-size:8px;color:#f2c14e;letter-spacing:.08em;line-height:1.8;opacity:0;animation:ciFade .5s .3s forwards;}
+.ci-gavel{font-size:44px;margin:22px 0 4px;opacity:0;animation:ciGav .6s .8s cubic-bezier(.3,1.6,.5,1) forwards,ciBob 1.2s 1.5s steps(2) infinite;}
+@keyframes ciGav{0%{transform:translateY(-140px) rotate(-60deg);opacity:0;}100%{transform:none;opacity:1;}}
+@keyframes ciBob{50%{transform:translateY(-5px);}}
+.ci-title{font-family:'Press Start 2P',monospace;font-size:clamp(34px,13vw,58px);line-height:1.25;color:#faf1ea;text-shadow:4px 4px 0 #b3202f,8px 8px 0 #14040a;opacity:0;animation:ciSlam .5s 1.2s cubic-bezier(.3,1.7,.5,1) forwards;}
+@keyframes ciSlam{0%{transform:scale(4);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.ci-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#f4e9ff;margin-top:28px;min-height:30px;}
+.ci-sub i{display:inline-block;width:2px;height:20px;background:#f2c14e;vertical-align:-3px;margin-left:2px;animation:lapBlink 1s steps(1) infinite;}
+.ci-start{font-family:'Press Start 2P',monospace;font-size:12px;color:#f2c14e;margin-top:46px;opacity:0;}
+.ci-start.on{opacity:1;animation:lapBlink 1s steps(1) infinite;}
+.ci-foot{position:absolute!important;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);font-family:'Press Start 2P',monospace;font-size:6px;opacity:.45;line-height:1.8;}
+</style>
+<style>
+.lap-row{padding-right:12px;}
+.cf-jury{margin:6px 0 10px;}
+.cf-docket{padding-top:16px;}
+#cfIntro{background:radial-gradient(90% 60% at 50% 45%,#4a0f1d 0%,#1a050b 55%,#000 100%);}
+#cfIntro::before{background:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);}
+.ci-stars{display:none;}
+</style>
+<style>
+.cf-intro{text-align:center;font-family:'Jost',sans-serif;font-style:normal;font-weight:500;font-size:20px;line-height:1.35;color:#faf1ea;margin:18px 10px 6px;animation:cfDrop .5s steps(5) both;}
+.cf-meta{max-width:none;}
+</style>
+<style>.cf-backbottom{width:100%;margin-top:22px;padding:14px 12px;font-size:9px;}</style>
+<style>.cf-sheet .lap-subj{margin-bottom:14px;}</style>
+<style>
+.cf-docket{padding:12px 14px 0;}
+.cat-row{display:flex;align-items:flex-end;gap:6px;}
+.cat-bubble{position:relative;flex:1;background:#faf1ea;color:#2a0710;border:3px solid #14040a;box-shadow:4px 4px 0 #14040a;padding:12px 14px;margin-bottom:26px;font-family:'Jost',sans-serif;font-size:15px;line-height:1.4;font-weight:500;text-align:left;}
+.cat-bubble::after{content:'';position:absolute;right:-13px;bottom:14px;width:0;height:0;border-left:13px solid #14040a;border-top:8px solid transparent;border-bottom:8px solid transparent;}
+.cat-bubble::before{content:'';position:absolute;right:-8px;bottom:16px;width:0;height:0;border-left:9px solid #faf1ea;border-top:6px solid transparent;border-bottom:6px solid transparent;z-index:1;}
+#catSay{transition:opacity .25s;display:block;}
+.cat-wrap{position:relative;width:96px;height:112px;flex:none;animation:catRoam 8s ease-in-out infinite;}
+.cat-img{position:absolute;left:0;bottom:0;width:90px;height:auto;image-rendering:pixelated;}
+.cat-r{animation:catR 8s steps(1) infinite;}
+.cat-l{animation:catL 8s steps(1) infinite;}
+@keyframes catRoam{0%,100%{transform:translateX(-4px);}50%{transform:translateX(6px);}}
+@keyframes catR{0%{opacity:1;}50%{opacity:0;}100%{opacity:1;}}
+@keyframes catL{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
+</style>
+<style>
+.cat-row{display:flex;align-items:flex-end;gap:18px;}
+.cat-wrap{width:96px;height:112px;flex:none;animation:catBob 3s ease-in-out infinite;}
+.cat-img{position:static;display:block;width:90px;margin-top:0;animation:none;opacity:1;}
+@keyframes catBob{0%,100%{transform:translateX(0);}50%{transform:translateX(3px);}}
+.cat-bubble{position:relative;flex:1;margin:0 4px 30px 0;padding:14px 14px;background:#faf1ea;color:#2a0710;border:none;
+  box-shadow:0 -4px 0 #14040a,0 4px 0 #14040a,-4px 0 0 #14040a,4px 0 0 #14040a,inset 0 -4px 0 #e6d3c2;
+  font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.55;font-weight:700;text-align:left;}
+.cat-bubble::before,.cat-bubble::after{display:none;}
+.cat-tail{position:absolute;right:100%;bottom:14px;width:24px;height:20px;}
+</style>
+<style>
+.cat-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.cat-name{font-family:'Press Start 2P',monospace;font-size:8px;color:#faf1ea;background:#771927;padding:5px 8px;box-shadow:0 -3px 0 #14040a,0 3px 0 #14040a,-3px 0 0 #14040a,3px 0 0 #14040a;margin-bottom:34px;}
+.cat-bubble{margin-bottom:62px;}
+.cat-tail{bottom:20px;}
 </style>
 </head>
 <body>
@@ -3415,23 +3584,39 @@ body[data-phase="closer"] .sky {
     <div class="lap-device">
       <div class="lap-bezel">
         <div class="lap-screen">
-          <div class="lap-titlebar"><span class="lap-tt">INBOX</span><span class="lap-tr"><span id="lapCount">NEW 0/0</span></span></div>
+          <div class="lap-titlebar"><span class="lap-tt">CASE FILES</span><span class="lap-tr"><span id="lapCount">NEW 0/0</span><button id="lapVocabBtn" onclick="vocabOpen()">WORD BANK</button></span></div>
           <div class="lap-main" id="lapMain">
             <div id="lapEmpty" class="lap-empty">
               <svg class="lap-bigicon" viewBox="0 0 12 9" shape-rendering="crispEdges"><path fill="#771927" d="M0 0h12v9H0z"/><path fill="#faf1ea" d="M1 1h10v7H1z"/><path fill="#771927" d="M1 1h1v1h1v1h1v1h1v1h2V4h1V3h1V2h1V1h-1v0zM2 2h1v1h1v1h4V3h1V2h1"/></svg>
-              <div class="lap-empty-t">NO NEW MAIL<span class="lap-cur">_</span></div>
-              <div class="lap-empty-s">waiting for someone to send in a story…</div>
+              <div class="lap-empty-t">NO OPEN CASES<span class="lap-cur">_</span></div>
+              <div class="lap-empty-s">waiting for a case to be filed…</div>
             </div>
             <div id="lapList" class="lap-list"></div>
             <div id="lapRead" class="lap-read" style="display:none;">
-              <button class="lap-pbtn lap-backbtn" onclick="lapClose()">‹ INBOX</button>
-              <div class="lap-subj" id="lapSubj"></div>
-                            <div class="lap-body" id="lapBody"></div>
-              <div class="lap-votes">
-                <button class="lap-pbtn lap-vote lap-yta" id="btnVoteYTA">ASSHOLE</button>
-                <button class="lap-pbtn lap-vote lap-nta" id="btnVoteNTA">NOT THE ASSHOLE</button>
+              <button class="lap-pbtn lap-backbtn" onclick="lapClose()">‹ BACK TO CASE FILES</button>
+              
+              <div class="cf-folder">
+                <div class="cf-tab" id="cfNo">CASE NO. 001</div>
+                <div class="cf-sheet">
+                  
+                  <div class="cf-meta">FILED BY: <b id="cfBy"></b><br>DATE: <b id="cfDate"></b></div>
+                                    <div class="lap-subj" id="lapSubj"></div>
+                  
+                  <div class="lap-body" id="lapBody"></div>
+                </div>
               </div>
+              <div class="cf-ruling">HOW DO YOU RULE?</div>
+              <div class="lap-votes">
+                <button class="lap-pbtn lap-vote lap-yta" id="btnVoteYTA">GUILTY<br>(ASSHOLE)</button>
+                <button class="lap-pbtn lap-vote lap-nta" id="btnVoteNTA">NOT GUILTY<br>(NOT THE ASSHOLE)</button>
+              </div>
+              <button class="lap-pbtn lap-backbtn cf-backbottom" onclick="lapClose()">‹ BACK TO CASE FILES</button>
             </div>
+          </div>
+          <div id="vocabPanel">
+            <div class="vp-head"><span>WORD BANK</span><button class="lap-pbtn lap-backbtn" onclick="vocabClose()" style="padding:8px 10px">✕</button></div>
+            <div class="vp-list" id="vocabList"></div>
+            <div class="vp-foot"><button class="lap-pbtn" onclick="vocabPdf()">EXPORT PDF</button></div>
           </div>
           <div class="lap-status" id="lapHost" style="display:none;">
             <div id="lapBank" class="lap-bank" style="display:none;"></div>
@@ -4978,11 +5163,14 @@ I'm so upset, what do I do? We're both students, and I don't want to call the po
 let lapInbox=[];            // story indexes in arrival order
 const lapReadSet=new Set();
 const lapPath=()=>`events/${EVENT_ID}/aita/inbox`;
-const LAP_IC=(on)=>'<svg viewBox="0 0 12 9"><path fill="#771927" d="M0 0h12v9H0z"/><path fill="'+(on?'#faf1ea':'#771927')+'" d="M1 1h10v7H1z"/><path fill="'+(on?'#771927':'#faf1ea')+'" d="M1 1h1v1h1v1h1v1h4V3h1V2h1V1H9v1H8v1H7v1H5V3H4V2H3V1z"/></svg>';
+const LAP_IC=(on)=>'<svg viewBox="0 0 12 9"><path fill="#14040a" d="M0 1h5v1h7v7H0z"/><path fill="'+(on?'#f2c14e':'#d9c7a0')+'" d="M1 2h4v1h6v5H1z"/><path fill="#771927" d="M3 5h6v1H3z"/></svg>';
 const lapDrawn=new Set();
+
 function lapRender(){
   const list=document.getElementById('lapList');
   list.innerHTML='';
+  if(lapInbox.length){ const hd=document.createElement('div'); hd.className='cf-docket';
+    hd.innerHTML='<div class="cat-row"><div class="cat-col"><div class="cat-wrap"><img class="cat-img" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEsAAABjCAYAAADTsf2xAAAAAXNSR0IArs4c6QAAAx1JREFUeJztnL1u1EAURjGClhcgokBbEJCoIl6Any5Jg+AloEmegzSb0NMiGqBEvABQIZGlWFEgeA1CN7le+WbusWe8jvY7lbPyer2f7vEde2bTXNkMzpzXG3KQqwVOZGNQWIBr6z6BiiT1tu/spBcXP7/1PqAqC6CwAFPX0OtiWax6pVBlARQWAA3K1kxScj6fpxdfn7zpfcCVzpjNQpUFUFiAqXfDqqwMVm3n7VRSlQVQWIBL2Q1rDDgjnVGVBVBYgI3uht+/nNfK9Rv5/VVZAIUFmLqGRTqg1e3+g3+d2xFUWQCFBZjioBSpZweTVNULJi80KB2KwgJceg0tnpJbN29n3/vp81v7pzQcisICTEXDIoNPq9uKVhE0YVEShQVYp4bFn3yeLr6m7SePnnfuE+l6HqosgMICjK1hEfW8wafV0KNpWl9ZGtZCYQHG0HDM+b7zDz3rXgcnDUdCYQGmPmGRpdSy7QiqLIDCAtTSsPjTzgh2f9v1SnVhVRZAYQGKabh9915Sb3H6o/9xnO5WY0BLUWUBFBYAa2h1s1j1pqBMDVRZAIUFCGlo1fv44X3nPrPZrPdJ1L6n81jp4Jo3LInCArgaUvVq3ANSPen+9nvt7u1nlVRlARQWoKVhRL1SRLQd8z4xoqQqC6CwAFWelFplHj981rnPn7+/anx0VVRZAIUFaIZ0wMig1BsoWj2pknRA63XV5XKZ/azdvf20rcoCKCxAqxvakosoacvYU9LTxFt6PeZT1qPfT9P2wa132f1VWQCFBWhpePjyRdoupaQlomek09F7Rm+tqZ3iP8g3RlUWQWEBWoNSq6Hl1fw4bQ95dBPR0xJZL2pVCq4j7cReRuwlyKLKAigsQKs+x1TSQic+6MQEvQf0UGUBFBYAPyn1Bq4WqmdkQBt5L8Wev/1e9lKjCYueKCyAO1qLdEYPW8YeteclI90t0vGlYU8UFiD0eztvHSnV0xJRdQhDLh1aRVMAhQUY9LPfGnqOSUQ9iyoLoLAAVX597+lpGVNVr/NG1LOosgAKC7C2fwkVUbUUVDcPVRZAYQH+A0xSG0b/cF/OAAAAAElFTkSuQmCC"></div><div class="cat-name">MILO</div></div><div class="cat-bubble"><svg class="cat-tail" viewBox="0 0 6 5" shape-rendering="crispEdges"><g fill="#14040a"><rect x="4" y="0" width="2" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/></g><g fill="#faf1ea"><rect x="4" y="1" width="2" height="1"/><rect x="3" y="2" width="3" height="1"/><rect x="4" y="3" width="2" height="1"/></g></svg>I can feel it’s gonna be a busy day for us... The people are desperately waiting for our verdicts. Soo, let’s get to work, divas👀</div></div>'; list.appendChild(hd); }
   const reading=document.getElementById('lapRead').style.display==='block';
   document.getElementById('lapEmpty').style.display=(lapInbox.length||reading)?'none':'flex';
   list.style.display=(lapInbox.length&&!reading)?'flex':'none';
@@ -4994,7 +5182,7 @@ function lapRender(){
     const r=document.createElement('div');
     r.className='lap-row '+(isRead?'read':'unread')+(lapDrawn.has(si)?'':' fresh');
     r.innerHTML='<div class="lap-ic">'+LAP_IC(!isRead)+'</div><div><div class="lap-n"></div><div class="lap-s"></div></div>';
-    r.querySelector('.lap-n').textContent='NO.'+String(n).padStart(3,'0');
+    r.querySelector('.lap-n').textContent='CASE NO.'+String(n).padStart(3,'0');
     r.querySelector('.lap-s').textContent=st.subject;
     r.onclick=()=>lapOpen(si); list.appendChild(r);
     lapDrawn.add(si);
@@ -5034,7 +5222,10 @@ function lapOpen(i){
   const st=LAPTOP_STORIES[i];
   lapReadSet.add(i);
   document.getElementById('lapSubj').textContent=st.subject;
-  document.getElementById('lapBody').textContent=st.text;
+  document.getElementById('cfNo').textContent='CASE NO. '+String(lapInbox.indexOf(i)+1).padStart(3,'0');
+  document.getElementById('cfBy').textContent=st.name||'Anonymous';
+  document.getElementById('cfDate').textContent=st.date||'';
+  lapWordify(document.getElementById('lapBody'),st.text); vocabClose();
   document.getElementById('lapList').style.display='none';
   document.getElementById('lapRead').style.display='block';
   document.getElementById('lapEmpty').style.display='none';
@@ -5043,6 +5234,7 @@ function lapOpen(i){
 }
 function lapClose(){
   document.getElementById('lapRead').style.display='none';
+  document.getElementById('lapMain').scrollTop=0;
   lapRender();
 }
 function castAitaVote(v){
@@ -6896,5 +7088,92 @@ document.addEventListener('DOMContentLoaded',function(){
   art.querySelectorAll('.hs-muted,.hs-glow').forEach(function(n){n.classList.remove('hs-muted','hs-glow');});
   sc.appendChild(art); bg.appendChild(sc); jr.insertBefore(bg, jr.firstChild);
 });
-</script></body>
+</script><div id="wordPop"><div class="wp-top"><span class="wp-word" id="wpWord"></span><button class="wp-btn" id="wpStar" aria-label="Save word">☆</button><button class="wp-btn" id="wpClose" aria-label="Close">✕</button></div><div class="wp-tr" id="wpTr"></div></div>
+<div id="vocabPrint"></div>
+<script>
+(function(){
+  var KEY='pocketHouseVocab', cache={}, vocab=[], cur=null, selEl=null;
+  try{ vocab=JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ vocab=[]; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(vocab)); }catch(e){} var n=document.getElementById('vocabN'); if(n) n.textContent=vocab.length; }
+  function find(w){ for(var i=0;i<vocab.length;i++) if(vocab[i].en===w) return i; return -1; }
+  var pop=document.getElementById('wordPop'), star=document.getElementById('wpStar');
+
+  /* turn the story text into tappable words */
+  window.lapWordify=function(el,text){
+    el.textContent='';
+    var re=/[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu, last=0, m, frag=document.createDocumentFragment();
+    while((m=re.exec(text))){
+      if(m.index>last) frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+      var sp=document.createElement('span'); sp.className='lap-w'; sp.textContent=m[0];
+      if(find(clean(m[0]))>-1) sp.className+=' saved';
+      frag.appendChild(sp); last=m.index+m[0].length;
+    }
+    if(last<text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    el.appendChild(frag);
+  };
+  function clean(w){ return w.toLowerCase().replace(/[’]/g,"'").replace(/^['-]+|['-]+$/g,''); }
+
+  function translate(w){
+    if(cache[w]) return Promise.resolve(cache[w]);
+    return fetch('https://api.mymemory.translated.net/get?langpair=en|uk&q='+encodeURIComponent(w))
+      .then(function(r){return r.json();})
+      .then(function(d){ var t=d&&d.responseData&&d.responseData.translatedText; if(!t) throw 0; cache[w]=t; return t; });
+  }
+  function closePop(){ pop.style.display='none'; if(selEl) selEl.classList.remove('sel'); selEl=null; cur=null; }
+  function paintStar(){ var on=cur&&find(cur.en)>-1; star.textContent=on?'★':'☆'; star.className='wp-btn'+(on?' on':''); }
+  function refreshSaved(){ document.querySelectorAll('.lap-w').forEach(function(e){ e.classList.toggle('saved',find(clean(e.textContent))>-1); }); }
+
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.classList&&t.classList.contains('lap-w')){
+      var w=clean(t.textContent); if(selEl) selEl.classList.remove('sel');
+      selEl=t; t.classList.add('sel'); cur={en:w,uk:null};
+      document.getElementById('wpWord').textContent=w;
+      document.getElementById('wpTr').textContent='…';
+      paintStar(); pop.style.display='block';
+      var r=t.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight;
+      var x=Math.max(8,Math.min(innerWidth-pw-8,r.left+r.width/2-pw/2));
+      var y=r.bottom+8; if(y+ph>innerHeight-8) y=Math.max(8,r.top-ph-8);
+      pop.style.left=x+'px'; pop.style.top=y+'px';
+      translate(w).then(function(tr){ if(cur&&cur.en===w){ cur.uk=tr; document.getElementById('wpTr').textContent=tr; } })
+        .catch(function(){ if(cur&&cur.en===w) document.getElementById('wpTr').textContent='Couldn’t translate (check connection)'; });
+      return;
+    }
+    if(pop.style.display==='block'&&!pop.contains(t)) closePop();
+  });
+  document.getElementById('wpClose').onclick=closePop;
+  star.onclick=function(){
+    if(!cur||!cur.uk) return;
+    var i=find(cur.en);
+    if(i>-1) vocab.splice(i,1); else vocab.push({en:cur.en,uk:cur.uk});
+    save(); paintStar(); refreshSaved();
+  };
+
+  function renderVocab(){
+    var l=document.getElementById('vocabList'); l.innerHTML='';
+    if(!vocab.length){ l.innerHTML='<div class="vp-empty">No words yet.<br>Tap any word in a story, then tap ☆ to save it here.</div>'; return; }
+    vocab.forEach(function(v,i){
+      var r=document.createElement('div'); r.className='vp-row';
+      r.innerHTML='<div class="vp-en"></div><div class="vp-uk"></div><button class="vp-x" aria-label="Remove">✕</button>';
+      r.children[0].textContent=v.en; r.children[1].textContent=v.uk;
+      r.children[2].onclick=function(){ vocab.splice(i,1); save(); renderVocab(); refreshSaved(); };
+      l.appendChild(r);
+    });
+  }
+  window.vocabOpen=function(){ closePop(); renderVocab(); document.getElementById('vocabPanel').classList.add('open'); };
+  window.vocabClose=function(){ document.getElementById('vocabPanel').classList.remove('open'); };
+  window.vocabPdf=function(){
+    if(!vocab.length){ alert('Star some words first ★'); return; }
+    var h='<h1>My Word Bank</h1><p>English → Українська · '+vocab.length+' words</p><table><tr><th>English</th><th>Українська</th></tr>';
+    vocab.forEach(function(v){ h+='<tr><td>'+esc(v.en)+'</td><td>'+esc(v.uk)+'</td></tr>'; });
+    document.getElementById('vocabPrint').innerHTML=h+'</table>';
+    window.print();
+  };
+  function esc(x){ return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  save();
+})();
+</script>
+
+
+</body>
 </html>
