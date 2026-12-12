@@ -6376,12 +6376,16 @@ function pbPick(i, pairId, el){
   const left = () => { const t = Math.max(0, end - Date.now()); return Math.floor(t / 60000) + ':' + String(Math.floor(t % 60000 / 1000)).padStart(2, '0'); };
   const minsFor = key => { const m = parseFloat(mins[key]); return isNaN(m) ? DEFAULT_MIN : m; };
 
+  let jarKey = 'main';
   function cardEl(s){
     const open = isOpen(s), f = fx[s.key] || {}, run = running(s.key);
     const c = document.createElement('div'); c.className = 'hc' + (open ? ' open' : ''); c.dataset.key = s.key;
     const state = open ? (run ? 'Open · <span class="hc-left">' + left() + '</span> left' : 'Open') : 'Locked';
     c.innerHTML =
       '<div class="hc-top"><div class="hc-name">' + escapeHtml(s.name) + '</div><div class="hc-state">' + state + '</div></div>' +
+      (s.key === 'garden' && window.JAR_TOPICS ? '<label class="hs-topicpick" style="margin:0 0 10px"><span>Jar topic</span><select data-jar aria-label="Jar topic">' +
+        Object.keys(window.JAR_TOPICS).map(k => '<option style="color:#2a0a11" value="' + k + '"' + (k === jarKey ? ' selected' : '') + '>' + window.JAR_TOPICS[k].name + '</option>').join('') +
+      '</select></label>' : '') +
       '<button type="button" class="big" data-a="main">' + (open ? 'LOCK' : 'UNLOCK') + '</button>' +
       '<div class="hc-hint">' + (open
           ? 'Locks it for everyone and removes the timer and “Tap here”.'
@@ -6416,7 +6420,7 @@ function pbPick(i, pairId, el){
     if (!holdKey) return;
     const s = all().find(x => x.key === holdKey);
     if (!s){ closeHold(); return; }
-    const box = $('holdCard'), typing = box.contains(document.activeElement) && document.activeElement.matches('input');
+    const box = $('holdCard'), typing = box.contains(document.activeElement) && document.activeElement.matches('input, select');
     if (typing) return;                                   // never rebuild under a thumb that is typing minutes
     box.innerHTML = ''; box.appendChild(cardEl(s));
   }
@@ -6519,6 +6523,12 @@ function pbPick(i, pairId, el){
     if (a === 'main' && fromHold) setTimeout(closeHold, 700);   // from the room: do it, then let you see it happen
   };
   [$('hsCards'), $('holdCard')].forEach(el => { el.addEventListener('input', onInput); el.addEventListener('click', onClick); });
+  /* jar topic: saved for everyone, shown above the jar */
+  [$('hsCards'), $('holdCard')].forEach(el => el.addEventListener('change', e => {
+    if (!e.target.matches('select[data-jar]')) return;
+    jarKey = e.target.value; e.target.blur(); ref(E() + '/jarTopic').set(jarKey); render();
+  }));
+  ref(E() + '/jarTopic').on('value', s => { jarKey = s.val() || 'main'; render(); });
 
   ref(E() + '/hubs').on('value', s => { hubs = s.val() || {}; render(); });
   ref(E() + '/fx').on('value', s => { fx = s.val() || {}; render(); });
