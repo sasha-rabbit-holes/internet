@@ -2630,41 +2630,6 @@ body[data-phase="closer"] .sky {
   </div>
 </div>
 
-<!-- WELCOME: asks for the guest's name (and pronouns). -->
-<div class="screen" id="screen-welcome">
-  <div class="term-bg" id="termBg"></div>
-  <div class="term" id="term">
-    <div class="term-boot" id="termBoot"></div>
-    <p class="term-prompt" id="hostLine"></p>
-
-    <div class="term-form">
-      <!-- STEP 1: name -->
-      <div class="field" id="fieldName">
-        <label>Name</label>
-        <input type="text" id="inputName" placeholder="Your name" maxlength="24" autocomplete="given-name" autocapitalize="words" spellcheck="false">
-      </div>
-
-      <!-- STEP 2: pronouns (revealed after the name is answered) -->
-      <div class="field" id="fieldPronouns" style="display:none;">
-        <label>Pronouns</label>
-        <div class="pronoun-chip-row" id="pronounChipRow" role="group" aria-label="Select your pronouns">
-          <button type="button" class="pronoun-chip" data-value="she/her">she/her</button>
-          <button type="button" class="pronoun-chip" data-value="he/him">he/him</button>
-          <button type="button" class="pronoun-chip" data-value="they/them">they/them</button>
-          <button type="button" class="pronoun-chip" data-value="ze/zir">ze/zir</button>
-        </div>
-        <div class="pronoun-custom-wrap">
-          <input type="text" id="inputPronounsCustom" placeholder="Or type your own" maxlength="30">
-        </div>
-      </div>
-
-      <button class="btn" id="btnJoin">Proceed</button>
-      <button type="button" class="link-btn" id="btnChangeName" style="display:none;">Change name</button>
-    </div>
-  </div>
-</div>
-
-<!-- MASTER LOUNGE (Handles all dynamic guest states) -->
 <div class="screen" id="screen-lounge">
 
   <!-- STATE 1: THE GATHERING -->
@@ -3771,6 +3736,16 @@ async function findKnownGuest(){
   }catch(e){ return null; }
 }
 
+// Kicked by the host (now or while away): forget this phone's guest and start again at the envelope.
+if(me && me.id && !me.id.startsWith('host_')){
+  ref(`events/${EVENT_ID}/kicked/${me.id}`).on('value', snap=>{
+    if(!snap.val()) return;
+    localStorage.removeItem('fsc_guest');
+    localStorage.removeItem('fsc_pin_at');
+    location.reload();
+  });
+}
+
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -3841,7 +3816,7 @@ const GATE_CODE  = '143';   // <-- the envelope code (3 digits)
 const GATE_TEXT  = {
   title:   'Welcome to Pocket House!',          // new guest
   ask:     'We are delighted you could join us.<br>Kindly enter the code enclosed in your envelope.',   // new guest, step 2
-  askName: 'And by what name<br>shall we receive you?',          // new guest, step 2 (after the code)
+  askName: 'May I have the pleasure<br>of your name?',          // new guest, step 2 (after the code)
   afterCode: 'Thank you, darling.',                                    // heading shown on the name step
   askHost: 'Your code,<br>if you please.',
   granted: 'Access granted',
@@ -4166,197 +4141,25 @@ document.addEventListener('DOMContentLoaded', ()=>{
       // Only now (they passed the gate) do they join THIS event's roster.
       ref(`events/${EVENT_ID}/attendees/${me.id}`).update({...me, joinedAt: Date.now()});
       enterLounge();   // the Club Lounge is the first screen; Floor Plan is just a button on it
-    } else if(window.__gateName){
-      // The name was written at the gate: no terminal, no pronouns step. Join and go to HOME.
+    } else {
+      // Name from the gate, or the one saved on this phone. No second sign-in screen.
       const ANIMALS = ['🐇','🐈','🦊','🐻','🐼','🐨','🐹','🐶','🐯','🦁'];
-      const id = (me && me.id && !me.id.startsWith('host_')) ? me.id : 'g_'+Math.random().toString(36).slice(2,10);
-      me = { id, name: window.__gateName, pronouns:'', avatar: ANIMALS[Math.floor(Math.random()*ANIMALS.length)] };
+      const saved = me && me.id && !me.id.startsWith('host_') ? me : null;
+      const id = saved ? saved.id : 'g_'+Math.random().toString(36).slice(2,10);
+      me = { id,
+             name: window.__gateName || (saved && saved.name) || 'Guest',
+             pronouns: (saved && saved.pronouns) || '',
+             avatar: (saved && saved.avatar) || ANIMALS[Math.floor(Math.random()*ANIMALS.length)] };
       localStorage.setItem('fsc_guest', JSON.stringify(me));
       ref(`events/${EVENT_ID}/attendees/${id}`).set({...me, joinedAt: Date.now()});
       if(window.Notification && Notification.permission==='default'){ try{ Notification.requestPermission(); }catch(e){} }
-      enterLounge(600);   // the Club Lounge is the first screen; Floor Plan is just a button on it
-    } else {
-      show('screen-welcome');
-      startWelcomeTerminal();
+      enterLounge(600);
     }
   };
 
   listenTimer();
 
 });
-
-/* ---------- pronoun chips: toggle any number of them on ---------- */
-document.querySelectorAll('.pronoun-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    chip.classList.toggle('selected');
-  });
-});
-
-// Combines every selected chip with whatever's typed in the custom field,
-// e.g. "she/her, they/them" or a fully custom "xe/xem" if no chip is picked.
-function getPronounsValue(){
-  const chips = Array.from(document.querySelectorAll('.pronoun-chip.selected')).map(c => c.dataset.value);
-  const custom = document.getElementById('inputPronounsCustom').value.trim();
-  if (custom) chips.push(custom);
-  return chips.join(', ');
-}
-
-/* ---------- opening cinematic: envelope → reading → signature ---------- */
-/* ---------- WELCOME TERMINAL ---------- */
-const TERM_REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* Types text into an element one character at a time (plain text only). */
-function typeLine(el, text, speed, done){
-  if (!el) return;
-  if (el._typeTimer) clearInterval(el._typeTimer);
-  if (TERM_REDUCED || !speed){ el.textContent = text; if (done) done(); return; }
-  el.textContent = '';
-  let i = 0;
-  el._typeTimer = setInterval(() => {
-    el.textContent = text.slice(0, ++i);
-    if (i >= text.length){ clearInterval(el._typeTimer); if (done) done(); }
-  }, speed);
-}
-
-let termStarted = false;
-function showTerminal(){
-  const term = document.getElementById('term');
-  const bg = document.getElementById('termBg');
-  const boot = document.getElementById('termBoot');
-  const prompt = document.getElementById('hostLine');
-  bg.classList.add('show');
-  term.classList.add('show');
-
-  const lines = [];
-  const next = (n) => {
-    if (n >= lines.length){
-      if (window.__gateName){   // the name was already written at the gate: go straight to pronouns
-        const inp = document.getElementById('inputName');
-        inp.value = window.__gateName;
-        setJoinStep(2);
-        term.classList.add('ready');
-        return;
-      }
-      typeLine(prompt, HOST_LINE_1, 38, () => {
-        term.classList.add('ready');
-        const inp = document.getElementById('inputName');
-        if (inp) inp.focus({ preventScroll: true });
-      });
-      return;
-    }
-    const p = document.createElement('p');
-    boot.appendChild(p);
-    typeLine(p, lines[n], 22, () => setTimeout(() => next(n + 1), 180));
-  };
-  next(0);
-}
-
-function startWelcomeTerminal(){
-  if (termStarted) return;
-  termStarted = true;
-  setTimeout(showTerminal, TERM_REDUCED ? 0 : 400);
-}
-
-/* ---------- join ---------- */
-/* Two steps inside the letter's signature block: name first, then (once
-   the name is answered) pronouns. The same button moves from "Next" to
-   "Join the ride". */
-let joinStep = 1;
-const HOST_LINE_1 = "Type your name to enter";
-
-function replayStepIn(el){
-  el.classList.remove('step-in');
-  void el.offsetWidth;            // restart the animation
-  el.classList.add('step-in');
-}
-function nudge(el){
-  el.classList.remove('nudge');
-  void el.offsetWidth;
-  el.classList.add('nudge');
-  setTimeout(() => el.classList.remove('nudge'), 500);
-}
-function setJoinStep(step){
-  joinStep = step;
-  const nameField = document.getElementById('fieldName');
-  const pronField = document.getElementById('fieldPronouns');
-  const btn = document.getElementById('btnJoin');
-  const line = document.getElementById('hostLine');
-  const changeBtn = document.getElementById('btnChangeName');
-  if (step === 1){
-    nameField.style.display = '';
-    pronField.style.display = 'none';
-    changeBtn.style.display = 'none';
-    btn.textContent = 'Continue';
-    typeLine(line, HOST_LINE_1, 24);
-    replayStepIn(nameField);
-  } else {
-    const name = document.getElementById('inputName').value.trim();
-    nameField.style.display = 'none';
-    pronField.style.display = 'block';
-    changeBtn.style.display = '';
-    btn.textContent = 'Enter';
-    typeLine(line, 'Hello, ' + name + '. Select your pronouns.', 24);
-    replayStepIn(pronField);
-    requestAnimationFrame(() => {
-      const sc = document.querySelector('.letter-scroll');
-      if (sc) sc.scrollTo({ top: sc.scrollHeight, behavior: 'smooth' });
-    });
-  }
-}
-document.getElementById('btnChangeName').addEventListener('click', () => setJoinStep(1));
-['inputName', 'inputPronounsCustom'].forEach(id => {
-  document.getElementById(id).addEventListener('keydown', e => {
-    if (e.key === 'Enter'){ e.preventDefault(); document.getElementById('btnJoin').click(); }
-  });
-});
-
-document.getElementById('btnJoin').addEventListener('click', async ()=>{
-  const nameInput = document.getElementById('inputName');
-  const name = nameInput.value.trim();
-
-  // Step 1: just the name. Once it's answered, the pronouns question shows.
-  if (joinStep === 1){
-    if (!name){ nudge(nameInput); nameInput.focus(); return; }
-    nameInput.blur();
-    setJoinStep(2);
-    return;
-  }
-
-  // Step 2: pronouns are required before joining
-  const pronouns = getPronounsValue();
-  if(!name){ setJoinStep(1); return; }
-  if(!pronouns){ nudge(document.getElementById('pronounChipRow')); return; }
-
-  if(window.Notification && Notification.permission !== 'granted' && Notification.permission !== 'denied') {
-    try { await Notification.requestPermission(); } catch(e) {}
-  }
-
-  // Select a random animal emoji for the character
-  const ANIMAL_EMOJIS = ['🐇', '🐈', '🦊', '🐻', '🐼', '🐨', '🐹', '🐶', '🐯', '🦁'];
-  const randomEmoji = ANIMAL_EMOJIS[Math.floor(Math.random() * ANIMAL_EMOJIS.length)];
-
-  const id = 'g_'+Math.random().toString(36).slice(2,10);
-
-  me = {id, name, pronouns, avatar: randomEmoji};
-  localStorage.setItem('fsc_guest', JSON.stringify(me));
-  ref(`events/${EVENT_ID}/attendees/${id}`).set({...me, joinedAt: Date.now()});
-
-  await playEntranceMagic();
-  enterLounge(600);
-});
-
-// A short "ACCESS GRANTED" beat on the terminal before the lounge appears.
-const ENTRANCE_MAGIC_DURATION = 1100;
-function playEntranceMagic(){
-  return new Promise(resolve => {
-    const line = document.getElementById('hostLine');
-    const term = document.getElementById('term');
-    if (!line || !term){ resolve(); return; }
-    term.classList.add('granted');
-    typeLine(line, 'Access granted', 22);
-    setTimeout(resolve, ENTRANCE_MAGIC_DURATION);
-  });
-}
 
 /* ---------- single room logic ---------- */
 
@@ -5281,6 +5084,7 @@ window.renameGuest = function(id) {
 
 window.removeGuest = async function(id) {
   if(confirm("Remove this guest from the roster?")) {
+    await ref(`events/${EVENT_ID}/kicked/${id}`).set(true);   // so their phone forgets them
     await ref(`events/${EVENT_ID}/attendees/${id}`).set(null);
   }
 };
