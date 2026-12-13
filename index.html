@@ -7077,7 +7077,7 @@ document.addEventListener('DOMContentLoaded',function(){
       o.textContent='';
       if(view==='topic'){ var t=(window.JAR_TOPICS||{}); add('pk','Today we\u2019re diving into'); add('pv',(t[topicKey]||t.main||{}).name); }
       else if(view==='pairs'){
-        add('pk','Your company this evening'); add('pt').id='pTime';
+        var tp=window.JAR_TOPICS||{}; add('pk','Tonight\u2019s topic'); add('pv',(tp[topicKey]||tp.main||{}).name); add('pk','Your company this evening'); add('pt').id='pTime';
         var seen={}, list=add('pl');
         Object.keys(pairs||{}).forEach(function(id){
           var g=[id].concat((pairs[id]||[]).map(function(x){ return x.id; })).sort(), key=g.join();
@@ -7115,5 +7115,13 @@ document.addEventListener('DOMContentLoaded',function(){
   },500);
 })();
 </script>
+<style>
+/* projector: every pair as one list */
+#proj .pl{ display:block; width:min(92%,900px); margin:0 auto; flex:none; counter-reset:pair; }
+#proj .pc{ counter-increment:pair; border:0; border-bottom:1px solid rgba(232,199,126,.4); padding:1vh 0; text-align:left; font-size:clamp(24px,3.2vw,52px); }
+#proj .pc::before{ content:counter(pair) ".  "; color:#e8c77e; }
+#proj .pt{ font-size:clamp(72px,11vw,180px); }
+#proj{ justify-content:safe center; gap:2.5vh; }
+</style>
 </body>
 </html>
