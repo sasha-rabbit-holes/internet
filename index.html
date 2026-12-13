@@ -7057,21 +7057,36 @@ document.addEventListener('DOMContentLoaded',function(){
 #proj .pt{ font-family:'Bodoni Moda',Georgia,serif; font-size:clamp(96px,22vw,340px); line-height:1; font-variant-numeric:tabular-nums; }
 #proj .pt.last{ color:#e8c77e; }
 #proj .pc{ border:2px solid #e8c77e; padding:1.2vh 2vw; white-space:pre-wrap; }
+html.projecting body > *:not(#proj){ display:none !important; }
+#proj{ isolation:isolate; transition:background-color 3s; }
+#proj::before,#proj::after{ content:""; position:fixed; z-index:-1; width:90vmax; height:90vmax; border-radius:50%; pointer-events:none; transition:opacity 1s;
+  background:radial-gradient(circle,rgba(86,128,220,.55),transparent 65%); left:-30vmax; top:-35vmax; animation:pDrift 18s ease-in-out infinite alternate; }
+#proj::after{ background:radial-gradient(circle,rgba(150,100,200,.45),transparent 65%); left:auto; top:auto; right:-35vmax; bottom:-40vmax; animation-duration:23s; animation-direction:alternate-reverse; }
+@keyframes pDrift{ to{ transform:translate(25vmax,20vmax) scale(1.25); } }
+#proj.warm{ background-color:#3a0b16; }
+#proj.warm::before{ background:radial-gradient(circle,rgba(232,150,70,.55),transparent 65%); }
+#proj.warm::after{ background:radial-gradient(circle,rgba(190,50,80,.55),transparent 65%); }
+#proj.flash{ animation:pFlash 1.2s ease-in-out infinite; }
+@keyframes pFlash{ 0%,100%{ background-color:#3a0b16; } 50%{ background-color:#e8c77e; } }
+#proj.off{ background:#000; }
+#proj.off > *, #proj.off::before, #proj.off::after{ opacity:0; }
 #hsProj button{ display:block; width:100%; margin:0 0 8px; }
 #hsProj button.sel{ outline:2px solid #e8c77e; }
 </style>
 <script>
 (function(){
-  var PAGES=[['welcome','Welcome'],['topic','Today\u2019s topic'],['pairs','Pairs'],['closer','Closing circle']];
+  var PAGES=[['timer','Timer'],['topic','Today\u2019s topic'],['pairs','Pairs'],['closer','Closing circle']];
   function path(){ return 'events/'+EVENT_ID+'/projector'; }
   function watch(pth,fn){ ref(pth).on('value',function(sn){ fn(sn.val()); }); }
   var q=new URLSearchParams(location.search);
   if(q.has('projector') || q.get('')==='projector'){
-    var view='welcome', topicKey='main', pairs=null, people={}, end=0;
-    var tick=function(){ var t=document.getElementById('pTime'); if(!t) return; var left=Math.max(0,Math.ceil((end-Date.now())/1000));
-      t.hidden=!end; t.textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Time';
-      t.classList.toggle('last',left<=60); };
-    var o=document.createElement('div'); o.id='proj'; document.body.appendChild(o);
+    var view='timer', topicKey='main', pairs=null, people={}, end=0;
+    var tick=function(){ var t=document.getElementById('pTime'), o=document.getElementById('proj'); if(!o) return;
+      var ms=end-Date.now(), left=Math.max(0,Math.ceil(ms/1000)), main=view!=='pairs'&&view!=='topic'&&view!=='closer';
+      o.className=!(main&&end)?'':ms<=-6000?'off':ms<=0?'flash':ms<=300000?'warm':'';
+      if(!t) return; t.hidden=!end&&!main; t.textContent=!end?'Ready':left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Time';
+      t.classList.toggle('last',!!end&&left<=300); };
+    var o=document.createElement('div'); o.id='proj'; document.body.appendChild(o); document.documentElement.classList.add('projecting');
     var add=function(cls,text,to){ var d=document.createElement('div'); d.className=cls; d.textContent=text||''; (to||o).appendChild(d); return d; };
     var draw=function(){
       o.textContent='';
@@ -7087,11 +7102,11 @@ document.addEventListener('DOMContentLoaded',function(){
         if(!list.children.length) add('', 'Pairs are coming soon', list);
       }
       else if(view==='closer'){ add('pk','Before we go'); add('pv','Tonight, I liked it when\u2026'); }
-      else { add('pk','Welcome to'); add('pv','The Pocket House'); }
+      else { add('pt').id='pTime'; }
       tick();
     };
     watch('events/'+EVENT_ID+'/gardenTimerEnd',function(v){ end=Number(v)||0; tick(); }); setInterval(tick,500);
-    watch(path(),function(v){ view=v||'welcome'; draw(); });
+    watch(path(),function(v){ view=v||'timer'; draw(); });
     watch('events/'+EVENT_ID+'/jarTopic',function(v){ topicKey=v||'main'; draw(); });
     watch('events/'+EVENT_ID+'/pairs',function(v){ pairs=v; draw(); });
     watch('events/'+EVENT_ID+'/attendees',function(v){ people=v||{}; draw(); });
@@ -7111,7 +7126,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var a=document.createElement('a'); a.textContent='Open projector screen'; a.target='_blank'; a.style.color='inherit';
     a.href=location.pathname+'?projector=1'+(q.get('event')?'&event='+encodeURIComponent(q.get('event')):''); panel.appendChild(a);
     dock.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) panel.style.display=b.dataset.tab==='hsProj'?'':'none'; });
-    watch(path(),function(v){ panel.querySelectorAll('button').forEach(function(b){ b.classList.toggle('sel',b.dataset.page===(v||'welcome')); }); });
+    watch(path(),function(v){ panel.querySelectorAll('button').forEach(function(b){ b.classList.toggle('sel',b.dataset.page===(!v||v==='welcome'?'timer':v)); }); });
   },500);
 })();
 </script>
