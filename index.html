@@ -7048,5 +7048,64 @@ document.addEventListener('DOMContentLoaded',function(){
 #jrBeats.two .jb-k{ font-size:30px; line-height:1.4; letter-spacing:0; text-transform:none; max-width:14em; text-wrap:balance; }
 #jrBeats.two .jb-s{ font-size:24px; font-style:italic; }
 </style>
+<style>
+#proj{ position:fixed; inset:0; z-index:2147483000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4vh; padding:5vw; text-align:center; overflow:auto;
+  background:#0b162c; color:#faf1ea; font-family:'Cormorant Garamond',Georgia,serif; }
+#proj .pk{ font-size:clamp(22px,3vw,48px); }
+#proj .pv{ font-family:'Bodoni Moda',Georgia,serif; font-size:clamp(40px,7vw,128px); line-height:1.15; color:#e8c77e; }
+#proj .pl{ display:flex; flex-wrap:wrap; justify-content:center; gap:2vh 4vw; font-size:clamp(24px,3vw,52px); }
+#hsProj button{ display:block; width:100%; margin:0 0 8px; }
+#hsProj button.sel{ outline:2px solid #e8c77e; }
+</style>
+<script>
+(function(){
+  var PAGES=[['welcome','Welcome'],['topic','Today\u2019s topic'],['pairs','Pairs'],['closer','Closing circle']];
+  function path(){ return 'events/'+EVENT_ID+'/projector'; }
+  function watch(pth,fn){ ref(pth).on('value',function(sn){ fn(sn.val()); }); }
+  var q=new URLSearchParams(location.search);
+  if(q.has('projector') || q.get('')==='projector'){
+    var view='welcome', topicKey='main', pairs=null, people={};
+    var o=document.createElement('div'); o.id='proj'; document.body.appendChild(o);
+    var add=function(cls,text,to){ var d=document.createElement('div'); d.className=cls; d.textContent=text||''; (to||o).appendChild(d); return d; };
+    var draw=function(){
+      o.textContent='';
+      if(view==='topic'){ var t=(window.JAR_TOPICS||{}); add('pk','Today we\u2019re diving into'); add('pv',(t[topicKey]||t.main||{}).name); }
+      else if(view==='pairs'){
+        add('pk','Your company this evening');
+        var seen={}, list=add('pl');
+        Object.keys(pairs||{}).forEach(function(id){
+          var g=[id].concat((pairs[id]||[]).map(function(x){ return x.id; })).sort(), key=g.join();
+          if(seen[key]) return; seen[key]=1;
+          add('', g.map(function(i){ var n=(people[i]||{}).name; (pairs[id]||[]).forEach(function(x){ if(x.id===i) n=n||x.name; }); return (n||'').split(' ')[0]; }).filter(Boolean).join(' & '), list);
+        });
+        if(!list.children.length) add('', 'Pairs are coming soon', list);
+      }
+      else if(view==='closer'){ add('pk','Before we go'); add('pv','Tonight, I liked it when\u2026'); }
+      else { add('pk','Welcome to'); add('pv','The Pocket House'); }
+    };
+    watch(path(),function(v){ view=v||'welcome'; draw(); });
+    watch('events/'+EVENT_ID+'/jarTopic',function(v){ topicKey=v||'main'; draw(); });
+    watch('events/'+EVENT_ID+'/pairs',function(v){ pairs=v; draw(); });
+    watch('events/'+EVENT_ID+'/attendees',function(v){ people=v||{}; draw(); });
+    return;
+  }
+  if(q.get('host')!=='1') return;
+  var timer=setInterval(function(){
+    var dock=document.getElementById('hdock'), sheet=document.getElementById('hsheet');
+    if(!dock||!sheet) return; clearInterval(timer);
+    var tab=document.createElement('button'); tab.type='button'; tab.dataset.tab='hsProj'; tab.textContent='Projector';
+    dock.insertBefore(tab, dock.querySelector('[data-tab="hsControls"]'));
+    var panel=document.createElement('div'); panel.id='hsProj'; panel.style.display='none'; sheet.appendChild(panel);
+    PAGES.forEach(function(pg){
+      var b=document.createElement('button'); b.type='button'; b.className='hc-extra'; b.textContent=pg[1]; b.dataset.page=pg[0];
+      b.onclick=function(){ ref(path()).set(pg[0]); }; panel.appendChild(b);
+    });
+    var a=document.createElement('a'); a.textContent='Open projector screen'; a.target='_blank'; a.style.color='inherit';
+    a.href=location.pathname+'?projector=1'+(q.get('event')?'&event='+encodeURIComponent(q.get('event')):''); panel.appendChild(a);
+    dock.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) panel.style.display=b.dataset.tab==='hsProj'?'':'none'; });
+    watch(path(),function(v){ panel.querySelectorAll('button').forEach(function(b){ b.classList.toggle('sel',b.dataset.page===(v||'welcome')); }); });
+  },500);
+})();
+</script>
 </body>
 </html>
