@@ -7075,7 +7075,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
 </style>
 <script>
 (function(){
-  var PAGES=[['timer','Timer'],['topic','Today\u2019s topic'],['pairs','Pairs'],['closer','Closing circle']];
+  var PAGES=[];
   function path(){ return 'events/'+EVENT_ID+'/projector'; }
   function watch(pth,fn){ ref(pth).on('value',function(sn){ fn(sn.val()); }); }
   var q=new URLSearchParams(location.search);
@@ -7106,7 +7106,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
       tick();
     };
     watch('events/'+EVENT_ID+'/gardenTimerEnd',function(v){ end=Number(v)||0; tick(); }); setInterval(tick,500);
-    watch(path(),function(v){ view=v||'timer'; draw(); });
+    draw();
     watch('events/'+EVENT_ID+'/jarTopic',function(v){ topicKey=v||'main'; draw(); });
     watch('events/'+EVENT_ID+'/pairs',function(v){ pairs=v; draw(); });
     watch('events/'+EVENT_ID+'/attendees',function(v){ people=v||{}; draw(); });
@@ -7137,6 +7137,13 @@ html.projecting body > *:not(#proj){ display:none !important; }
 #proj .pc::before{ content:counter(pair) ".  "; color:#e8c77e; }
 #proj .pt{ font-size:clamp(72px,11vw,180px); }
 #proj{ justify-content:safe center; gap:2.5vh; }
+</style>
+<style>
+/* projector: the timer alone, blue then red */
+#proj::before, #proj::after{ display:none; }
+#proj.warm{ background-color:#8b0f1f; }
+#proj .pt, #proj .pt.last{ color:#faf1ea; font-size:clamp(120px,30vw,520px); }
+@keyframes pFlash{ 0%,100%{ background-color:#8b0f1f; } 50%{ background-color:#d8243c; } }
 </style>
 </body>
 </html>
