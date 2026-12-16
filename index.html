@@ -7127,6 +7127,9 @@ document.addEventListener('DOMContentLoaded',function(){
 @keyframes impIn{from{transform:scale(.6);opacity:0}}
 body.imp-live #courtTimerWrapper{display:none!important}
 #imp select,#imp textarea,#imp input{font:500 16px Jost,sans-serif;padding:8px;max-width:280px;width:100%;background:#f9f1ec;color:#2c0b11;border:0}
+#impCols{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;width:100%;max-width:440px}
+#impCols button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
+#impCols button b{font-size:26px}
 #impStage{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
 </style>
 <div id="imp">
@@ -7163,7 +7166,6 @@ body.imp-live #courtTimerWrapper{display:none!important}
   const show=()=>$('imp').classList.add('on'), hide=()=>$('imp').classList.remove('on');
   const myId=()=>(typeof me!=='undefined'&&me)?me.id:null;
   const stage=()=>!data?'':(data.stage==='talk'&&Date.now()>=data.end)?'vote':data.stage;
-  const norm=t=>String(t||'').normalize('NFD').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
   const nm=id=>escapeHtml(data.names[id]||'Guest');
   function tally(){
     const c={}; Object.values(data.votes||{}).forEach(t=>c[t]=(c[t]||0)+1);
@@ -7175,27 +7177,29 @@ body.imp-live #courtTimerWrapper{display:none!important}
   let last='';
   function draw(){
     const id=myId(), role=data&&id&&data.roles[id], st=stage();
-    $('impCard').style.display=role&&(st==='talk'||st==='vote')?'':'none';
+    $('impCard').style.display=role&&st==='talk'?'':'none';
     $('impMsg').textContent=data?(role?'':(isHost?'Round is on. You’re not playing this one.':'You’ll join in the next round.')):'Waiting for the host to start a round…';
     if(role){ $('impCat').textContent=role==='imp'?(data.hint?'HINT: '+data.hint.toUpperCase():''):data.cat.toUpperCase(); $('impWord').textContent=role==='imp'?'Diva, you’re the imposter. Try to keep it secret.':data.word; }
     let h='';
     if(st==='vote'){
-      const mine=(data.votes||{})[id];
-      h='<b>Time to vote!</b>'+(role?Object.keys(data.roles).filter(i=>i!==id).map(i=>`<button type="button" data-vote="${i}" class="${mine===i?'sel':''}">${nm(i)}</button>`).join(''):'')+`<small>${Object.keys(data.votes||{}).length} of ${Object.keys(data.roles).length} voted</small>`;
+      const votes=data.votes||{}, mine=votes[id];
+      /* one column per player, votes appear live */
+      h='<b>Time to vote!</b><div id="impCols">'+Object.keys(data.roles).map(i=>{
+        const who=Object.keys(votes).filter(v=>votes[v]===i);
+        return `<button type="button" data-vote="${i}" class="${mine===i?'sel':''}"${!role||i===id?' disabled':''}><span>${nm(i)}</span><b>${who.length}</b><small>${who.map(nm).join(', ')}</small></button>`;
+      }).join('')+`</div><small>${Object.keys(votes).length} of ${Object.keys(data.roles).length} voted</small>`;
     } else if(st==='votes'||st==='reveal'){
-      const t=tally(), g=data.guess||{};
-      h='<b>The votes</b>'+(t.list.map(([i,c])=>`<div>${nm(i)}: ${c}</div>`).join('')||'<div>No votes</div>');
-      if(st==='votes'&&t.caught.includes(id)) h+=g[id]?'<p>Guess sent!</p>':'<p>Caught! Guess the word to win.</p><input id="impGuess" maxlength="40" aria-label="Your guess"><button type="button" data-guess>Send guess</button>';
-      else if(st==='votes'&&t.caught.length) h+='<p>Someone gets a last-chance guess…</p>';
+      const t=tally();
+      h=`<h2>${t.imps.map(nm).join(' & ')}</h2><div>${t.imps.length>1?'are the imposters':'is the imposter'}</div>`;
+      if(st==='votes') h+='<p>Last chance: say your guess out loud!</p>'+(isHost?'<button type="button" data-won="yes">Guessed right</button><button type="button" data-won="no">Guessed wrong</button>':'');
       if(st==='reveal'){
-        const won=t.caught.some(i=>norm(g[i])===norm(data.word));
-        h+=`<h2>${t.imps.map(nm).join(' & ')}</h2><div>${t.imps.length>1?'were the imposters':'was the imposter'}. The word: <b>${escapeHtml(data.word)}</b></div>`
-          +t.caught.filter(i=>g[i]).map(i=>`<div>${nm(i)} guessed “${escapeHtml(g[i])}”</div>`).join('')
+        const won=data.won===true;
+        h+=`<div>The word: <b>${escapeHtml(data.word)}</b></div>`
           +`<b>${won?'Right guess. Imposters win!':t.caught.length===t.imps.length?'Caught. Players win!':t.caught.length?'One imposter got away!':'Imposters win!'}</b>`;
       }
     }
     if(h!==last){ last=h; $('impStage').innerHTML=h; }
-    const next={talk:'Vote now',vote:'Reveal votes',votes:'Reveal imposter'}[st];
+    const next={talk:'Vote now',vote:'Reveal imposter'}[st];
     $('impNext').hidden=!next; $('impNext').textContent=next||'';
     $('impStart').textContent=data?'New round':'Start round';
   }
@@ -7211,13 +7215,14 @@ body.imp-live #courtTimerWrapper{display:none!important}
     for(let i=ids.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [ids[i],ids[j]]=[ids[j],ids[i]]; }
     const roles={}, names={}; ids.forEach((id,i)=>roles[id]=i<n?'imp':'crew'); guests.forEach(g=>names[g.id]=g.name||'Guest');
     const hint=(hintOn&&sel!=='Custom')?WORD_HINTS[Object.values(WORDS).flat().indexOf(word)]:null;
-    ref(path).set({round:Date.now(),num:((data&&data.num)||0)+1,stage:'talk',end:Date.now()+$('impMins').value*60000,cat,word,hint,roles,names});
+    ref(path).set({round:Date.now(),stage:'talk',end:Date.now()+$('impMins').value*60000,cat,word,hint,roles,names});
   }
-  $('impNext').onclick=()=>{ const to={talk:'vote',vote:'votes',votes:'reveal'}[stage()]; if(to) ref(path+'/stage').set(to); };
+  $('impNext').onclick=()=>{ const st=stage(), to={talk:'vote',vote:st==='vote'&&tally().caught.length?'votes':'reveal',votes:'reveal'}[st]; if(to) ref(path+'/stage').set(to); };
   $('impStage').onclick=e=>{
-    const v=e.target.dataset.vote, id=myId();
+    const v=e.target.closest('[data-vote]')?.dataset.vote, id=myId();
     if(v&&stage()==='vote') ref(path+'/votes/'+id).set(v);
-    if(e.target.hasAttribute('data-guess')){ const t=$('impGuess').value.trim(); if(t) ref(path+'/guess/'+id).set(t); }
+    const won=e.target.dataset.won;
+    if(won&&isHost&&stage()==='votes') ref(path+'/won').set(won==='yes').then(()=>ref(path+'/stage').set('reveal'));
   };
   try{ $('impCustom').value=localStorage.getItem('imp_words')||''; }catch(e){}
   $('impCustom').oninput=()=>{ try{ localStorage.setItem('imp_words',$('impCustom').value); }catch(e){} };
@@ -7233,8 +7238,8 @@ body.imp-live #courtTimerWrapper{display:none!important}
     if(data) draw();
   },500);
   let splashT=null;
-  function splash(num){
-    const el=$('impSplash'); el.textContent='New round '+num;
+  function splash(){
+    const el=$('impSplash'); el.textContent='New Round';
     el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
     clearTimeout(splashT); splashT=setTimeout(()=>el.classList.remove('go'),2200);
     if(navigator.vibrate) navigator.vibrate([120,80,120]);
@@ -7243,7 +7248,7 @@ body.imp-live #courtTimerWrapper{display:none!important}
   ref(path).on('value',s=>{
     data=s.val();
     const r=data&&data.round;
-    if(r!==seen){ seen=r; $('impCard').classList.remove('flip'); if(r&&(isHost||(typeof me!=='undefined'&&me&&data.roles[me.id]))){ show(); splash(data.num||1); } }
+    if(r!==seen){ seen=r; $('impCard').classList.remove('flip'); if(r&&$('imp').classList.contains('on')) splash(); }
     document.body.classList.toggle('imp-live',!!data);
     draw();
   });
