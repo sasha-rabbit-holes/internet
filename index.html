@@ -2837,11 +2837,11 @@ html.projecting body > *:not(#proj){ display:none !important; }
     </div>
     <div class="credits-body">
       <h3 class="credits-sub">Support this project</h3>
-      <p class="credits-support">If you enjoyed this event and would like to support the work that went into it, here’s a way to do that. Your contribution would help cover what it took to bring it to life.<br>Thank you for being part of it.</p>
+      <p class="credits-support">If tonight’s speaking club gave you a laugh, a good story or a new friend, we’re so glad. If you feel like chipping in towards the work behind it, you’re very welcome to.<br>Thank you for being part of our little house.</p>
       <p class="credits-donate"><a href="https://www.privat24.ua/send/k5bib" target="_blank" rel="noopener">Donate</a></p>
       <hr class="credits-rule">
       <h3 class="credits-sub">Credits</h3>
-      <p>concept, design, direction &amp; writing/storytelling by <a href="https://www.instagram.com/z3xhwi14" target="_blank" rel="noopener">Oleksandr B.</a></p>
+      <p>concept, design, direction &amp; writing by <a href="https://www.instagram.com/z3xhwi14" target="_blank" rel="noopener">Oleksandr B.</a></p>
       <p>room art by <a href="https://itch.io/profile/bongseng" target="_blank" rel="noopener">Bongseng</a></p>
       <p>house background by <a href="https://anokolisa.itch.io/" target="_blank" rel="noopener">Anokolisa</a></p>
       <p>planet by <a href="https://deep-fold.itch.io/" target="_blank" rel="noopener">Deep-Fold</a></p>
@@ -2853,7 +2853,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
   <div class="inbox-sheet" role="dialog" aria-modal="true" aria-labelledby="roomsTitle">
     <div class="inbox-head">
       <h2 class="inbox-title" id="roomsTitle">More</h2>
-      <button type="button" class="inbox-btn rooms-support-btn" id="creditsBtn2" aria-label="Support this project" data-label="Support&#10;this project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
+      <button type="button" class="inbox-btn rooms-support-btn" id="creditsBtn2" aria-label="Pay Louis’ mortgage" data-label="Pay Louis’&#10;mortgage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
       <button type="button" class="inbox-close wave-x" id="roomsClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="rooms-list">
@@ -2911,7 +2911,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
   <button type="button" class="inbox-btn rooms-btn" id="roomsBtn" aria-label="More" data-label="More">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
   </button>
-  <button type="button" class="inbox-btn" id="creditsBtn" aria-label="Support this project" data-label="Support&#10;this project">
+  <button type="button" class="inbox-btn" id="creditsBtn" aria-label="Pay Louis’ mortgage" data-label="Pay Louis’&#10;mortgage">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg>
   </button>
     <h2 class="house-title">The Living Room</h2>
@@ -7108,40 +7108,130 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <style>
-#imp{position:fixed;inset:0;z-index:2147483000;background:#6d2129;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:70px 20px 30px;font-family:Jost,sans-serif;color:#f9f1ec;text-align:center;overflow:auto}
+#imp{position:fixed;inset:0;z-index:2147483000;background:#6d2129;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:64px 20px 30px;font-family:Jost,sans-serif;color:#f9f1ec;text-align:center;overflow:auto}
 #imp.on{display:flex}
 #imp h2{font:400 34px 'Bodoni Moda',serif;margin:0}
 #imp button{font:500 14px Jost,sans-serif;border:2px solid #f9f1ec;background:none;color:#f9f1ec;padding:10px 16px;cursor:pointer}
 #imp #impClose{position:fixed;left:12px;top:12px;margin:0;width:auto}
-#impSplash{position:fixed;inset:0;z-index:5;background:#f9f1ec;color:#6d2129;display:none;place-content:center;font:400 52px/1.2 'Bodoni Moda',serif}
-#impSplash.go{display:grid;animation:impIn .5s ease-out}
-@keyframes impIn{from{transform:scale(.6);opacity:0}}
 body.imp-live #courtTimerWrapper{display:none!important}
-#impCard{width:min(78vw,300px);aspect-ratio:2/3;max-height:52vh;background:#f9f1ec;color:#2c0b11;border:5px solid #1c070b;box-shadow:inset 0 0 0 4px #e1a3bf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;flex:none}
+#impCard{width:min(78vw,300px);aspect-ratio:2/3;max-height:52vh;perspective:900px;flex:none}
+#impIn{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+#impCard.flip #impIn{transform:rotateY(180deg)}
+.impF{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f9f1ec;color:#2c0b11;border:5px solid #1c070b;box-shadow:inset 0 0 0 4px #e1a3bf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box}
+.impF.front{transform:rotateY(180deg)}
 #impCard small{font:500 12px Jost,sans-serif;letter-spacing:.18em;color:#6d2129}
-#impCard b{font:400 30px/1.25 'Bodoni Moda',serif}
+#impCard b{font:italic 500 34px/1.2 'Cormorant Garamond',serif}
+</style>
+<style>
+#imp{overflow-y:auto}
+#imp>*{flex:none}
+#impWho{font:italic 600 38px/1.1 'Cormorant Garamond',serif;text-align:center}
+#impWho.pop{animation:impPop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes impPop{from{transform:scale(.3);opacity:0}}
+#imp.voting #impCard{width:170px}
+#imp.voting #impCard b{font-size:21px}
+.impRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+#imp button.sel{background:#f9f1ec;color:#6d2129}
+#impScores,#impBoard{width:100%;max-width:340px}
+#impScores div,#impBoard div{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f9f1ec33}
+#impScores span,#impBoard span{flex:1;text-align:left}
+#impScores button{padding:4px 12px}
+#impCard #impUa{font-size:20px;margin-top:10px;color:#6d2129}
+#impBoard{text-align:center;font-size:18px}
+#impBoard div:first-of-type{font-size:24px;color:#f2c14e}
+.impTools{gap:12px;width:100%;max-width:340px;flex-wrap:nowrap}
+#imp button.impPretty{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border:0;border-radius:999px;background:linear-gradient(135deg,#f9f1ec,#f2c9dc);color:#6d2129;font:600 15px Jost,sans-serif;letter-spacing:.02em;box-shadow:0 4px 0 #1c070b,0 8px 18px #0006;transition:transform .12s,box-shadow .12s,opacity .2s}
+#imp button.impPretty .ico{font-size:18px;line-height:1}
+#imp button.impPretty:active{transform:translateY(3px);box-shadow:0 1px 0 #1c070b,0 3px 8px #0006}
+#imp button.impPretty.on{background:linear-gradient(135deg,#e1a3bf,#f2c14e)}
+#imp button.impPretty:disabled{opacity:.45;box-shadow:0 2px 0 #1c070b;cursor:default}
+</style>
+<style>
+/* ===== Truth or Lie – flat, bold ===== */
+#imp{gap:20px;padding:68px 22px 36px}
+#imp h2{font:400 40px/1 'Bodoni Moda',serif;margin:6px 0 0}
+#impMsg{color:#f9f1ece0}
+
+/* card: same look as before, just with a hard shadow */
+#impCard{filter:none}
+.impF{box-shadow:inset 0 0 0 4px #e1a3bf}
+#impCard{box-shadow:8px 8px 0 #1c070b}
+#impCard #impPrompt{font-size:34px}
+#impCard #impUa{margin-top:12px;padding-top:14px;border-top:2px solid #e1a3bf}
+#impCard #impUa:empty{border:0;padding:0;margin:0}
+
+/* card back = loading circle */
+.impSpin{width:64px;height:64px;box-sizing:border-box;border-radius:50%;border:9px solid #e1a3bf;border-top-color:#6d2129;animation:impSpin .9s linear infinite}
+@keyframes impSpin{to{transform:rotate(360deg)}}
+
+/* the two main buttons */
+.impTools{gap:14px}
+#imp button.impPretty{display:block;padding:14px 8px;border:3px solid #1c070b;border-radius:0;background:#f9f1ec;color:#6d2129;font:700 13px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:5px 5px 0 #1c070b;transition:transform .08s,box-shadow .08s}
+#imp button.impPretty:active{transform:translate(5px,5px);box-shadow:0 0 0 #1c070b}
+#imp button.impPretty.on{background:#e1a3bf}
+#imp button.impPretty:disabled{opacity:.45;box-shadow:none;transform:translate(3px,3px)}
+
+/* host buttons + leaderboard stay simple */
+#imp .impRow button:not(.impPretty){border-width:2px;padding:10px 16px}
+#imp button.sel{background:#f9f1ec!important;color:#6d2129}
+#impScores:empty,#impBoard:empty{display:none}
+
+/* loading face */
+#impWait{display:flex;flex-direction:column;align-items:center;gap:8px}
+#impWait .impSpin{margin-bottom:12px}
+#impWait p{margin:0;font:500 16px Jost,sans-serif;color:#6d2129}
+#impWait p[lang=uk]{font-weight:400;font-size:14px;opacity:.45}
+/* round swap button on the card corner */
+#impWrap{position:relative;flex:none}
+#imp #impSwap{position:absolute;right:-16px;bottom:-16px;z-index:3;width:56px;height:56px;padding:0;display:flex;align-items:center;justify-content:center;border:3px solid #1c070b;border-radius:50%;background:#f9f1ec;color:#6d2129;box-shadow:3px 3px 0 #1c070b}
+#imp #impSwap:active{transform:translate(3px,3px);box-shadow:none}
+#imp #impSwap:disabled{display:none}
+#impTip{position:absolute;right:-12px;bottom:52px;z-index:4;width:190px;padding:10px 12px;background:#f9f1ec;color:#6d2129;border:3px solid #1c070b;font:500 13px/1.35 Jost,sans-serif;text-align:left;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:.25s}
+#impTip.on{opacity:1;visibility:visible;transform:none}
+#impCard #impUa{opacity:.5}
 </style>
 <div id="imp">
   <button type="button" class="back-btn" id="impClose">‹ Back</button>
-  <div id="impSplash" role="status"></div>
   <h2>Truth or Lie</h2>
-  <div id="impCard"><small>TELL A STORY ABOUT</small><b id="impPrompt"></b></div>
-  <p id="impMsg">Tell it out loud. Truth or lie? Everyone guesses.</p>
-  <div id="impHost"><button type="button" id="impStart">New card</button> <button type="button" id="impEnd">End game</button></div>
+  <div id="impWho"></div>
+  <p id="impMsg" style="max-width:340px;font-size:15px;line-height:1.45;margin:0"></p>
+  <div id="impWrap"><div id="impCard"><div id="impIn"><div class="impF"><div id="impWait" role="status"><div class="impSpin" aria-hidden="true"></div><p>Waiting for your card…</p><p lang="uk">Чекаємо на твою картку…</p></div></div><div class="impF front"><small>TELL A STORY ABOUT</small><b id="impPrompt"></b><b id="impUa" lang="uk"></b></div></div></div><div id="impTip" role="status">Don’t like it? Click here to swap your card.</div><button type="button" id="impSwap" aria-label="Swap your card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></svg></button></div>
+  <div id="impBoard"></div>
+  <div class="impRow" id="impHost"><button type="button" id="impStart">New card</button><button type="button" id="impShow">Show leaderboard</button><button type="button" id="impReset">Clear game</button></div>
+  <div class="impRow" id="impPick"></div>
+  <div id="impScores"></div>
 </div>
 <script>
 (function(){
   const $=id=>document.getElementById(id), path=`events/${EVENT_ID}/truthlie`;
   const PROMPTS=['Mirror','Lost','Wedding','Midnight','Airport','Gift','Dare','Secret','Neighbour','Phone','Taxi','Birthday','Detective','Stairs','Umbrella',
     'A time when you got completely lost','A time when you got in trouble at school','A time when you met someone famous','A time when you laughed at the worst possible moment','A time when you pretended to know something you didn’t','A time when you were locked out or locked in','A time when you fell asleep somewhere strange','A time when you broke something you shouldn’t have','A time when you got a really weird gift','A time when you did something on a dare','A time when you were sure you’d be late','A time when you had an awkward run-in with an ex or a boss','A time when you got scared out of your mind','A time when you lied and it got out of hand','A time when you had a travel disaster','A time when you tried a food you regretted','A time when a stranger changed your day','A time when you were wrong about someone','A time when you had an animal encounter','A time when you got very lucky'];
-  let data=null, seen=null;
+  const UA=['Дзеркало', 'Загублене', 'Весілля', 'Північ', 'Аеропорт', 'Подарунок', 'Виклик на спір', 'Таємниця', 'Сусід', 'Телефон', 'Таксі', 'День народження', 'Детектив', 'Сходи', 'Парасоля', 'Випадок, коли ти зовсім заблукав(-ла)', 'Випадок, коли в тебе були проблеми у школі', 'Випадок, коли ти зустрів(-ла) когось відомого', 'Випадок, коли ти засміявся(-лась) у найгірший момент', 'Випадок, коли ти вдавав(-ла), що щось знаєш', 'Випадок, коли ти не міг (не могла) кудись зайти або звідкись вийти', 'Випадок, коли ти заснув(-ла) у дивному місці', 'Випадок, коли ти зламав(-ла) те, що не можна було', 'Випадок, коли тобі подарували щось дуже дивне', 'Випадок, коли ти зробив(-ла) щось на спір', 'Випадок, коли ти був (була) певен(-на), що запізнишся', 'Незручна зустріч із колишнім (колишньою) або начальником', 'Випадок, коли ти страшенно злякався(-лась)', 'Випадок, коли твоя брехня вийшла з-під контролю', 'Катастрофа під час подорожі', 'Страва, яку ти пошкодував(-ла), що скуштував(-ла)', 'Випадок, коли незнайомець змінив твій день', 'Випадок, коли ти помилявся(-лась) щодо людини', 'Пригода з твариною', 'Випадок, коли тобі дуже пощастило'];
+  let data=null, seen=null, flipT=null, pending=false;
   const show=()=>$('imp').classList.add('on'), hide=()=>$('imp').classList.remove('on');
   function draw(){
-    $('impCard').style.display=data?'':'none';
-    $('impMsg').textContent=data?'Tell it out loud. Truth or lie? Everyone guesses.':'Waiting for the host to deal a card…';
-    if(data) $('impPrompt').textContent=data.prompt;
-    $('impStart').textContent=data?'New card':'Deal card';
+    $('impWait').style.display=data?'none':'';
+    $('impMsg').textContent='Tell a truthful story, or make up a lie. Then everyone asks follow-up questions and guesses which it was. Fool the whole room and you get a point.';
+    if(data&&!pending) $('impPrompt').textContent=data.prompt;
+    $('impStart').textContent=data?'Next round':'Deal card';
+    drawGame();
+    const k=data?PROMPTS.indexOf(data.prompt):-1;
+    if(!pending) $('impUa').textContent=k>-1?UA[k]:'';
+    const live=!!data&&!board;
+    $('impSwap').disabled=!live||!(isHost||!data.teller||(me&&me.id===data.teller.id));
   }
+  let tipT=null;
+  const noTip=()=>{ clearTimeout(tipT); $('impTip').classList.remove('on'); };
+  let tipSeen=false; try{ tipSeen=!!localStorage.getItem('impSwapTip'); }catch(e){}
+  const tip=()=>{ noTip(); if(tipSeen||$('impSwap').disabled||!$('imp').classList.contains('on')) return; tipSeen=true; try{ localStorage.setItem('impSwapTip','1'); }catch(e){} $('impTip').classList.add('on'); tipT=setTimeout(noTip,3000); };
+  $('impSwap').onclick=()=>{
+    if(!data) return;
+    noTip();
+    const used=data.used||[]; let pool=PROMPTS.filter(p=>!used.includes(p)&&p!==data.prompt);
+    if(!pool.length) pool=PROMPTS.filter(p=>p!==data.prompt);
+    const prompt=pool[Math.floor(Math.random()*pool.length)];
+    ref(path).set({...data,round:Date.now(),prompt,used:used.concat(prompt)});
+  };
   function start(){
     const used=(data&&data.used)||[]; let pool=PROMPTS.filter(p=>!used.includes(p));
     if(!pool.length){ used.length=0; pool=PROMPTS.filter(p=>!data||p!==data.prompt); }
@@ -7149,24 +7239,68 @@ body.imp-live #courtTimerWrapper{display:none!important}
     ref(path).set({round:Date.now(),prompt,used:used.concat(prompt)});
   }
   const end=()=>ref(path).set(null);
-  $('impStart').onclick=start; $('impEnd').onclick=end; $('impClose').onclick=hide;
-  $('impHost').style.display=isHost?'':'none';
-  let splashT=null;
-  function splash(){
-    const el=$('impSplash'); el.textContent='New Card';
-    el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
-    clearTimeout(splashT); splashT=setTimeout(()=>el.classList.remove('go'),2200);
-    if(navigator.vibrate) navigator.vibrate([120,80,120]);
+  const sPath=`events/${EVENT_ID}/truthlie_scores`, bPath=`events/${EVENT_ID}/truthlie_board`;
+  let guests=[], scores={}, board=false, lastTeller=null, armed=null;
+  const el=(tag,text,fn,cls)=>{ const e=document.createElement(tag); e.textContent=text; if(fn){ e.type='button'; e.onclick=fn; } if(cls) e.className=cls; return e; };
+  const people=()=>guests.filter(g=>g&&g.id&&!String(g.id).startsWith('host_'));
+  const points=id=>(scores[id]&&scores[id].pts)||0;
+  const add=(g,n)=>ref(sPath+'/'+g.id).set({name:g.name||'Guest',pts:Math.max(0,points(g.id)+n)});
+  function drawGame(){
+    const d=data||{}, t=d.teller, isMe=t&&me&&me.id===t.id;
+    ['impPick','impScores','impBoard'].forEach(i=>$(i).replaceChildren());
+    $('imp').classList.toggle('voting',!!t);
+    $('impWrap').style.display=board?'none':'';
+    $('impMsg').style.display=t||board?'none':'';
+    $('impWho').textContent=board?'Leaderboard':t?(isMe?t.name+', it’s your turn!':t.name+' is telling a story'):'';
+    if(isHost&&data&&!board){
+      people().forEach(g=>$('impPick').append(el('button',g.name||'Guest',()=>ref(path).set({round:d.round,prompt:d.prompt,used:d.used||[],teller:{id:g.id,name:g.name||'Guest'}}),t&&t.id===g.id?'sel':'')));
+    }
+    const list=people();
+    Object.keys(scores).forEach(id=>{ if(scores[id]&&!list.some(g=>g.id===id)) list.push({id,name:scores[id].name}); });
+    list.sort((x,y)=>points(y.id)-points(x.id));
+    const box=$(board?'impBoard':'impScores');
+    if(!board&&list.length) box.append(el('b','Leaderboard'));
+    list.forEach((g,i)=>{
+      const row=el('div',''); row.append(el('span',(i+1)+'. '+(g.name||'Guest')),el('b',points(g.id)));
+      if(isHost&&!board) row.append(el('button','−',()=>add(g,-1)),el('button','+',()=>add(g,1)));
+      box.append(row);
+    });
+    $('impShow').textContent=board?'Back to the game':'Show leaderboard';
   }
+  $('impShow').onclick=()=>ref(bPath).set(!board);
+  $('impReset').onclick=()=>{
+    const b=$('impReset');
+    if(!armed){ b.textContent='Tap again to erase scores'; armed=setTimeout(()=>{ armed=null; b.textContent='Clear game'; },3000); return; }
+    clearTimeout(armed); armed=null; b.textContent='Clear game';
+    Object.keys(scores).forEach(id=>ref(sPath+'/'+id).set(null));
+    ref(bPath).set(false); end();
+  };
+  ref(sPath).on('value',s=>{ scores=s.val()||{}; draw(); });
+  ref(bPath).on('value',s=>{ board=!!s.val(); if(board) show(); draw(); });
+  ref(`events/${EVENT_ID}/attendees`).on('value',s=>{ guests=Object.values(s.val()||{}); draw(); });
+  $('impStart').onclick=()=>{ ref(bPath).set(false); start(); }; $('impClose').onclick=hide;
+  $('impHost').style.display=isHost?'':'none';
   ref(path).on('value',s=>{
     data=s.val();
     const r=data&&data.round;
-    if(r!==seen){ seen=r; if(r&&$('imp').classList.contains('on')) splash(); }
+    if(r!==seen){
+      const first=seen===null; seen=r; clearTimeout(flipT);
+      const c=$('impCard');
+      if(!r) c.classList.remove('flip');
+      else if(first) c.classList.add('flip');
+      else { c.classList.remove('flip'); if(navigator.vibrate) navigator.vibrate([120,80,120]); pending=true; flipT=setTimeout(()=>{ pending=false; draw(); c.classList.add('flip'); tip(); },700); }
+    }
     document.body.classList.toggle('imp-live',!!data);
+    const who=data&&data.teller?data.teller.id:null;
+    if(who&&who!==lastTeller){
+      show(); $('imp').scrollTop=0;
+      const w=$('impWho'); w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop');
+    }
+    lastTeller=who;
     draw();
   });
   /* the Mirror opens Truth or Lie */
-  window.impOpen=window.oddEnter=()=>{ draw(); show(); };
+  window.impOpen=window.oddEnter=()=>{ draw(); show(); tip(); };
   window.oddEnsureGroups=async()=>true;
   window.oddReshuffle=start; window.oddClear=end;
 })();
