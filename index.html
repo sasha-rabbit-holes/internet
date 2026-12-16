@@ -7110,31 +7110,45 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <style>
-#imp{position:fixed;inset:0;z-index:100000;background:#6d2129f7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;font-family:Jost,sans-serif;color:#f9f1ec;text-align:center;overflow:auto}
+#imp{position:fixed;inset:0;z-index:2147483000;background:#6d2129;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:70px 20px 30px;font-family:Jost,sans-serif;color:#f9f1ec;text-align:center;overflow:auto}
 #imp.on{display:flex}
 #imp h2{font:400 34px 'Bodoni Moda',serif;margin:0}
-#imp button,#impFab{font:500 14px Jost,sans-serif;border:2px solid #f9f1ec;background:none;color:#f9f1ec;padding:10px 16px;cursor:pointer}
+#imp button{font:500 14px Jost,sans-serif;border:2px solid #f9f1ec;background:none;color:#f9f1ec;padding:10px 16px;cursor:pointer}
 #imp button.sel{background:#f9f1ec;color:#6d2129}
-#impCard{width:min(72vw,280px);aspect-ratio:2/3;perspective:900px;cursor:pointer;flex:none}
+#impCard{width:min(66vw,260px,32vh);min-width:200px;aspect-ratio:2/3;perspective:900px;cursor:pointer;flex:none}
 #impIn{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
 #impCard.flip #impIn{transform:rotateY(180deg)}
 .impF{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:5px solid #1c070b;box-shadow:inset 0 0 0 4px #e1a3bf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;background:#f9f1ec;color:#2c0b11;font-size:24px}
 .impF.back{transform:rotateY(180deg)}
-#impFab{position:fixed;left:10px;bottom:90px;z-index:9000;background:#6d2129;display:none}
+#imp #impClose{position:fixed;left:12px;top:12px;margin:0;width:auto}
+#impTime{font:400 26px 'Press Start 2P',monospace}
+#impSplash{position:fixed;inset:0;z-index:5;background:#f9f1ec;color:#6d2129;display:none;place-content:center;font:400 52px/1.2 'Bodoni Moda',serif}
+#impSplash.go{display:grid;animation:impIn .5s ease-out}
+@keyframes impIn{from{transform:scale(.6);opacity:0}}
+body.imp-live #courtTimerWrapper{display:none!important}
+#imp select,#imp textarea,#imp input{font:500 16px Jost,sans-serif;padding:8px;max-width:280px;width:100%;background:#f9f1ec;color:#2c0b11;border:0}
+#impStage{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
 </style>
-<button type="button" id="impFab">🎭 Imposter</button>
 <div id="imp">
+  <button type="button" class="back-btn" id="impClose">‹ Back</button>
+  <div id="impSplash" role="status"></div>
   <h2>Imposter</h2>
+  <div id="impTime"></div>
   <div id="impCard"><div id="impIn">
-    <div class="impF">Do not show to anyone<small style="font-size:13px">tap to flip</small></div>
+    <div class="impF">Tap to flip</div>
     <div class="impF back"><small id="impCat" style="font-size:13px;letter-spacing:.15em"></small><b id="impWord"></b></div>
   </div></div>
   <p id="impMsg"></p>
+  <div id="impStage" aria-live="polite"></div>
   <div id="impHost">
     <p>Imposters: <button type="button" data-n="1" class="sel">1</button> <button type="button" data-n="2">2</button></p>
+    <p><select id="impCatSel" aria-label="Category"><option>Mixed</option><option>Place</option><option>Job</option><option>Person</option><option>Thing</option><option>Food</option><option value="Custom">Our own words</option></select></p>
+    <textarea id="impCustom" rows="3" placeholder="Your words, separated by commas" hidden></textarea>
+    <p><select id="impMins" aria-label="Discussion time"><option value="1">Discuss 1 min</option><option value="2">Discuss 2 min</option><option value="3" selected>Discuss 3 min</option><option value="5">Discuss 5 min</option></select></p>
+    <p><button type="button" id="impNext" hidden></button></p>
+    <p><button type="button" id="impHint" aria-pressed="false">Hint for the imposter: Off</button></p>
     <button type="button" id="impStart">Start round</button> <button type="button" id="impEnd">End game</button>
   </div>
-  <button type="button" id="impClose">Close</button>
 </div>
 <script>
 (function(){
@@ -7144,34 +7158,93 @@ document.addEventListener('DOMContentLoaded',function(){
     Person:['Taylor Swift','Taras Shevchenko','Marie Curie','Sherlock Holmes','Albert Einstein','Lesya Ukrainka','Beyoncé','Mr. Bean'],
     Thing:['Umbrella','Mirror','Passport','Candle','Piano','Suitcase','Telescope','Lipstick'],
     Food:['Pizza','Sushi','Borscht','Pancakes','Ice cream','Croissant']};
-  let data=null, n=1, seen=null;
+  let data=null, n=1, seen=null, hintOn=false;
+  const WORD_HINTS='Departure,Silence,Sand,Waiting,Exhibit,Screen,Platform,Luck,Cage,Oven,Tower,Sweat,Lesson,Sky,Smile,Apron,Verdict,Ladder,Lens,Bouquet,Clue,Foam,Tour,Portrait,Discovery,Pipe,Theory,Forest,Stage,Teddy,Rain,Reflection,Border,Wax,Keys,Luggage,Stars,Colour,Slice,Rice,Beetroot,Syrup,Cone,Butter'.split(',');
   const show=()=>$('imp').classList.add('on'), hide=()=>$('imp').classList.remove('on');
+  const myId=()=>(typeof me!=='undefined'&&me)?me.id:null;
+  const stage=()=>!data?'':(data.stage==='talk'&&Date.now()>=data.end)?'vote':data.stage;
+  const norm=t=>String(t||'').normalize('NFD').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+  const nm=id=>escapeHtml(data.names[id]||'Guest');
+  function tally(){
+    const c={}; Object.values(data.votes||{}).forEach(t=>c[t]=(c[t]||0)+1);
+    const list=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+    const imps=Object.keys(data.roles).filter(i=>data.roles[i]==='imp');
+    const cut=list.length?list[Math.min(imps.length,list.length)-1][1]:1;
+    return {list,imps,caught:imps.filter(i=>(c[i]||0)>=cut)};
+  }
+  let last='';
   function draw(){
-    const id=(typeof me!=='undefined'&&me)?me.id:null, role=data&&id&&data.roles[id];
-    $('impCard').style.display=role?'':'none';
+    const id=myId(), role=data&&id&&data.roles[id], st=stage();
+    $('impCard').style.display=role&&(st==='talk'||st==='vote')?'':'none';
     $('impMsg').textContent=data?(role?'':(isHost?'Round is on. You’re not playing this one.':'You’ll join in the next round.')):'Waiting for the host to start a round…';
-    if(role){ $('impCat').textContent=role==='imp'?'':data.cat.toUpperCase(); $('impWord').textContent=role==='imp'?'You’re the imposter, darling ;)':data.word; }
+    if(role){ $('impCat').textContent=role==='imp'?(data.hint?'HINT: '+data.hint.toUpperCase():''):data.cat.toUpperCase(); $('impWord').textContent=role==='imp'?'Diva, you’re the imposter. Try to keep it secret.':data.word; }
+    let h='';
+    if(st==='vote'){
+      const mine=(data.votes||{})[id];
+      h='<b>Time to vote!</b>'+(role?Object.keys(data.roles).filter(i=>i!==id).map(i=>`<button type="button" data-vote="${i}" class="${mine===i?'sel':''}">${nm(i)}</button>`).join(''):'')+`<small>${Object.keys(data.votes||{}).length} of ${Object.keys(data.roles).length} voted</small>`;
+    } else if(st==='votes'||st==='reveal'){
+      const t=tally(), g=data.guess||{};
+      h='<b>The votes</b>'+(t.list.map(([i,c])=>`<div>${nm(i)}: ${c}</div>`).join('')||'<div>No votes</div>');
+      if(st==='votes'&&t.caught.includes(id)) h+=g[id]?'<p>Guess sent!</p>':'<p>Caught! Guess the word to win.</p><input id="impGuess" maxlength="40" aria-label="Your guess"><button type="button" data-guess>Send guess</button>';
+      else if(st==='votes'&&t.caught.length) h+='<p>Someone gets a last-chance guess…</p>';
+      if(st==='reveal'){
+        const won=t.caught.some(i=>norm(g[i])===norm(data.word));
+        h+=`<h2>${t.imps.map(nm).join(' & ')}</h2><div>${t.imps.length>1?'were the imposters':'was the imposter'}. The word: <b>${escapeHtml(data.word)}</b></div>`
+          +t.caught.filter(i=>g[i]).map(i=>`<div>${nm(i)} guessed “${escapeHtml(g[i])}”</div>`).join('')
+          +`<b>${won?'Right guess. Imposters win!':t.caught.length===t.imps.length?'Caught. Players win!':t.caught.length?'One imposter got away!':'Imposters win!'}</b>`;
+      }
+    }
+    if(h!==last){ last=h; $('impStage').innerHTML=h; }
+    const next={talk:'Vote now',vote:'Reveal votes',votes:'Reveal imposter'}[st];
+    $('impNext').hidden=!next; $('impNext').textContent=next||'';
     $('impStart').textContent=data?'New round':'Start round';
   }
   function start(){
-    const ids=(stateGuests||[]).filter(g=>g&&g.id&&!unmatchedIds[g.id]).map(g=>g.id);
+    const guests=(stateGuests||[]).filter(g=>g&&g.id&&!unmatchedIds[g.id]), ids=guests.map(g=>g.id);
     if(ids.length<n+2){ alert('You need at least '+(n+2)+' checked players.'); return; }
+    const sel=$('impCatSel').value;
+    const all=sel==='Custom'?$('impCustom').value.split(/[,\n]/).map(w=>w.trim()).filter(Boolean).map(w=>['Our words',w])
+      :Object.entries(WORDS).filter(([c])=>sel==='Mixed'||c===sel).flatMap(([c,l])=>l.map(w=>[c,w]));
+    if(!all.length){ alert('Add some words first.'); return; }
+    const fresh=all.filter(x=>!data||x[1]!==data.word), pool=fresh.length?fresh:all;
+    const [cat,word]=pool[Math.floor(Math.random()*pool.length)];
     for(let i=ids.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [ids[i],ids[j]]=[ids[j],ids[i]]; }
-    const roles={}; ids.forEach((id,i)=>roles[id]=i<n?'imp':'crew');
-    const all=Object.entries(WORDS).flatMap(([c,l])=>l.map(w=>[c,w])).filter(x=>!data||x[1]!==data.word);
-    const [cat,word]=all[Math.floor(Math.random()*all.length)];
-    ref(path).set({round:Date.now(),cat,word,roles});
+    const roles={}, names={}; ids.forEach((id,i)=>roles[id]=i<n?'imp':'crew'); guests.forEach(g=>names[g.id]=g.name||'Guest');
+    const hint=(hintOn&&sel!=='Custom')?WORD_HINTS[Object.values(WORDS).flat().indexOf(word)]:null;
+    ref(path).set({round:Date.now(),num:((data&&data.num)||0)+1,stage:'talk',end:Date.now()+$('impMins').value*60000,cat,word,hint,roles,names});
   }
+  $('impNext').onclick=()=>{ const to={talk:'vote',vote:'votes',votes:'reveal'}[stage()]; if(to) ref(path+'/stage').set(to); };
+  $('impStage').onclick=e=>{
+    const v=e.target.dataset.vote, id=myId();
+    if(v&&stage()==='vote') ref(path+'/votes/'+id).set(v);
+    if(e.target.hasAttribute('data-guess')){ const t=$('impGuess').value.trim(); if(t) ref(path+'/guess/'+id).set(t); }
+  };
+  try{ $('impCustom').value=localStorage.getItem('imp_words')||''; }catch(e){}
+  $('impCustom').oninput=()=>{ try{ localStorage.setItem('imp_words',$('impCustom').value); }catch(e){} };
+  $('impCatSel').onchange=()=>{ $('impCustom').hidden=$('impCatSel').value!=='Custom'; };
   const end=()=>ref(path).set(null);
   $('impCard').onclick=()=>$('impCard').classList.toggle('flip');
   $('impStart').onclick=start; $('impEnd').onclick=end; $('impClose').onclick=hide;
   $('impHost').style.display=isHost?'':'none';
-  if(isHost){ $('impFab').style.display='block'; $('impFab').onclick=()=>{ draw(); show(); }; }
+  $('impHint').onclick=()=>{ hintOn=!hintOn; const b=$('impHint'); b.textContent='Hint for the imposter: '+(hintOn?'On':'Off'); b.classList.toggle('sel',hintOn); b.setAttribute('aria-pressed',hintOn); };
+  setInterval(()=>{
+    const left=data&&data.stage==='talk'?Math.max(0,Math.ceil((data.end-Date.now())/1000)):0;
+    $('impTime').textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'';
+    if(data) draw();
+  },500);
+  let splashT=null;
+  function splash(num){
+    const el=$('impSplash'); el.textContent='New round '+num;
+    el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+    clearTimeout(splashT); splashT=setTimeout(()=>el.classList.remove('go'),2200);
+    if(navigator.vibrate) navigator.vibrate([120,80,120]);
+  }
   $('impHost').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ n=+b.dataset.n; $('impHost').querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('sel',x===b)); });
   ref(path).on('value',s=>{
     data=s.val();
     const r=data&&data.round;
-    if(r!==seen){ seen=r; $('impCard').classList.remove('flip'); if(r&&typeof me!=='undefined'&&me&&data.roles[me.id]) show(); }
+    if(r!==seen){ seen=r; $('impCard').classList.remove('flip'); if(r&&(isHost||(typeof me!=='undefined'&&me&&data.roles[me.id]))){ show(); splash(data.num||1); } }
+    document.body.classList.toggle('imp-live',!!data);
     draw();
   });
   /* the Mirror now opens Imposter */
