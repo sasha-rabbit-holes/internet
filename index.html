@@ -4513,8 +4513,7 @@ document.getElementById('hubCardCloser').addEventListener('click', function() {
 });
 document.getElementById('hubCardOdd').addEventListener('click', function() {
   if (handleLockedHubClick(this)) return;
-  setLoungeState('state-odd');
-  if (window.oddEnter) window.oddEnter();
+  if (window.impOpen) window.impOpen();
 });
 function enterAitaRound(round){
   window.currentAitaRound = round;
@@ -7108,6 +7107,77 @@ document.addEventListener('DOMContentLoaded',function(){
     new MutationObserver(check).observe(card,{attributes:true,attributeFilter:['class']});
     setTimeout(check,600);
   });
+})();
+</script>
+<style>
+#imp{position:fixed;inset:0;z-index:100000;background:#6d2129f7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;font-family:Jost,sans-serif;color:#f9f1ec;text-align:center;overflow:auto}
+#imp.on{display:flex}
+#imp h2{font:400 34px 'Bodoni Moda',serif;margin:0}
+#imp button,#impFab{font:500 14px Jost,sans-serif;border:2px solid #f9f1ec;background:none;color:#f9f1ec;padding:10px 16px;cursor:pointer}
+#imp button.sel{background:#f9f1ec;color:#6d2129}
+#impCard{width:min(72vw,280px);aspect-ratio:2/3;perspective:900px;cursor:pointer;flex:none}
+#impIn{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
+#impCard.flip #impIn{transform:rotateY(180deg)}
+.impF{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:5px solid #1c070b;box-shadow:inset 0 0 0 4px #e1a3bf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;background:#f9f1ec;color:#2c0b11;font-size:24px}
+.impF.back{transform:rotateY(180deg)}
+#impFab{position:fixed;left:10px;bottom:90px;z-index:9000;background:#6d2129;display:none}
+</style>
+<button type="button" id="impFab">🎭 Imposter</button>
+<div id="imp">
+  <h2>Imposter</h2>
+  <div id="impCard"><div id="impIn">
+    <div class="impF">Do not show to anyone<small style="font-size:13px">tap to flip</small></div>
+    <div class="impF back"><small id="impCat" style="font-size:13px;letter-spacing:.15em"></small><b id="impWord"></b></div>
+  </div></div>
+  <p id="impMsg"></p>
+  <div id="impHost">
+    <p>Imposters: <button type="button" data-n="1" class="sel">1</button> <button type="button" data-n="2">2</button></p>
+    <button type="button" id="impStart">Start round</button> <button type="button" id="impEnd">End game</button>
+  </div>
+  <button type="button" id="impClose">Close</button>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), path=`events/${EVENT_ID}/imposter`;
+  const WORDS={Place:['Airport','Library','Beach','Hospital','Museum','Cinema','Train station','Casino','Zoo','Bakery','Castle','Gym'],
+    Job:['Teacher','Pilot','Dentist','Chef','Judge','Firefighter','Photographer','Florist','Detective','Barista'],
+    Person:['Taylor Swift','Taras Shevchenko','Marie Curie','Sherlock Holmes','Albert Einstein','Lesya Ukrainka','Beyoncé','Mr. Bean'],
+    Thing:['Umbrella','Mirror','Passport','Candle','Piano','Suitcase','Telescope','Lipstick'],
+    Food:['Pizza','Sushi','Borscht','Pancakes','Ice cream','Croissant']};
+  let data=null, n=1, seen=null;
+  const show=()=>$('imp').classList.add('on'), hide=()=>$('imp').classList.remove('on');
+  function draw(){
+    const id=(typeof me!=='undefined'&&me)?me.id:null, role=data&&id&&data.roles[id];
+    $('impCard').style.display=role?'':'none';
+    $('impMsg').textContent=data?(role?'':(isHost?'Round is on. You’re not playing this one.':'You’ll join in the next round.')):'Waiting for the host to start a round…';
+    if(role){ $('impCat').textContent=role==='imp'?'':data.cat.toUpperCase(); $('impWord').textContent=role==='imp'?'You’re the imposter, darling ;)':data.word; }
+    $('impStart').textContent=data?'New round':'Start round';
+  }
+  function start(){
+    const ids=(stateGuests||[]).filter(g=>g&&g.id&&!unmatchedIds[g.id]).map(g=>g.id);
+    if(ids.length<n+2){ alert('You need at least '+(n+2)+' checked players.'); return; }
+    for(let i=ids.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [ids[i],ids[j]]=[ids[j],ids[i]]; }
+    const roles={}; ids.forEach((id,i)=>roles[id]=i<n?'imp':'crew');
+    const all=Object.entries(WORDS).flatMap(([c,l])=>l.map(w=>[c,w])).filter(x=>!data||x[1]!==data.word);
+    const [cat,word]=all[Math.floor(Math.random()*all.length)];
+    ref(path).set({round:Date.now(),cat,word,roles});
+  }
+  const end=()=>ref(path).set(null);
+  $('impCard').onclick=()=>$('impCard').classList.toggle('flip');
+  $('impStart').onclick=start; $('impEnd').onclick=end; $('impClose').onclick=hide;
+  $('impHost').style.display=isHost?'':'none';
+  if(isHost){ $('impFab').style.display='block'; $('impFab').onclick=()=>{ draw(); show(); }; }
+  $('impHost').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ n=+b.dataset.n; $('impHost').querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('sel',x===b)); });
+  ref(path).on('value',s=>{
+    data=s.val();
+    const r=data&&data.round;
+    if(r!==seen){ seen=r; $('impCard').classList.remove('flip'); if(r&&typeof me!=='undefined'&&me&&data.roles[me.id]) show(); }
+    draw();
+  });
+  /* the Mirror now opens Imposter */
+  window.impOpen=window.oddEnter=()=>{ draw(); show(); };
+  window.oddEnsureGroups=async()=>true;
+  window.oddReshuffle=start; window.oddClear=end;
 })();
 </script>
 </body>
