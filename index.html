@@ -2477,8 +2477,6 @@ body[data-phase="closer"] .sky {
 #jrBeats .jb-v{ font-family:'Bodoni Moda',Georgia,serif; font-size:clamp(28px,9vw,44px); line-height:1.2; text-transform:uppercase; color:#e8c77e; min-height:1.2em; text-wrap:balance; }
 .jr.jr-beating, .jr.jr-beating #jrSvg rect{ animation-play-state:paused !important; }
 
-#jrBeats{ transition:opacity .7s ease, background-color 1.6s ease; }
-#jrBeats.blue{ background-color:#0b162c; }
 .jr.jr-center, .jr.jr-center #jrSvg rect{ animation:none !important; }
 
 #scrollJar #jrTitle #jrTopicV{ display:none !important; }
@@ -2934,7 +2932,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
     <div class="hs-pins" id="housePins"></div>
   </div>
 </section>
-      <footer class="ph-foot" style="width:100%;text-align:center;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.06em;opacity:.6;margin:10px 0 18px;padding:0;flex-shrink:0;">Pocket House © 2026 Oleksandr B. · Not to be copied or redistributed without permission · Assets credited.</footer>
+      <footer class="ph-foot" style="width:100%;text-align:center;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.06em;opacity:.6;margin:90px 0 28px;padding:0;flex-shrink:0;">Pocket House © 2026 Oleksandr B. · Not to be copied or redistributed without permission · Assets credited.</footer>
 
       <div class="dashboard-section" id="activitiesSection">
 
@@ -3063,7 +3061,6 @@ html.projecting body > *:not(#proj){ display:none !important; }
           </div>
           <div class="hs-hint">One tap: unlocks, marks &ldquo;We&rsquo;re here,&rdquo; matches everyone and starts the timer. Set 0 for no timer.</div>
           <label class="hs-topicpick"><span>Jar topic</span><select id="selJarTopic" aria-label="Jar topic"></select></label>
-          <label class="hs-topicpick"><span>Blue living room</span><input type="checkbox" id="chkJarBlue" checked aria-label="Blue living room when jar unlocks"></label>
           <div class="hs-chips">
             <button type="button" class="hs-chip hs-here"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>We&rsquo;re here</span></button>
             <button type="button" class="hs-chip hs-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Locked</span></button>
@@ -6212,7 +6209,7 @@ function pbPick(i, pairId, el){
   const left = () => { const t = Math.max(0, end - Date.now()); return Math.floor(t / 60000) + ':' + String(Math.floor(t % 60000 / 1000)).padStart(2, '0'); };
   const minsFor = key => { const m = parseFloat(mins[key]); return isNaN(m) ? DEFAULT_MIN : m; };
 
-  let jarKey = 'main'; let jarBlue = true;
+  let jarKey = 'main';
   function cardEl(s){
     const open = isOpen(s), f = fx[s.key] || {}, run = running(s.key);
     const c = document.createElement('div'); c.className = 'hc' + (open ? ' open' : ''); c.dataset.key = s.key;
@@ -6222,8 +6219,7 @@ function pbPick(i, pairId, el){
       (s.key === 'garden' && window.JAR_TOPICS ? '<label class="hs-topicpick" style="margin:0 0 10px"><span>Jar topic</span><select data-jar aria-label="Jar topic">' +
         Object.keys(window.JAR_TOPICS).map(k => '<option style="color:#2a0a11" value="' + k + '"' + (k === jarKey ? ' selected' : '') + '>' + window.JAR_TOPICS[k].name + '</option>').join('') +
       '</select></label>' : '') +
-      (s.key === 'garden' ? '<div class="hc-row" style="margin:0 0 10px"><button type="button" data-a="blue" class="' + (jarBlue ? 'on' : '') + '">🔵 Blue living room: ' + (jarBlue ? 'On' : 'Off') + '</button></div>' : '') +
-      '<button type="button" class="big" data-a="main">' + (open ? 'LOCK' : 'UNLOCK') + '</button>' +
+            '<button type="button" class="big" data-a="main">' + (open ? 'LOCK' : 'UNLOCK') + '</button>' +
       '<div class="hc-hint">' + (open
           ? 'Locks it for everyone and removes the timer and “Tap here”.'
           : 'Opens it for everyone' + (s.pairs ? ', matches pairs' : s.key === 'odd' ? ', makes groups of 3–5' : '') + ', starts a ' + minsFor(s.key) + ' min timer, adds glow + “Tap here”.') + '</div>' +
@@ -6349,7 +6345,6 @@ function pbPick(i, pairId, el){
     else if (a === 'stop') stopTimer();
     else if (a === 'glow') setFx(s.key, { glow:!f.glow });
     else if (a === 'hint') setFx(s.key, { hint:!f.hint });
-    else if (a === 'blue') ref(E() + '/jarBlue').set(!jarBlue);
     else if (a === 'match') (s.key === 'odd' ? window.oddEnsureGroups() : ensurePairs(s.key, s.name));
     else if (a === 'shuffle') (s.key === 'odd' ? window.oddReshuffle() : reshufflePairs(s.key));
     else if (a === 'clear') (s.key === 'odd' ? window.oddClear() : clearPairs(s.key));
@@ -6363,7 +6358,6 @@ function pbPick(i, pairId, el){
     jarKey = e.target.value; e.target.blur(); ref(E() + '/jarTopic').set(jarKey); render();
   }));
   ref(E() + '/jarTopic').on('value', s => { jarKey = s.val() || 'main'; render(); });
-  ref(E() + '/jarBlue').on('value', s => { jarBlue = s.val() !== false; render(); });
 
   ref(E() + '/hubs').on('value', s => { hubs = s.val() || {}; render(); });
   ref(E() + '/fx').on('value', s => { fx = s.val() || {}; render(); });
@@ -7062,14 +7056,6 @@ document.addEventListener('DOMContentLoaded',function(){
 .hs-speech::before{ content:''; position:absolute; left:var(--tx,50%); top:100%; width:0; height:0; margin-left:-5px; margin-top:-3px; z-index:1;
   border-left:5px solid transparent; border-right:5px solid transparent; border-top:8px solid #faf1ea; }
 #scrollJar #jrTitle .jr-buddy.jr-solo{display:none !important;}
-/* Living room turns midnight blue when the jar is unlocked: slow fade in, slow fade out */
-@property --bl{ syntax:'<number>'; inherits:false; initial-value:0; }
-#state-gathering{ --bl:0; transition:opacity .25s ease, --bl 2.6s cubic-bezier(.4,0,.2,1);
-  background:
-    radial-gradient(ellipse 75% 45% at 50% 30%, rgba(120,165,240,calc(var(--bl)*.30)) 0%, rgba(120,165,240,0) 70%),
-    radial-gradient(ellipse at 50% 40%, rgba(28,56,104,var(--bl)) 0%, rgba(18,38,75,var(--bl)) 40%, rgba(5,11,26,var(--bl)) 100%),
-    var(--g-bg,#771927); }
-#state-gathering.hs-blue{ --bl:1; }
 </style>
 <script>
 (function(){
@@ -7103,15 +7089,6 @@ document.addEventListener('DOMContentLoaded',function(){
     void bub.offsetWidth; bub.classList.add('on'); scene.classList.add('hs-talking');
     timer=setTimeout(hide, 7000);
   }
-  /* Blue living room: on while the jar is unlocked AND the host's "Blue living room" switch is on */
-  var blueOn=true, gst=document.getElementById('state-gathering'), jarCard=document.getElementById('hubCardGarden');
-  function refreshBlue(){ if(gst&&jarCard) gst.classList.toggle('hs-blue', blueOn && !jarCard.classList.contains('locked')); }
-  if(jarCard) new MutationObserver(refreshBlue).observe(jarCard,{attributes:true,attributeFilter:['class']});
-  var bti=setInterval(function(){ if(typeof ref==='function' && typeof EVENT_ID!=='undefined'){ clearInterval(bti);
-    try{ var bc=document.getElementById('chkJarBlue');
-      if(bc) bc.addEventListener('change',function(){ blueOn=bc.checked; refreshBlue(); try{ ref('events/'+EVENT_ID+'/jarBlue').set(bc.checked); }catch(e){} });
-      ref('events/'+EVENT_ID+'/jarBlue').on('value',function(sn){ blueOn=sn.val()!==false; if(bc) bc.checked=blueOn; refreshBlue(); }); }catch(e){} } },500);
-  setTimeout(refreshBlue,700);
   bub.addEventListener('click',hide);
   /* Show the line when an object gets UNLOCKED (not when it is opened). */
   Object.keys(SPEECH).forEach(function(id){
@@ -7152,6 +7129,11 @@ body.imp-live #courtTimerWrapper{display:none!important}
 #impCols button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
 #impCols button b{font-size:26px}
 #impStage{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+#impList{display:flex;flex-direction:column;gap:6px;width:100%;max-width:340px}
+#impList .impRow,#impList button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:9px 12px;border:2px solid rgba(249,241,236,.35);text-align:left;font:500 16px Jost,sans-serif;color:#f9f1ec;box-sizing:border-box}
+#impList .cur{border-color:#e8c77e}
+#impList .picked,#impList button.sel{background:#f9f1ec;color:#6d2129;border-color:#f9f1ec}
+#impList b{font-weight:600}
 </style>
 <div id="imp">
   <button type="button" class="back-btn" id="impClose">‹ Back</button>
@@ -7160,7 +7142,7 @@ body.imp-live #courtTimerWrapper{display:none!important}
   <div id="impTime"></div>
   <div id="impCard"><div id="impIn">
     <div class="impF">Tap to flip</div>
-    <div class="impF back"><small id="impCat" style="font-size:13px;letter-spacing:.15em"></small><b id="impWord"></b></div>
+    <div class="impF back"><small id="impCat" style="font-size:13px;letter-spacing:.15em;white-space:pre-line;text-align:center"></small><b id="impWord"></b></div>
   </div></div>
   <p id="impMsg"></p>
   <div id="impStage" aria-live="polite"></div>
@@ -7182,69 +7164,112 @@ body.imp-live #courtTimerWrapper{display:none!important}
     Person:['Taylor Swift','Taras Shevchenko','Marie Curie','Sherlock Holmes','Albert Einstein','Lesya Ukrainka','Beyoncé','Mr. Bean'],
     Thing:['Umbrella','Mirror','Passport','Candle','Piano','Suitcase','Telescope','Lipstick'],
     Food:['Pizza','Sushi','Borscht','Pancakes','Ice cream','Croissant']};
-  let data=null, n=1, seen=null, hintOn=false;
+  let data=null, n=1, seen=null, hintOn=false; const used=new Set();
   const WORD_HINTS='Departure,Silence,Sand,Waiting,Exhibit,Screen,Platform,Luck,Cage,Oven,Tower,Sweat,Lesson,Sky,Smile,Apron,Verdict,Ladder,Lens,Bouquet,Clue,Foam,Tour,Portrait,Discovery,Pipe,Theory,Forest,Stage,Teddy,Rain,Reflection,Border,Wax,Keys,Luggage,Stars,Colour,Slice,Rice,Beetroot,Syrup,Cone,Butter'.split(',');
   const show=()=>$('imp').classList.add('on'), hide=()=>$('imp').classList.remove('on');
   const myId=()=>(typeof me!=='undefined'&&me)?me.id:null;
-  const stage=()=>!data?'':(data.stage==='talk'&&Date.now()>=data.end)?'vote':data.stage;
+  const stage=()=>data?data.stage:'';
   const nm=id=>escapeHtml(data.names[id]||'Guest');
+  const TURN=20; let skipKey='', turnKey='';
+  /* The group votes out loud; the host taps who was voted out. Imposters are "caught" only if every one of them was voted out. */
   function tally(){
-    const c={}; Object.values(data.votes||{}).forEach(t=>c[t]=(c[t]||0)+1);
-    const list=Object.entries(c).sort((a,b)=>b[1]-a[1]);
     const imps=Object.keys(data.roles).filter(i=>data.roles[i]==='imp');
-    const cut=list.length?list[Math.min(imps.length,list.length)-1][1]:1;
-    return {list,imps,caught:imps.filter(i=>(c[i]||0)>=cut)};
+    const out=(data.out||[]).filter(i=>data.roles[i]);
+    return {imps,out,caught:imps.filter(i=>out.includes(i))};
+  }
+  function advance(t,clue){
+    if(!data||data.turn!==t||data.stage!=='clues') return;
+    ref(path+'/clues/'+t).set(clue);
+    if(t+1>=data.order.length){ ref(path+'/end').set(Date.now()+(data.mins||3)*60000); ref(path+'/stage').set('talk'); }
+    else { ref(path+'/turnEnd').set(Date.now()+TURN*1000); ref(path+'/turn').set(t+1); }
+  }
+  function sendClue(){
+    const el=$('impClue'), err=$('impErr'); if(!el||!data||stage()!=='clues') return;
+    const w=el.value.trim();
+    if(!w){ err.textContent='Type a word.'; return; }
+    if(/\s/.test(w)){ err.textContent='One word only.'; return; }
+    if(data.roles[myId()]==='crew'&&w.toLowerCase()===String(data.word).toLowerCase()){ err.textContent='You can’t use the secret word.'; return; }
+    advance(data.turn,{id:myId(),w});
   }
   let last='';
   function draw(){
     const id=myId(), role=data&&id&&data.roles[id], st=stage();
-    $('impCard').style.display=role&&st==='talk'?'':'none';
+    $('impCard').style.display=role&&(st==='clues'||st==='talk')?'':'none';
     $('impMsg').textContent=data?(role?'':(isHost?'Round is on. You’re not playing this one.':'You’ll join in the next round.')):'Waiting for the host to start a round…';
-    if(role){ $('impCat').textContent=role==='imp'?(data.hint?'HINT: '+data.hint.toUpperCase():''):data.cat.toUpperCase(); $('impWord').textContent=role==='imp'?'Diva, you’re the imposter. Try to keep it secret.':data.word; }
-    let h='';
-    if(st==='vote'){
-      const votes=data.votes||{}, mine=votes[id];
-      /* one column per player, votes appear live */
-      h='<b>Time to vote!</b><div id="impCols">'+Object.keys(data.roles).map(i=>{
-        const who=Object.keys(votes).filter(v=>votes[v]===i);
-        return `<button type="button" data-vote="${i}" class="${mine===i?'sel':''}"${!role||i===id?' disabled':''}><span>${nm(i)}</span><b>${who.length}</b><small>${who.map(nm).join(', ')}</small></button>`;
-      }).join('')+`</div><small>${Object.keys(votes).length} of ${Object.keys(data.roles).length} voted</small>`;
-    } else if(st==='votes'||st==='reveal'){
-      const t=tally();
-      h=`<h2>${t.imps.map(nm).join(' & ')}</h2><div>${t.imps.length>1?'are the imposters':'is the imposter'}</div>`;
-      if(st==='votes') h+='<p>Last chance: say your guess out loud!</p>'+(isHost?'<button type="button" data-won="yes">Guessed right</button><button type="button" data-won="no">Guessed wrong</button>':'');
+    if(role){
+      const cat=data.cat==='Our words'?'':data.cat.toUpperCase();
+      $('impCat').textContent=role==='imp'?[cat&&'CATEGORY: '+cat,data.hint&&'HINT: '+data.hint.toUpperCase()].filter(Boolean).join('\n'):data.cat.toUpperCase();
+      $('impWord').textContent=role==='imp'?'Diva, you’re the imposter. Try to keep it secret.':data.word;
+    }
+    let h='', focus=false;
+    if(data&&(st==='clues'||st==='talk')){
+      const ord=data.order||Object.keys(data.roles), clues=data.clues||{}, cur=st==='clues'?ord[data.turn]:null, nImp=Object.values(data.roles).filter(r=>r==='imp').length;
+      let head;
+      if(st==='clues') head=(cur===id&&role)
+        ?'<b>Your turn: give one clue</b><input id="impClue" maxlength="24" placeholder="One word" autocomplete="off" autocapitalize="off"><button type="button" data-clue="1">Send</button><small id="impErr"></small>'
+        :'<b>'+nm(cur)+(cur===id?'':'’s turn…')+'</b>';
+      else head='<b>Discuss and vote out loud</b><small>'+nImp+(nImp>1?' imposters are':' imposter is')+' among you.'+(isHost?' Host: tap who the group voted out, then reveal.':' Point at who you think it is.')+'</small>';
+      const rows=ord.map((pid,k)=>{
+        const c=clues[k], w=c?(c.w?escapeHtml(c.w):'<i>skipped</i>'):'', isCur=st==='clues'&&k===data.turn, picked=(data.out||[]).includes(pid);
+        const inner=`<span>${k+1}. ${nm(pid)}${pid===id?' (you)':''}</span><b>${w}</b>`;
+        return st==='talk'&&isHost?`<button type="button" data-out="${pid}" class="${picked?'sel':''}">${inner}</button>`:`<div class="impRow${isCur?' cur':''}${picked?' picked':''}">${inner}</div>`;
+      }).join('');
+      h=head+'<div id="impList">'+rows+'</div>'; focus=st==='clues'&&cur===id&&!!role;
+      const tk=data.round+':'+data.turn;
+      if(focus&&turnKey!==tk&&navigator.vibrate) navigator.vibrate(200);
+      turnKey=tk;
+    } else if(st==='guess'||st==='reveal'){
+      const t=tally(), all=t.caught.length===t.imps.length, many=t.imps.length>1;
+      h=`<h2>${t.imps.map(nm).join(' & ')}</h2><div>${st==='guess'?(many?'were caught':'was caught'):(many?'were the imposters':'was the imposter')}</div>`;
+      if(st==='guess') h+='<p>'+(many?'Last chance: each imposter can guess the word out loud!':'Last chance: guess the word out loud!')+'</p>'+(isHost?`<button type="button" data-won="yes">${many?'An imposter guessed right':'Guessed right'}</button><button type="button" data-won="no">${many?'Both guessed wrong':'Guessed wrong'}</button>`:'');
       if(st==='reveal'){
         const won=data.won===true;
-        h+=`<div>The word: <b>${escapeHtml(data.word)}</b></div>`
-          +`<b>${won?'Right guess. Imposters win!':t.caught.length===t.imps.length?'Caught. Players win!':t.caught.length?'One imposter got away!':'Imposters win!'}</b>`;
+        const verdict=won?'Right guess. Imposters win!':all?(many?'Both imposters caught. Players win!':'Imposter caught. Players win!'):t.caught.length?'One imposter got away. Imposters win!':t.out.length?'Wrong person voted out. Imposters win!':'Nobody voted out. Imposters win!';
+        h+=`<div>Voted out: <b>${t.out.length?t.out.map(nm).join(' & '):'nobody (tie)'}</b></div><div>The word: <b>${escapeHtml(data.word)}</b></div><b>${verdict}</b>`;
       }
     }
-    if(h!==last){ last=h; $('impStage').innerHTML=h; }
-    const next={talk:'Vote now',vote:'Reveal imposter'}[st];
+    if(h!==last){ last=h; $('impStage').innerHTML=h; if(focus){ const el=$('impClue'); if(el) el.focus(); } }
+    const next={clues:'Skip this turn',talk:'Reveal'}[st];
     $('impNext').hidden=!next; $('impNext').textContent=next||'';
     $('impStart').textContent=data?'New round':'Start round';
   }
   function start(){
     const guests=(stateGuests||[]).filter(g=>g&&g.id&&!unmatchedIds[g.id]), ids=guests.map(g=>g.id);
-    if(ids.length<n+2){ alert('You need at least '+(n+2)+' checked players.'); return; }
+    if(ids.length<2*n+1){ alert('With '+n+' imposter'+(n>1?'s':'')+' you need at least '+(2*n+1)+' checked players.'); return; }
     const sel=$('impCatSel').value;
     const all=sel==='Custom'?$('impCustom').value.split(/[,\n]/).map(w=>w.trim()).filter(Boolean).map(w=>['Our words',w])
       :Object.entries(WORDS).filter(([c])=>sel==='Mixed'||c===sel).flatMap(([c,l])=>l.map(w=>[c,w]));
     if(!all.length){ alert('Add some words first.'); return; }
-    const fresh=all.filter(x=>!data||x[1]!==data.word), pool=fresh.length?fresh:all;
-    const [cat,word]=pool[Math.floor(Math.random()*pool.length)];
+    let pool=all.filter(x=>!used.has(x[1])); if(!pool.length){ used.clear(); pool=all.filter(x=>!data||x[1]!==data.word); if(!pool.length) pool=all; }
+    const [cat,word]=pool[Math.floor(Math.random()*pool.length)]; used.add(word);
     for(let i=ids.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [ids[i],ids[j]]=[ids[j],ids[i]]; }
     const roles={}, names={}; ids.forEach((id,i)=>roles[id]=i<n?'imp':'crew'); guests.forEach(g=>names[g.id]=g.name||'Guest');
     const hint=(hintOn&&sel!=='Custom')?WORD_HINTS[Object.values(WORDS).flat().indexOf(word)]:null;
-    ref(path).set({round:Date.now(),stage:'talk',end:Date.now()+$('impMins').value*60000,cat,word,hint,roles,names});
+    const order=ids.slice(); for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+    const f=order.findIndex(i=>roles[i]==='crew'); if(roles[order[0]]==='imp'&&f>0) [order[0],order[f]]=[order[f],order[0]];
+    ref(path).set({round:Date.now(),stage:'clues',turn:0,turnEnd:Date.now()+TURN*1000+2500,mins:+$('impMins').value,cat,word,hint,roles,names,order});
   }
-  $('impNext').onclick=()=>{ const st=stage(), to={talk:'vote',vote:st==='vote'&&tally().caught.length?'votes':'reveal',votes:'reveal'}[st]; if(to) ref(path+'/stage').set(to); };
-  $('impStage').onclick=e=>{
-    const v=e.target.closest('[data-vote]')?.dataset.vote, id=myId();
-    if(v&&stage()==='vote') ref(path+'/votes/'+id).set(v);
-    const won=e.target.dataset.won;
-    if(won&&isHost&&stage()==='votes') ref(path+'/won').set(won==='yes').then(()=>ref(path+'/stage').set('reveal'));
+  $('impNext').onclick=()=>{
+    const st=stage();
+    if(st==='clues') advance(data.turn,{id:data.order[data.turn],w:''});
+    else if(st==='talk'){
+      const t=tally();
+      if(!t.out.length&&!confirm('Nobody is selected as voted out. Count it as a tie?')) return;
+      ref(path+'/stage').set(t.caught.length&&t.caught.length===t.imps.length?'guess':'reveal');
+    }
   };
+  $('impStage').onclick=e=>{
+    if(e.target.closest('[data-clue]')) return sendClue();
+    const o=e.target.closest('[data-out]')?.dataset.out;
+    if(o&&isHost&&stage()==='talk'){
+      const k=Object.values(data.roles).filter(r=>r==='imp').length;
+      let out=(data.out||[]).slice(); out=out.includes(o)?out.filter(x=>x!==o):out.concat(o); while(out.length>k) out.shift();
+      ref(path+'/out').set(out.length?out:null);
+    }
+    const won=e.target.dataset.won;
+    if(won&&isHost&&stage()==='guess') ref(path+'/won').set(won==='yes').then(()=>ref(path+'/stage').set('reveal'));
+  };
+  $('impStage').onkeydown=e=>{ if(e.key==='Enter'&&e.target.id==='impClue') sendClue(); };
   try{ $('impCustom').value=localStorage.getItem('imp_words')||''; }catch(e){}
   $('impCustom').oninput=()=>{ try{ localStorage.setItem('imp_words',$('impCustom').value); }catch(e){} };
   $('impCatSel').onchange=()=>{ $('impCustom').hidden=$('impCatSel').value!=='Custom'; };
@@ -7254,8 +7279,13 @@ body.imp-live #courtTimerWrapper{display:none!important}
   $('impHost').style.display=isHost?'':'none';
   $('impHint').onclick=()=>{ hintOn=!hintOn; const b=$('impHint'); b.textContent='Hint for the imposter: '+(hintOn?'On':'Off'); b.classList.toggle('sel',hintOn); b.setAttribute('aria-pressed',hintOn); };
   setInterval(()=>{
-    const left=data&&data.stage==='talk'?Math.max(0,Math.ceil((data.end-Date.now())/1000)):0;
-    $('impTime').textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'';
+    const st=stage(); let left=0;
+    if(st==='clues') left=Math.max(0,Math.ceil((data.turnEnd-Date.now())/1000));
+    else if(st==='talk') left=Math.max(0,Math.ceil((data.end-Date.now())/1000));
+    $('impTime').textContent=left?(st==='talk'?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):left):(st==='talk'?'Time’s up':'');
+    /* a turn that runs out is skipped: the host's phone does it first, anyone's phone does it a few seconds later if the host is away */
+    if(st==='clues'&&data.order){ const key=data.round+':'+data.turn;
+      if(Date.now()>data.turnEnd+(isHost?400:4000)&&skipKey!==key){ skipKey=key; advance(data.turn,{id:data.order[data.turn],w:''}); } }
     if(data) draw();
   },500);
   let splashT=null;
