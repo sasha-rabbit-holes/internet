@@ -2479,15 +2479,6 @@ body[data-phase="closer"] .sky {
 
 #jrBeats{ transition:opacity .7s ease, background-color 1.6s ease; }
 #jrBeats.blue{ background-color:#0b162c; }
-/* Blue mode: a deep midnight gradient that fades in slowly, breathes softly, and fades out gently */
-#jrBeats::before{ content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0;
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 36%, rgba(120,160,235,.34) 0%, rgba(120,160,235,0) 70%),
-    radial-gradient(ellipse at 50% 40%, #1c3868 0%, #12264b 38%, #0b162c 72%, #040a18 100%);
-  transition:opacity 2.4s cubic-bezier(.4,0,.2,1); }
-#jrBeats.blue::before{ opacity:1; animation:jbBreathe 7s ease-in-out 2.4s infinite alternate; }
-@keyframes jbBreathe{ from{ filter:brightness(1); } to{ filter:brightness(1.18) saturate(1.1); } }
-#jrBeats.gone{ opacity:0; pointer-events:none; transition:opacity 1.6s cubic-bezier(.4,0,.2,1); }
 .jr.jr-center, .jr.jr-center #jrSvg rect{ animation:none !important; }
 
 #scrollJar #jrTitle #jrTopicV{ display:none !important; }
@@ -2501,7 +2492,7 @@ body[data-phase="closer"] .sky {
 #scrollJar #jrTitle .jr-slot-l, #scrollJar #jrTitle #jrTopicV{ font-weight:600 !important; }
 #scrollJar #jrTitle .jr-buddy #jrWithV{ font-weight:600 !important; text-transform:none !important; letter-spacing:0 !important; }
 /* "WITH names" sits at the top of the screen, under the Back button */
-#scrollJar #jrTitle .jr-buddy{ position:absolute; left:0; right:0; margin:0; justify-content:center; bottom:calc(50vh - var(--u)*39.9); bottom:calc(50dvh - var(--u)*39.9); }
+#scrollJar #jrTitle .jr-buddy{ position:absolute; left:0; right:0; margin:0; justify-content:center; bottom:calc(50vh - var(--u)*39.9 - 48px); bottom:calc(50dvh - var(--u)*39.9 - 48px); }
 #scrollJar #jrTitle .jr-slot:not(.jr-buddy){ display:none; }
 #scrollJar #jrTitle .jr-buddy.jr-solo #jrWithL{ font-style:normal; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:#eaded5; font-size:calc(var(--u)*4.2); }
 #scrollJar #jrTitle .jr-slot:not(.jr-buddy) .jr-slot-l{ font-family:'Bodoni Moda',Georgia,serif; font-weight:400; font-size:calc(var(--u)*7.8); line-height:1.2; letter-spacing:-.03em; white-space:normal; text-align:center; text-wrap:balance; }
@@ -3072,7 +3063,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
           </div>
           <div class="hs-hint">One tap: unlocks, marks &ldquo;We&rsquo;re here,&rdquo; matches everyone and starts the timer. Set 0 for no timer.</div>
           <label class="hs-topicpick"><span>Jar topic</span><select id="selJarTopic" aria-label="Jar topic"></select></label>
-          <label class="hs-topicpick"><span>Blue screen on unlock</span><input type="checkbox" id="chkJarBlue" checked aria-label="Blue screen on unlock"></label>
+          <label class="hs-topicpick"><span>Blue living room</span><input type="checkbox" id="chkJarBlue" checked aria-label="Blue living room when jar unlocks"></label>
           <div class="hs-chips">
             <button type="button" class="hs-chip hs-here"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>We&rsquo;re here</span></button>
             <button type="button" class="hs-chip hs-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Locked</span></button>
@@ -3196,7 +3187,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
 <script>
 (function(){
   var TOTAL=5, deck=null, drawn=0, busy=false, pairId=null, listening=false, firstSnap=true, partnerShown=false;
-  var soloSeed=String(Math.random()), blueOn=true;
+  var soloSeed=String(Math.random());
   var $=function(id){ return document.getElementById(id); };
   var svg=$('jrSvg'), ov=$('jrOv'), roll=$('jrRoll'), tap=$('jrTap');
 
@@ -3400,10 +3391,10 @@ html.projecting body > *:not(#proj){ display:none !important; }
     var k=o.children[0], sub=o.children[1], v=o.children[2], beat=0;
     function clear(){ spinTimers.forEach(clearTimeout); spinTimers=[]; }
     function later(f,ms){ spinTimers.push(setTimeout(f,ms)); }
-    function finish(){ clear(); beat=3; o.classList.add('gone'); jrEl.classList.remove('jr-beating'); later(jrShowFinal,1700); }
+    function finish(){ clear(); beat=3; o.classList.add('gone'); jrEl.classList.remove('jr-beating'); later(jrShowFinal,700); }
     function one(){ beat=1; k.textContent='Topic'; sub.textContent='';
-      slot(v,topicOptions,function(){ return topic().name; },14,function(){ if(blueOn) o.classList.add('blue'); later(function(){ o.classList.add('out'); later(two,500); },2200); }); }
-    function two(){ clear(); beat=2; if(blueOn) o.classList.add('blue'); var many=finalNames().length>1;
+      slot(v,topicOptions,function(){ return topic().name; },14,function(){ o.classList.add('blue'); later(function(){ o.classList.add('out'); later(two,500); },2200); }); }
+    function two(){ clear(); beat=2; o.classList.add('blue'); var many=finalNames().length>1;
       var n=finalNames(); o.classList.add('two');
       k.textContent='';
       sub.textContent=n.length?(many?'Find your speaking buddies:':'Find your speaking buddy:'):'Find your speaking buddy.';
@@ -3424,9 +3415,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
   },1000);
   function setTopic(k){ k=TOPICS[k]?k:'main'; if(k!==topicKey){ topicKey=k; deck=null; names(); render(); if(jrOnScreen() && spunTopic!==null) jrEnter(); } setTitle(); var sl=$('selJarTopic'); if(sl) sl.value=topicKey; }
   (function(){ var sl=$('selJarTopic'); if(sl){ sl.innerHTML=Object.keys(TOPICS).map(function(k){ return '<option value="'+k+'">'+TOPICS[k].name+'</option>'; }).join(''); sl.addEventListener('change',function(){ try{ ref('events/'+EVENT_ID+'/jarTopic').set(sl.value); }catch(e){} setTopic(sl.value); }); }
-    setTitle(); var ti=setInterval(function(){ if(typeof ref==='function' && typeof EVENT_ID!=='undefined'){ clearInterval(ti); try{ ref('events/'+EVENT_ID+'/jarTopic').on('value',function(sn){ setTopic(sn.val()); }); }catch(e){}
-      try{ var bc=$('chkJarBlue'); if(bc) bc.addEventListener('change',function(){ blueOn=bc.checked; try{ ref('events/'+EVENT_ID+'/jarBlue').set(bc.checked); }catch(e){} });
-        ref('events/'+EVENT_ID+'/jarBlue').on('value',function(sn){ blueOn=sn.val()!==false; if(bc) bc.checked=blueOn; }); }catch(e){} } },500); })();
+    setTitle(); var ti=setInterval(function(){ if(typeof ref==='function' && typeof EVENT_ID!=='undefined'){ clearInterval(ti); try{ ref('events/'+EVENT_ID+'/jarTopic').on('value',function(sn){ setTopic(sn.val()); }); }catch(e){} } },500); })();
   names(); var nt=0, ni=setInterval(function(){ names(); render(); if(++nt>20) clearInterval(ni); },1000);
   var pi=setInterval(function(){ initPair(); if(pairListening) clearInterval(pi); },1000);
   render();
@@ -6233,7 +6222,7 @@ function pbPick(i, pairId, el){
       (s.key === 'garden' && window.JAR_TOPICS ? '<label class="hs-topicpick" style="margin:0 0 10px"><span>Jar topic</span><select data-jar aria-label="Jar topic">' +
         Object.keys(window.JAR_TOPICS).map(k => '<option style="color:#2a0a11" value="' + k + '"' + (k === jarKey ? ' selected' : '') + '>' + window.JAR_TOPICS[k].name + '</option>').join('') +
       '</select></label>' : '') +
-      (s.key === 'garden' ? '<div class="hc-row" style="margin:0 0 10px"><button type="button" data-a="blue" class="' + (jarBlue ? 'on' : '') + '">🔵 Blue screen on unlock: ' + (jarBlue ? 'On' : 'Off') + '</button></div>' : '') +
+      (s.key === 'garden' ? '<div class="hc-row" style="margin:0 0 10px"><button type="button" data-a="blue" class="' + (jarBlue ? 'on' : '') + '">🔵 Blue living room: ' + (jarBlue ? 'On' : 'Off') + '</button></div>' : '') +
       '<button type="button" class="big" data-a="main">' + (open ? 'LOCK' : 'UNLOCK') + '</button>' +
       '<div class="hc-hint">' + (open
           ? 'Locks it for everyone and removes the timer and “Tap here”.'
@@ -7073,6 +7062,14 @@ document.addEventListener('DOMContentLoaded',function(){
 .hs-speech::before{ content:''; position:absolute; left:var(--tx,50%); top:100%; width:0; height:0; margin-left:-5px; margin-top:-3px; z-index:1;
   border-left:5px solid transparent; border-right:5px solid transparent; border-top:8px solid #faf1ea; }
 #scrollJar #jrTitle .jr-buddy.jr-solo{display:none !important;}
+/* Living room turns midnight blue when the jar is unlocked: slow fade in, slow fade out */
+@property --bl{ syntax:'<number>'; inherits:false; initial-value:0; }
+#state-gathering{ --bl:0; transition:opacity .25s ease, --bl 2.6s cubic-bezier(.4,0,.2,1);
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 30%, rgba(120,165,240,calc(var(--bl)*.30)) 0%, rgba(120,165,240,0) 70%),
+    radial-gradient(ellipse at 50% 40%, rgba(28,56,104,var(--bl)) 0%, rgba(18,38,75,var(--bl)) 40%, rgba(5,11,26,var(--bl)) 100%),
+    var(--g-bg,#771927); }
+#state-gathering.hs-blue{ --bl:1; }
 </style>
 <script>
 (function(){
@@ -7106,6 +7103,15 @@ document.addEventListener('DOMContentLoaded',function(){
     void bub.offsetWidth; bub.classList.add('on'); scene.classList.add('hs-talking');
     timer=setTimeout(hide, 7000);
   }
+  /* Blue living room: on while the jar is unlocked AND the host's "Blue living room" switch is on */
+  var blueOn=true, gst=document.getElementById('state-gathering'), jarCard=document.getElementById('hubCardGarden');
+  function refreshBlue(){ if(gst&&jarCard) gst.classList.toggle('hs-blue', blueOn && !jarCard.classList.contains('locked')); }
+  if(jarCard) new MutationObserver(refreshBlue).observe(jarCard,{attributes:true,attributeFilter:['class']});
+  var bti=setInterval(function(){ if(typeof ref==='function' && typeof EVENT_ID!=='undefined'){ clearInterval(bti);
+    try{ var bc=document.getElementById('chkJarBlue');
+      if(bc) bc.addEventListener('change',function(){ blueOn=bc.checked; refreshBlue(); try{ ref('events/'+EVENT_ID+'/jarBlue').set(bc.checked); }catch(e){} });
+      ref('events/'+EVENT_ID+'/jarBlue').on('value',function(sn){ blueOn=sn.val()!==false; if(bc) bc.checked=blueOn; refreshBlue(); }); }catch(e){} } },500);
+  setTimeout(refreshBlue,700);
   bub.addEventListener('click',hide);
   /* Show the line when an object gets UNLOCKED (not when it is opened). */
   Object.keys(SPEECH).forEach(function(id){
