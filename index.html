@@ -8602,11 +8602,12 @@ html.garden-on, html.garden-on body{ background:#2e0b0a !important; }
       <div id="whoRule"></div>
       <div id="whoLine2"></div>
     </div>
-    <div id="whoActs"><button type="button" id="whoGot">They got it!</button><button type="button" id="whoPass">Pass</button></div>
+    <div id="whoActs"><button type="button" id="whoGot">They got it!</button><button type="button" id="whoPass">Give up</button><button type="button" id="whoMore">+1 min</button></div>
     <p id="whoHelp"></p>
     <div id="whoWait" role="status"><div class="whoSpin" aria-hidden="true"></div><p id="whoWaitT"></p></div>
   </div>
   <div id="whoHost">
+    <label class="whoChk"><input type="checkbox" id="whoHostPlays"> I want to play too</label>
     <label>How are you playing?<select id="whoModeSel"><option value="all">Everyone together (you run it)</option><option value="groups">Small groups (runs itself)</option></select></label>
     <label>Time per person<select id="whoMins"><option value="2">2 minutes</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option><option value="0">No timer</option></select></label>
     <div id="whoAllCtl">
@@ -8667,10 +8668,13 @@ html.garden-on, html.garden-on body{ background:#2e0b0a !important; }
 #who .whoRow button:disabled{opacity:.4}
 #whoGroup{display:none;margin:0 0 12px;font:600 15px/1.3 'Cormorant Garamond',Georgia,serif;color:#e8c77e;text-align:center}
 #whoGroup span{color:#b9a590;font-weight:500}
-#whoActs{display:none;gap:10px;justify-content:center;margin-top:16px}
+#whoActs{display:none;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 #whoActs button{font:700 16px 'Cormorant Garamond',Georgia,serif;padding:11px 22px;color:#2a0c0f;background:#e8c77e;border:2px solid #14040a;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 #0c0405}
 #whoActs button#whoPass{background:transparent;color:#d9c9b8;border:1.5px solid #7a5a3a;box-shadow:none}
+#whoActs button#whoMore{background:transparent;color:#e8c77e;border:1.5px solid #e8c77e;box-shadow:none;padding:11px 16px}
 #whoActs button:active{transform:translateY(1px)}
+#whoHost label.whoChk{flex-direction:row;align-items:center;gap:10px;font:600 17px 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:#e9dccd}
+#whoHost label.whoChk input{width:20px;height:20px;padding:0;margin:0;accent-color:#e8c77e}
 #whoAllCtl,#whoGrpCtl{display:flex;flex-direction:column;gap:12px}
 #whoGroups{display:flex;flex-direction:column;gap:8px}
 .whoG{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #5a3a3a;border-radius:10px;background:#331215;font:500 16px/1.3 'Cormorant Garamond',serif;color:#e9dccd}
@@ -8704,9 +8708,8 @@ body.who-open #countdownOverlay{z-index:2147483002}
   /* ----- what this person should see right now ----- */
   function view(){
     if(mode==='groups'){
-      if(isHost) return {kind:'wait',msg:gdata?'Groups are playing. Sit back.':'Pick a group size below, then tap Start groups.'};
-      if(!gdata) return {kind:'wait',msg:'Waiting for the host to start the groups\u2026'};
-      var g=myGroup(); if(!g||!g.round) return {kind:'wait',msg:"You're not in a group yet. Ask the host to add late guests."};
+      if(!gdata) return {kind:'wait',msg:isHost?'Pick a group size below, then tap Start groups.':'Waiting for the host to start the groups\u2026'};
+      var g=myGroup(); if(!g||!g.round) return {kind:'wait',msg:isHost?'Groups are playing. Sit back.':"You're not in a group yet. Ask the host to add late guests."};
       var r=g.round;
       return {kind:'round',mode:'groups',g:g,key:r.startAt+'-'+r.turn,gid:r.gid,gname:r.gname,identity:r.identity,revealed:!!r.revealed,endAt:r.endAt||0,startAt:r.startAt||0,revealedAt:r.revealedAt||0,how:r.how||'',turn:r.turn||0};
     }
@@ -8731,7 +8734,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
     if(v.mode==='groups' && v.revealed){
       var secs=Math.max(0,Math.ceil((v.revealedAt+PAUSE-Date.now())/1000));
       var nxt=v.g.list[(v.turn+1)%v.g.list.length]||{name:''};
-      var took=v.how==='time'?"Time's up":(v.how==='pass'?'Passed':'Got it in '+fmt(v.revealedAt-v.startAt));
+      var took=v.how==='time'?"Time's up":(v.how==='pass'?'Gave up':(v.how==='skip'?'Skipped':'Got it in '+fmt(v.revealedAt-v.startAt)));
       return took+' \u00b7 next up '+nxt.name+(secs>0?' in '+secs+'s':'');
     }
     if(v.revealed) return '';
@@ -8772,8 +8775,9 @@ body.who-open #countdownOverlay{z-index:2147483002}
       rule.style.display=''; l2.style.display=''; setLine(l2,'They are',v.identity||'','.',true);
     }
     $('whoHelp').textContent=helpText(v);
-    var acts=$('whoActs'), canAct=v.mode==='groups'&&!v.revealed&&!isHost;
+    var acts=$('whoActs'), canAct=v.mode==='groups'&&!v.revealed;
     acts.style.display=canAct?'flex':'none'; $('whoGot').style.display=canAct&&!guesser?'':'none'; $('whoPass').style.display=canAct&&guesser?'':'none';
+    $('whoMore').style.display=canAct&&v.endAt?'':'none'; if(!canAct||!guesser) resetGiveUp();
     fitAll(); tick();
     if(dealAnim){ card.classList.remove('deal'); void card.offsetWidth; card.classList.add('deal'); }
   }
@@ -8798,7 +8802,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
     ref(gpath+'/groups/'+g.key+'/round').set(n);
   }
   function autoStep(){
-    if(mode!=='groups'||isHost||!gdata) return;
+    if(mode!=='groups'||!gdata) return;
     var g=myGroup(); if(!g||!g.round) return;
     var r=g.round, now=Date.now(), base=gpath+'/groups/'+g.key+'/round', tag=(r.turn||0)+(r.revealed?'n':'r');
     if(wrote===tag) return;
@@ -8813,7 +8817,19 @@ body.who-open #countdownOverlay{z-index:2147483002}
   }
   setInterval(tick,500);
   $('whoGot').onclick=function(){ endRound('got'); };
-  $('whoPass').onclick=function(){ endRound('pass'); };
+  /* Give up: tap twice so it can't happen by accident */
+  var giveArm=null;
+  function resetGiveUp(){ if(giveArm){ clearTimeout(giveArm); giveArm=null; } $('whoPass').textContent='Give up'; }
+  $('whoPass').onclick=function(){
+    if(!giveArm){ $('whoPass').textContent='Tap again to give up'; giveArm=setTimeout(resetGiveUp,3000); return; }
+    resetGiveUp(); endRound('pass');
+  };
+  /* Anyone in the group can add a minute, as long as time is still running */
+  $('whoMore').onclick=function(){
+    var g=myGroup(); if(!g||!g.round||g.round.revealed||!g.round.endAt||Date.now()>=g.round.endAt) return;
+    ref(gpath+'/groups/'+g.key+'/round/endAt').set(g.round.endAt+60000);
+    if(navigator.vibrate) navigator.vibrate(30);
+  };
 
   /* ----- host: overview of groups ----- */
   function renderOverview(){
@@ -8837,7 +8853,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
   $('whoGroups').addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('button[data-skip]'); if(!b) return;
     var key=b.getAttribute('data-skip'), g=groupsOf().filter(function(x){ return x.key===key; })[0]; if(!g||!g.round) return;
-    var n=Object.assign({},g.round); n.revealed=true; n.revealedAt=Date.now(); n.how='pass'; if(g.round.revealed) return;
+    var n=Object.assign({},g.round); n.revealed=true; n.revealedAt=Date.now(); n.how='skip'; if(g.round.revealed) return;
     ref(gpath+'/groups/'+key+'/round').set(n);
   });
 
@@ -8901,12 +8917,25 @@ body.who-open #countdownOverlay{z-index:2147483002}
   ref(path).on('value',function(s){ data=s.val(); draw(); });
   ref(gpath).on('value',function(s){ gdata=s.val(); wrote=null; draw(); });
   ref(mpath).on('value',function(s){ mode=s.val()||'all'; draw(); });
-  ref(E+'/attendees').on('value',function(s){
-    var v=s.val()||{}; guests=Object.keys(v).map(function(k){ var g=v[k]||{}; return {id:g.id||k,name:g.name||'Guest'}; }).filter(function(g){ return String(g.id).indexOf('host_')!==0; });
+  var baseGuests=[], hostPlays=false;
+  try{ hostPlays=!!isHost && localStorage.getItem('who_host_plays')==='1'; }catch(e){}
+  function rebuildGuests(){
+    guests=baseGuests.slice();
+    if(isHost&&hostPlays&&myId()) guests.push({id:myId(),name:(me&&me.name)||'Host'});
     var sel=$('whoPick'), cur=sel.value; sel.innerHTML='<option value="">Random guest</option>';
     guests.forEach(function(g){ var o=document.createElement('option'); o.value=g.id; o.textContent=g.name; sel.appendChild(o); });
     sel.value=cur;
+  }
+  ref(E+'/attendees').on('value',function(s){
+    var v=s.val()||{}; baseGuests=Object.keys(v).map(function(k){ var g=v[k]||{}; return {id:g.id||k,name:g.name||'Guest'}; }).filter(function(g){ return String(g.id).indexOf('host_')!==0; });
+    rebuildGuests();
   });
+  $('whoHostPlays').checked=hostPlays;
+  $('whoHostPlays').onchange=function(){
+    hostPlays=this.checked; try{ localStorage.setItem('who_host_plays',hostPlays?'1':'0'); }catch(e){}
+    rebuildGuests();
+    if(hostPlays&&mode==='groups'&&gdata) alert('Tap "Add late guests" to put yourself in a group.');
+  };
   window.whoOpen=function(){ draw(); show(); fitAll(); };
   window.addEventListener('resize',function(){ if($('who').classList.contains('on')) fitAll(); });
 })();
