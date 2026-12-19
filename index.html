@@ -2913,7 +2913,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg>
   </button>
     <h2 class="house-title">The Living Room</h2>
-  <p class="house-intro"><span>As the evening goes by, Louis shows us around his newly bought house. One by one, each hidden item unlocks, revealing something new for us to explore together.</span></p>
+  <p class="house-intro"><span>As the evening goes by, Louis welcomes us inside his long-dreamed-of house. One by one, each hidden item unlocks, revealing something new for us to explore together.</span></p>
   <div class="house-scene" id="houseScene">
     <div class="hs-art">
                 <div class="hs-items" id="houseItemsLower"></div>
@@ -7142,7 +7142,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!scene||!pins) return;
   var bub=document.createElement('div'); bub.className='hs-speech'; bub.setAttribute('role','status');
   scene.appendChild(bub);
-  var timer=null, waitTimer=null;
+  var timer=null, waitTimer=null, current=null; /* which object's line is on screen */
   /* Host switch: synced for everyone, on by default */
   var enabled=true, EV='events/'+(typeof EVENT_ID!=='undefined'?EVENT_ID:'')+'/louisTalk';
   var amHost=(typeof isHost!=='undefined')&&isHost, hostBtn=null;
@@ -7155,7 +7155,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(dk) dk.insertBefore(hostBtn,dk.firstChild); else { hostBtn.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999'; document.body.appendChild(hostBtn); }
     paintHost();
   }
-  function hide(){ bub.classList.remove('on'); scene.classList.remove('hs-talking','hs-wait','hs-inbox'); clearTimeout(timer); clearTimeout(waitTimer); }
+  function hide(){ current=null; bub.classList.remove('on'); scene.classList.remove('hs-talking','hs-wait','hs-inbox'); clearTimeout(timer); clearTimeout(waitTimer); }
   var pages=[];
   /* one short page at a time; tap (or wait) for the next */
   var paged=false;
@@ -7198,8 +7198,8 @@ document.addEventListener('DOMContentLoaded',function(){
     function said(){ try{ return !!sessionStorage.getItem(key); }catch(e){ return false; } }
     function check(){
       var locked=card.classList.contains('locked');
-      if(locked){ flag(false); }
-      else if(wasLocked || !said()){ if(SPEECH[id] && !said()){ flag(true); say(SPEECH[id]); } }
+      if(locked){ flag(false); if(current===id) hide(); } /* locked again: its line goes away too */
+      else if(wasLocked || !said()){ if(SPEECH[id] && !said()){ flag(true); say(SPEECH[id]); if(bub.classList.contains('on')) current=id; } }
       wasLocked=locked;
     }
     new MutationObserver(check).observe(card,{attributes:true,attributeFilter:['class']});
