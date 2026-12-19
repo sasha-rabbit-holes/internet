@@ -8604,7 +8604,7 @@ html.garden-on, html.garden-on body{ background:#2e0b0a !important; }
     </div>
     <div id="whoActs"><button type="button" id="whoGot">They got it!</button><button type="button" id="whoPass">Give up</button><button type="button" id="whoMore">+1 min</button></div>
     <p id="whoHelp"></p>
-    <div id="whoWait" role="status"><div class="whoSpin" aria-hidden="true"></div><p id="whoWaitT"></p></div>
+    <div id="whoWait" role="status"><div class="whoSpin" aria-hidden="true"></div><p id="whoWaitT"></p><button type="button" id="whoBegin">Start our game</button></div>
   </div>
   <div id="whoHost">
     <label class="whoChk"><input type="checkbox" id="whoHostPlays"> I want to play too</label>
@@ -8621,9 +8621,10 @@ html.garden-on, html.garden-on body{ background:#2e0b0a !important; }
     <div id="whoGrpCtl">
       <label>Group size<select id="whoSize"><option value="3">3 people</option><option value="4" selected>4 people</option><option value="5">5 people</option><option value="6">6 people</option></select></label>
       <div class="whoRow">
-        <button type="button" id="whoStartG">Start groups</button>
+        <button type="button" id="whoStartG">Make groups</button>
         <button type="button" id="whoAddLate">Add late guests</button>
       </div>
+      <div class="whoRow"><button type="button" id="whoBeginAll">Start all groups</button></div>
       <div id="whoGroups"></div>
     </div>
     <div class="whoRow"><button type="button" id="whoEnd">End game</button></div>
@@ -8655,6 +8656,8 @@ html.garden-on, html.garden-on body{ background:#2e0b0a !important; }
 #whoWait{display:none;flex-direction:column;align-items:center;gap:14px;padding:50px 10px;font:500 20px 'Cormorant Garamond',serif;color:#c9b8a6}
 #whoWait.show{display:flex}
 #whoWait p{margin:0}
+#whoBegin{display:none;margin-top:6px;font:700 17px 'Cormorant Garamond',Georgia,serif;padding:12px 26px;color:#2a0c0f;background:#e8c77e;border:2px solid #14040a;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 #0c0405}
+#whoBegin:active{transform:translateY(1px)}
 .whoSpin{width:48px;height:48px;box-sizing:border-box;border-radius:50%;border:7px solid #5a2a2e;border-top-color:#e8c77e;animation:whoSpin .9s linear infinite}
 @keyframes whoSpin{to{transform:rotate(360deg)}}
 #whoHost{display:none;width:100%;max-width:340px;flex-direction:column;gap:12px;text-align:left;padding-top:14px;border-top:1px solid #5a3a3a}
@@ -8709,7 +8712,10 @@ body.who-open #countdownOverlay{z-index:2147483002}
   function view(){
     if(mode==='groups'){
       if(!gdata) return {kind:'wait',msg:isHost?'Pick a group size below, then tap Start groups.':'Waiting for the host to start the groups\u2026'};
-      var g=myGroup(); if(!g||!g.round) return {kind:'wait',msg:isHost?'Groups are playing. Sit back.':"You're not in a group yet. Ask the host to add late guests."};
+      var g=myGroup();
+      if(!g) return {kind:'wait',msg:isHost?'Groups are playing. Sit back.':"You're not in a group yet. Ask the host to add late guests."};
+      if(!g.round){ var id0=myId(), others=g.list.filter(function(m){ return m.id!==id0; }).map(function(m){ return m.name; });
+        return {kind:'wait',lobby:true,msg:"You're in Group "+g.n+(others.length?' with '+others.join(', '):'')+". Find each other, then tap start when your group is together."}; }
       var r=g.round;
       return {kind:'round',mode:'groups',g:g,key:r.startAt+'-'+r.turn,gid:r.gid,gname:r.gname,identity:r.identity,revealed:!!r.revealed,endAt:r.endAt||0,startAt:r.startAt||0,revealedAt:r.revealedAt||0,how:r.how||'',turn:r.turn||0};
     }
@@ -8761,9 +8767,9 @@ body.who-open #countdownOverlay{z-index:2147483002}
     firstDraw=false;
     if(v.kind==='wait'){
       card.classList.remove('show'); wait.classList.add('show'); $('whoHelp').textContent=''; $('whoActs').style.display='none';
-      $('whoWaitT').textContent=v.msg; return;
+      $('whoWaitT').textContent=v.msg; $('whoBegin').style.display=v.lobby?'block':'none'; return;
     }
-    wait.classList.remove('show'); card.classList.add('show');
+    wait.classList.remove('show'); $('whoBegin').style.display='none'; card.classList.add('show');
     var guesser=myId()===v.gid, nm=v.gname||'Guest';
     var l1=$('whoLine1'), l2=$('whoLine2'), rule=$('whoRule');
     if(guesser){
@@ -8837,7 +8843,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
     if(mode!=='groups'||!gdata){ box.innerHTML=''; return; }
     var h='';
     groupsOf().forEach(function(g){
-      h+='<div class="whoG"><div><b>Group '+g.n+'</b> \u00b7 '+esc(g.list.map(function(m){ return m.name; }).join(', '))+'<small data-st="'+g.key+'"></small></div><button type="button" data-skip="'+g.key+'">Skip</button></div>';
+      h+='<div class="whoG"><div><b>Group '+g.n+'</b> \u00b7 '+esc(g.list.map(function(m){ return m.name; }).join(', '))+'<small data-st="'+g.key+'"></small></div>'+(g.round?'<button type="button" data-skip="'+g.key+'">Skip</button>':'')+'</div>';
     });
     box.innerHTML=h; tickOverview();
   }
@@ -8846,6 +8852,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
     groupsOf().forEach(function(g){
       var el=document.querySelector('#whoGroups small[data-st="'+g.key+'"]'); if(!el) return;
       var r=g.round||{}, st;
+      if(!g.round){ el.textContent='Waiting to start'; return; }
       if(r.revealed) st='next turn starting'; else if(r.endAt){ var l=r.endAt-Date.now(); st=l>0?fmt(l):"time's up"; } else st='no timer';
       el.textContent='Guessing: '+(r.gname||'')+' \u00b7 '+st;
     });
@@ -8888,9 +8895,23 @@ body.who-open #countdownOverlay{z-index:2147483002}
     var groups={};
     buckets.forEach(function(ms,i){
       var deck=shuffle(IDS.map(function(_,j){ return j; })), m=ms[0];
-      groups['g'+(i+1)]={n:i+1,members:ms,deck:deck,round:{turn:0,gid:m.id,gname:m.name,identity:IDS[deck[0]][0],startAt:now,endAt:mins>0?now+mins*60000:0,revealed:false,revealedAt:0,how:''}};
+      groups['g'+(i+1)]={n:i+1,members:ms,deck:deck};
     });
     wrote=null; ref(gpath).set({size:size,mins:mins,started:now,groups:groups});
+  };
+  function firstRound(g){
+    var m=g.list[0], mins=(gdata&&gdata.mins)||0, now=Date.now();
+    return {turn:0,gid:m.id,gname:m.name,identity:IDS[(g.deckArr[0]||0)%IDS.length][0],startAt:now,endAt:mins>0?now+mins*60000:0,revealed:false,revealedAt:0,how:''};
+  }
+  $('whoBegin').onclick=function(){
+    var g=myGroup(); if(!g||g.round||!g.list.length) return;
+    wrote=null; ref(gpath+'/groups/'+g.key+'/round').set(firstRound(g));
+  };
+  $('whoBeginAll').onclick=function(){
+    if(!gdata){ alert('Make the groups first.'); return; }
+    var todo=groupsOf().filter(function(g){ return !g.round&&g.list.length; });
+    if(!todo.length){ alert('All groups have already started.'); return; }
+    wrote=null; todo.forEach(function(g){ ref(gpath+'/groups/'+g.key+'/round').set(firstRound(g)); });
   };
   $('whoAddLate').onclick=function(){
     if(!gdata){ alert('Start the groups first.'); return; }
