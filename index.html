@@ -2837,9 +2837,9 @@ html.projecting body > *:not(#proj){ display:none !important; }
       <button type="button" class="inbox-close wave-x" id="creditsClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="credits-body">
-      <h3 class="credits-sub">Support this project</h3>
-      <p class="credits-support">If tonight’s speaking club gave you a laugh, a good story or a new friend, we’re so glad. If you feel like chipping in towards the work behind it, you’re very welcome to.<br>Thank you for being part of our little house.</p>
-      <p class="credits-donate"><a href="https://www.privat24.ua/send/k5bib" target="_blank" rel="noopener">Donate</a></p>
+      <h3 class="credits-sub">Support</h3>
+      <p class="credits-support">Events like this take time, effort, and care to put together. If you enjoyed the experience, you’re welcome to support the work by leaving a tip. Thank you for coming.</p>
+      <p class="credits-donate"><a href="https://www.privat24.ua/send/k5bib" target="_blank" rel="noopener">Leave a tip ♥</a></p>
       <hr class="credits-rule">
       <h3 class="credits-sub">Credits</h3>
       <p>concept, design, direction &amp; writing by <a href="https://www.instagram.com/z3xhwi14" target="_blank" rel="noopener">Oleksandr B.</a></p>
@@ -2854,7 +2854,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
   <div class="inbox-sheet" role="dialog" aria-modal="true" aria-labelledby="roomsTitle">
     <div class="inbox-head">
       <h2 class="inbox-title" id="roomsTitle">More</h2>
-      <button type="button" class="inbox-btn rooms-support-btn" id="creditsBtn2" aria-label="Support this project" data-label="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
+      <button type="button" class="inbox-btn rooms-support-btn" id="creditsBtn2" aria-label="Support" data-label="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
       <button type="button" class="inbox-close wave-x" id="roomsClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="rooms-list">
@@ -2909,7 +2909,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
 
 <section id="house" aria-label="The Living Room">
   <button type="button" class="inbox-btn rooms-btn" id="wordBankBtn" aria-label="Word bank" data-label="Word Bank" onclick="window.vocabOpen&&window.vocabOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9A1.5 1.5 0 0 1 18 5.5V20l-6-4.4L6 20V5.5A1.5 1.5 0 0 1 7.5 4z"/></svg></button>
-<button type="button" class="inbox-btn" id="creditsBtn" aria-label="Support this project" data-label="Support">
+<button type="button" class="inbox-btn" id="creditsBtn" aria-label="Support" data-label="Support">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg>
   </button>
     <h2 class="house-title">The Living Room</h2>
@@ -7867,67 +7867,85 @@ html:has(#imp.on),html:has(#imp.on) body{background:#2b0909 !important}
 <script>
 (function(){
   var house=document.getElementById('house'), scene=document.getElementById('houseScene'); if(!house||!scene) return;
-  var QUESTION='Tonight, I liked it when\u2026';           /* the one question everyone answers */
+  var QUESTION='Before we go, let’s do a quick appreciation round.\n\nSay one thing you appreciate about someone else here. It can be something they said, something they did or something you noticed (˶ᵔ ᵕ ᵔ˶)';   /* one reflective question for everyone, nothing to type */
   var HOST=(typeof isHost!=='undefined')&&isHost;
   var PATH='events/'+((typeof EVENT_ID!=='undefined')?EVENT_ID:'default')+'/finale';
-  var data=null, stage='sealed', stageRound=null, dismissed=null, showAnswers=false, draft='';
-  function myId(){ try{ return (typeof me!=='undefined'&&me&&me.id)||null; }catch(e){ return null; } }
-  function myName(){ try{ return String((me&&me.name)||'').trim().split(/\s+/)[0]||'Guest'; }catch(e){ return 'Guest'; } }
+  var data=null, dismissed=null, tm1=null, tm2=null;
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
-  /* --- overlay --- */
-  var ov=document.createElement('div'); ov.id='clOv'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Closing question');
-  document.body.appendChild(ov);
+  var ov=document.createElement('div'); ov.id='clOv'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Closing question');
+  var dims=document.createElement('div'); dims.className='cl-dims';
+  var btns=document.createElement('div'); btns.className='cl-btns';
+  var body=document.createElement('div'); body.className='cl-body';
+  ov.appendChild(dims); ov.appendChild(btns); ov.appendChild(body); document.body.appendChild(ov);
 
-  function answers(){ return (data&&data.answers)||{}; }
-  function mine(){ var id=myId(); return id?answers()[id]:null; }
+  function envHTML(){ return '<div class="cl-stage"><div class="cl-env" aria-hidden="true"><div class="cl-back"></div><div class="cl-letter"></div><div class="cl-front"></div><div class="cl-flap"></div><div class="cl-seal">\u2665</div></div></div>'; }
+  function cardHTML(){ return '<div class="cl-stage"><div class="cl-card"><div class="cl-q">'+esc(QUESTION.split('\n\n')[0])+'</div>'+(QUESTION.split('\n\n')[1]?'<div class="cl-q2">'+esc(QUESTION.split('\n\n').slice(1).join(' '))+'</div>':'')
+      +'<div class="cl-support"><p>Thank you for spending your evening with this. If you’d like to support the work behind this event, please <a href="#" class="cl-link" data-a="support">click here</a>.</p></div></div></div>'; }
+
+  /* one flat dim over everything. the REAL Word Bank and Support buttons are lifted out of the room (which sits under the dim) into the layer above it,
+     then put back exactly where they were when the closer ends. nothing is copied, so nothing doubles up */
+  var lifted=[];
+  function liftBtns(){
+    ['wordBankBtn','creditsBtn'].forEach(function(id){
+      var el=document.getElementById(id); if(!el||!el.parentNode) return; var r=el.getBoundingClientRect();
+      if(!r.width||r.bottom<0||r.top>innerHeight) return;
+      lifted.push({ el:el, parent:el.parentNode, next:el.nextSibling, style:el.getAttribute('style') });
+      el.style.cssText='position:fixed !important;left:'+r.left+'px !important;top:'+r.top+'px !important;right:auto !important;bottom:auto !important;margin:0 !important;z-index:2 !important;pointer-events:auto;';
+      btns.appendChild(el);
+    });
+  }
+  function restoreBtns(){
+    while(lifted.length){
+      var o=lifted.pop(), el=o.el;
+      if(o.style==null) el.removeAttribute('style'); else el.setAttribute('style',o.style);
+      var p=(o.parent&&o.parent.isConnected)?o.parent:(document.getElementById('house')||document.body);
+      if(o.next&&o.next.parentNode===p) p.insertBefore(el,o.next); else p.appendChild(el);
+    }
+  }
+  function drawDims(){
+    restoreBtns();                                                  /* measure the buttons in their real places first */
+    dims.innerHTML='<i style="left:0;top:0;width:100%;height:100%"></i>';
+    liftBtns();
+  }
+  window.addEventListener('resize',function(){ if(ov.classList.contains('on')) drawDims(); });
+
   function render(){
     var on=!!(data&&data.open)&&dismissed!==data.t;
+    if(on&&!ov.classList.contains('on')) drawDims();
     ov.classList.toggle('on',on);
-    if(!on){ ov.innerHTML=''; return; }
-    if(stageRound!==data.t){ stageRound=data.t; stage=mine()?'done':'sealed'; showAnswers=false; draft=''; }
-    if(stage==='write'&&mine()) stage='done';
-    var x='<button type="button" class="cl-x" data-a="x" aria-label="Close">\u00d7</button>', h='';
-    if(stage==='sealed'||stage==='opening'){
-      h='<div class="cl-stage"><div class="cl-env'+(stage==='opening'?' open':'')+'" data-a="open" role="button" tabindex="0" aria-label="Open the envelope"><div class="cl-back"></div><div class="cl-letter"></div><div class="cl-front"></div><div class="cl-flap"></div><div class="cl-seal">\u2665</div></div><div class="cl-tap">Tap to open</div></div>';
-    } else if(stage==='write'){
-      h='<div class="cl-stage"><div class="cl-card"><div class="cl-k">Before we go</div><div class="cl-q">'+esc(data.q||QUESTION)+'</div><textarea id="clTxt" maxlength="280" placeholder="Write your answer" aria-label="Your answer"></textarea><div><button type="button" class="cl-btn" data-a="send" disabled>Send</button></div></div></div>';
-    } else {
-      var all=answers(), keys=Object.keys(all), n=keys.length;
-      h='<div class="cl-stage"><div class="cl-card"><div class="cl-k">Before we go</div><div class="cl-thanks">Thank you</div><div class="cl-count">'+n+(n===1?' answer':' answers')+' so far</div>';
-      if(HOST){
-        h+='<div class="cl-row" style="margin-top:14px"><button type="button" class="cl-btn ghost" data-a="show">'+(showAnswers?'Hide answers':'Show answers')+'</button><button type="button" class="cl-btn" data-a="end">Close for everyone</button></div>';
-        if(showAnswers) h+='<ul class="cl-answers">'+keys.map(function(k){ var a=all[k]||{}; return '<li><b>'+esc(a.name||'Guest')+'</b>'+esc(a.text)+'</li>'; }).join('')+'</ul>';
-      }
-      h+='</div></div>';
-    }
-    /* keep what is being typed when the room updates */
-    var t=document.getElementById('clTxt'); if(t) draft=t.value;
-    ov.innerHTML=x+h;
-    var tx=document.getElementById('clTxt'), sb=ov.querySelector('[data-a="send"]');
-    if(tx){ tx.value=draft; if(sb) sb.disabled=!tx.value.trim(); tx.addEventListener('input',function(){ draft=tx.value; sb.disabled=!tx.value.trim(); }); }
+    document.documentElement.classList.toggle('closer-on',on);   /* stars and sky glow stop while the closer is up */
+    if(!on){ clearTimeout(tm1); clearTimeout(tm2); body.innerHTML=''; dims.innerHTML=''; restoreBtns(); ov.removeAttribute('data-t'); return; }
+    var t=String(data.t);
+    if(ov.getAttribute('data-t')===t) return;                     /* already showing: nothing to redraw */
+    ov.setAttribute('data-t',t);
+    clearTimeout(tm1); clearTimeout(tm2);
+    body.innerHTML=envHTML();                                      /* a black envelope appears, opens by itself, and the question rises out of it */
+    tm1=setTimeout(function(){ if(ov.getAttribute('data-t')!==t) return; var e=body.querySelector('.cl-env'); if(e) e.classList.add('open'); },700);
+    tm2=setTimeout(function(){ if(ov.getAttribute('data-t')!==t) return; body.innerHTML=cardHTML(); },2100);
   }
-  ov.addEventListener('click',function(e){
-    var b=e.target.closest('[data-a]'); if(!b) return; var a=b.getAttribute('data-a');
-    if(a==='open'&&stage==='sealed'){ stage='opening'; render(); setTimeout(function(){ if(stage==='opening'){ stage='write'; render(); var t=document.getElementById('clTxt'); if(t) t.focus(); } },1300); }
-    else if(a==='send'){ var t=document.getElementById('clTxt'), v=t&&t.value.trim(); if(!v) return; save(PATH+'/answers/'+(myId()||('guest'+Date.now())),{name:myName(),text:v.slice(0,280),t:Date.now()}); stage='done'; if(data){ data.answers=data.answers||{}; data.answers[myId()||'me']=data.answers[myId()||'me']||{name:myName(),text:v}; } render(); }
-    else if(a==='show'){ showAnswers=!showAnswers; render(); }
-    else if(a==='end'){ save(PATH+'/open',false); }
-    else if(a==='x'){ if(data) dismissed=data.t; render(); }       /* closes it on this phone only */
+  function dismiss(){
+    /* tapping the dimmed background closes it: for everyone if you are the host, otherwise just on this phone */
+    if(HOST){ save(PATH+'/open',false); }
+    else if(data){ dismissed=data.t; ov.removeAttribute('data-t'); render(); }
+  }
+  dims.addEventListener('click',dismiss);
+  body.addEventListener('click',function(e){
+    if(e.target.closest('[data-a="support"]')){ e.preventDefault(); var sb=document.getElementById('creditsBtn'); if(sb) sb.click(); return; }
+    if(e.target.closest('.cl-card')||e.target.closest('.cl-env')) return;
+    dismiss();
   });
-  ov.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.cl-env')){ e.preventDefault(); e.target.click(); } });
   function save(p,v){ try{ ref(p).set(v); }catch(err){} }
 
-  /* --- sync --- */
   try{ ref(PATH).on('value',function(s){ data=s.val(); render(); }); }catch(e){}
 
-  /* --- host button, next to the light switch (which moves a little left) --- */
+  /* --- host button, next to the light switch --- */
   if(HOST){
     var sw=document.querySelector('.hs-switch');
     var b=document.createElement('button'); b.type='button'; b.className='hs-closer'; b.setAttribute('aria-label','Open the closing question for everyone'); b.innerHTML='<i></i><span>Closer</span>';
     b.addEventListener('click',function(){
       if(data&&data.open&&dismissed!==data.t){ return; }
-      if(data&&data.open){ dismissed=null; render(); return; }     /* already open for everyone: bring it back here */
+      if(data&&data.open){ dismissed=null; ov.removeAttribute('data-t'); render(); return; }
       var t=Date.now(); dismissed=null; save(PATH,{open:true,t:t,q:QUESTION});
     });
     if(sw&&sw.parentNode){ var row=document.createElement('div'); row.className='hs-ctrlrow'; sw.parentNode.insertBefore(row,sw); row.appendChild(sw); row.appendChild(b); }
@@ -9807,6 +9825,39 @@ html.grain-pause #grainLayer, html.grain-pause #grainLayer::after{ animation-pla
 .cfi-bubble{ margin-top:18px; }
 .cfi-name{ position:absolute; left:10px; top:-17px; z-index:2; padding:6px 8px 5px; font-family:'Press Start 2P',monospace; font-size:8px; line-height:1; letter-spacing:.04em; color:#431110; background:#f2c14e; border:3px solid #14040a; box-shadow:2px 2px 0 #14040a; }
 #house .house-copy, #house .house-mono{ overflow-anchor:none; }
+</style>
+
+<style id="closerFix">
+/* closer: flat dim pieces around the Word Bank / Support buttons (cheap to draw, so no lag) */
+#clOv{ position:fixed; inset:0; z-index:99999 !important; display:none; align-items:center; justify-content:center; padding:0 !important; background:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; clip-path:none !important; pointer-events:none !important; }
+#clOv.on{ display:flex; animation:none !important; }
+#clOv .cl-dims{ position:absolute; inset:0; pointer-events:none; }
+#clOv .cl-dims i{ position:absolute; display:block; background:rgba(14,3,6,.93); pointer-events:auto; touch-action:none; }
+#clOv .cl-body{ position:relative; z-index:1; width:100%; display:flex; justify-content:center; padding:20px; box-sizing:border-box; pointer-events:none; }
+#clOv .cl-stage{ pointer-events:auto; max-width:340px; }
+#clOv .cl-card{ border:3px solid #14040a; border-radius:0; padding:28px 22px 18px; box-shadow:6px 6px 0 #14040a, 0 24px 48px rgba(0,0,0,.55); }
+#clOv .cl-card .cl-q{ margin:0 0 20px; font:400 42px/1.1 'Pinyon Script',Georgia,serif; }
+#clOv .cl-card .cl-q{ font-size:34px !important; line-height:1.15 !important; margin-bottom:14px !important; }
+#clOv .cl-q2{ margin:0 0 20px; font:500 18px/1.45 'Cormorant Garamond',Georgia,serif; color:#431110; }
+#clOv .cl-support{ padding-top:16px; border-top:1.5px solid rgba(67,17,16,.25); color:#431110; }
+#clOv .cl-support p{ margin:0; font:italic 500 14px/1.4 'Cormorant Garamond',Georgia,serif; }
+#clOv .cl-cta{ min-height:46px; padding:8px 26px; border:2px solid #14040a; border-radius:0; background:#431110; color:#faf1ea; font:700 17px 'Cormorant Garamond',Georgia,serif; letter-spacing:.06em; box-shadow:3px 3px 0 #14040a; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+#clOv .cl-link{ color:#431110; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+html.closer-on .stardust-mote, html.closer-on .sky::before, html.closer-on .sky::after{ display:none !important; }
+html.closer-on .sky{ transition:none !important; }
+#clOv .cl-cta:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 #14040a; }
+#clOv .cl-btns{ position:absolute; inset:0; pointer-events:none; }
+#clOv .cl-btns .inbox-btn::after{ left:50% !important; transform:translateX(-50%) !important; text-align:center; }
+/* black envelope that opens itself */
+#clOv .cl-env{ animation:none !important; filter:drop-shadow(0 10px 22px rgba(0,0,0,.6)); }
+#clOv .cl-env .cl-back{ background:#0d0507; box-shadow:0 0 0 2px #3b2328; }
+#clOv .cl-env .cl-front{ background:
+  linear-gradient(to top right,#1c0d11 0 49.5%,transparent 50%) left/50% 100% no-repeat,
+  linear-gradient(to top left,#1c0d11 0 49.5%,transparent 50%) right/50% 100% no-repeat; }
+#clOv .cl-env .cl-front::after{ background:#241217; }
+#clOv .cl-env .cl-flap{ background:#150a0d; }
+#clOv .cl-env.open .cl-flap{ background:#0b0406; }
+#clOv .cl-env .cl-seal{ background:#f2c14e; box-shadow:inset 0 -3px 0 #b8892a, 0 2px 4px rgba(0,0,0,.5); color:#0d0507; }
 </style>
 </body>
 </html>
