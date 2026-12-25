@@ -9455,10 +9455,11 @@ html.garden-on, html.garden-on body{ background:#2c060e !important; }
   </div>
   <div id="whoHost">
     <label class="whoChk"><input type="checkbox" id="whoHostPlays"> I want to play too</label>
+    <label>Which game?<select id="whoStyleSel"><option value="">Who Am I? (one person guesses)</option><option value="1">Who Are You? (everyone else guesses)</option></select></label>
     <label>How are you playing?<select id="whoModeSel"><option value="all">Everyone together (you run it)</option><option value="groups">Small groups (runs itself)</option></select></label>
     <label>Time per person<select id="whoMins"><option value="2">2 minutes</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option><option value="0">No timer</option></select></label>
     <div id="whoAllCtl">
-      <label>Who is guessing?<select id="whoPick"><option value="">Random guest</option></select></label>
+      <label><span id="whoPickLbl">Who is guessing?</span><select id="whoPick"><option value="">Random guest</option></select></label>
       <label>Who are they? <span>(leave blank for a random card)</span><input id="whoId" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Shrek"></label>
       <div class="whoRow">
         <button type="button" id="whoDeal">Deal card</button>
@@ -9569,10 +9570,10 @@ body.who-open #countdownOverlay{z-index:2147483002}
       if(!g.round){ var id0=myId(), others=g.list.filter(function(m){ return m.id!==id0; }).map(function(m){ return m.name; });
         return {kind:'wait',lobby:true,msg:"You're in Group "+g.n+(others.length?' with '+others.join(', '):'')+". Find each other, then tap start when your group is together."}; }
       var r=g.round;
-      return {kind:'round',mode:'groups',g:g,key:r.startAt+'-'+r.turn,gid:r.gid,gname:r.gname,identity:r.identity,revealed:!!r.revealed,endAt:r.endAt||0,startAt:r.startAt||0,revealedAt:r.revealedAt||0,how:r.how||'',turn:r.turn||0};
+      return {kind:'round',mode:'groups',g:g,key:r.startAt+'-'+r.turn,gid:r.gid,gname:r.gname,identity:r.identity,rev:!!gdata.rev,revealed:!!r.revealed,endAt:r.endAt||0,startAt:r.startAt||0,revealedAt:r.revealedAt||0,how:r.how||'',turn:r.turn||0};
     }
     if(!data) return {kind:'wait',msg:isHost?'Deal a card to begin.':'Waiting for the host to deal a card\u2026'};
-    return {kind:'round',mode:'all',key:String(data.round),gid:data.gid,gname:data.gname,identity:data.identity,revealed:!!data.revealed,endAt:data.endAt||0};
+    return {kind:'round',mode:'all',key:String(data.round),gid:data.gid,gname:data.gname,identity:data.identity,rev:!!data.rev,revealed:!!data.revealed,endAt:data.endAt||0};
   }
 
   /* ----- drawing the card ----- */
@@ -9596,10 +9597,12 @@ body.who-open #countdownOverlay{z-index:2147483002}
       return took+' \u00b7 next up '+nxt.name+(secs>0?' in '+secs+'s':'');
     }
     if(v.revealed) return '';
-    return guesser?'Ask questions to find out. Everyone else answers yes or no, or gives vague hints.':'Answer their questions with just yes or no, or give very vague answers.';
+    if(v.rev) return guesser?'Everyone asks questions to figure out who you are. Respond only yes/no or give very vague answers.':'Ask '+(v.gname||'Guest')+' questions to figure out who they are.';
+    return (v.rev?!guesser:guesser)?(v.rev?'Ask questions to guess who they are.':'Ask questions to find out. Everyone else answers yes or no, or gives vague hints.'):'Answer their questions with just yes or no, or give very vague answers.';
   }
   function syncHost(){
     $('whoModeSel').value=mode;
+    var rv=$('whoStyleSel').value==='1'; $('whoPickLbl').textContent=rv?'Who gets the identity?':'Who is guessing?';
     $('whoAllCtl').style.display=mode==='all'?'':'none';
     $('whoGrpCtl').style.display=mode==='groups'?'':'none';
     $('whoReveal').disabled=!(mode==='all'&&data&&!data.revealed);
@@ -9609,6 +9612,9 @@ body.who-open #countdownOverlay{z-index:2147483002}
   function draw(){
     var card=$('whoCard'), wait=$('whoWait'), v=view(), dealAnim=false;
     syncHost(); renderOverview();
+    var isRev=v.kind==='round'?v.rev:!!(mode==='groups'?gdata&&gdata.rev:data&&data.rev);
+    if(v.kind!=='round'&&!(mode==='groups'?gdata:data)) isRev=isHost&&$('whoStyleSel').value==='1';
+    document.querySelector('#who h2').textContent=isRev?'Who Are You?':'Who Am I?';
     var gl=$('whoGroup');
     if(v.kind==='round'&&v.mode==='groups'){
       var id=myId(), names=v.g.list.map(function(m){ return m.id===id?'you':m.name; });
@@ -9624,7 +9630,10 @@ body.who-open #countdownOverlay{z-index:2147483002}
     wait.classList.remove('show'); $('whoBegin').style.display='none'; card.classList.add('show');
     var guesser=myId()===v.gid, nm=v.gname||'Guest';
     var l1=$('whoLine1'), l2=$('whoLine2'), rule=$('whoRule');
-    if(guesser){
+    if(v.rev&&guesser){
+      l1.classList.add('big'); l1.classList.remove('one'); setLine(l1,'','You are','',false);
+      rule.style.display=''; l2.style.display=''; setLine(l2,'',v.identity||'','.');
+    } else if(guesser||(v.rev&&!v.revealed)){
       l1.classList.add('big'); l1.classList.remove('one'); setLine(l1,'',nm,', who are you?');
       if(v.revealed){ rule.style.display=''; l2.style.display=''; setLine(l2,'You are',v.identity||'','.',true); }
       else { rule.style.display='none'; l2.style.display='none'; l2.textContent=''; }
@@ -9635,8 +9644,9 @@ body.who-open #countdownOverlay{z-index:2147483002}
     }
     $('whoHelp').textContent=helpText(v);
     var acts=$('whoActs'), canAct=v.mode==='groups'&&!v.revealed;
-    acts.style.display=canAct?'flex':'none'; $('whoGot').style.display=canAct&&!guesser?'':'none'; $('whoPass').style.display=canAct&&guesser?'':'none';
-    $('whoMore').style.display=canAct&&v.endAt?'':'none'; if(!canAct||!guesser) resetGiveUp();
+    acts.style.display=canAct?'flex':'none'; var asks=v.rev?!guesser:guesser; $('whoGot').style.display=canAct&&!asks?'':'none'; $('whoPass').style.display=canAct&&asks?'':'none';
+    $('whoGot').textContent=v.rev?'Someone got it!':'They got it!';
+    $('whoMore').style.display=canAct&&v.endAt?'':'none'; if(!canAct||!asks) resetGiveUp();
     fitAll(); tick();
     if(dealAnim){ card.classList.remove('deal'); void card.offsetWidth; card.classList.add('deal'); }
   }
@@ -9707,7 +9717,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
       var r=g.round||{}, st;
       if(!g.round){ el.textContent='Waiting to start'; return; }
       if(r.revealed) st='next turn starting'; else if(r.endAt){ var l=r.endAt-Date.now(); st=l>0?fmt(l):"time's up"; } else st='no timer';
-      el.textContent='Guessing: '+(r.gname||'')+' \u00b7 '+st;
+      el.textContent=(gdata.rev?'Answering: ':'Guessing: ')+(r.gname||'')+' \u00b7 '+st;
     });
   }
   $('whoGroups').addEventListener('click',function(e){
@@ -9722,6 +9732,8 @@ body.who-open #countdownOverlay{z-index:2147483002}
     var pool=guests.filter(function(g){ return g.id!==excl; }); if(!pool.length) pool=guests;
     return pool[Math.floor(Math.random()*pool.length)];
   }
+  try{ $('whoStyleSel').value=localStorage.getItem('who_style')||''; }catch(e){}
+  $('whoStyleSel').onchange=function(){ try{ localStorage.setItem('who_style',$('whoStyleSel').value); }catch(e){} draw(); };
   $('whoModeSel').onchange=function(){ ref(mpath).set($('whoModeSel').value); };
   $('whoDeal').onclick=function(){
     if(!guests.length){ alert('No guests have joined yet.'); return; }
@@ -9734,7 +9746,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
       var c=pool[Math.floor(Math.random()*pool.length)]; ident=c[0]; ua=c[1];
     }
     var mins=parseFloat($('whoMins').value)||0, now=Date.now();
-    ref(path).set({round:now,gid:g.id,gname:g.name||'Guest',identity:ident,ua:ua,revealed:false,used:used.concat(ident),endAt:mins>0?now+mins*60000:0});
+    ref(path).set({round:now,gid:g.id,gname:g.name||'Guest',identity:ident,ua:ua,rev:$('whoStyleSel').value==='1',revealed:false,used:used.concat(ident),endAt:mins>0?now+mins*60000:0});
     $('whoId').value=''; $('whoPick').value='';
   };
   $('whoReveal').onclick=function(){ if(data) ref(path+'/revealed').set(true); };
@@ -9750,7 +9762,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
       var deck=shuffle(IDS.map(function(_,j){ return j; })), m=ms[0];
       groups['g'+(i+1)]={n:i+1,members:ms,deck:deck};
     });
-    wrote=null; ref(gpath).set({size:size,mins:mins,started:now,groups:groups});
+    wrote=null; ref(gpath).set({size:size,mins:mins,rev:$('whoStyleSel').value==='1',started:now,groups:groups});
   };
   function firstRound(g){
     var m=g.list[0], mins=(gdata&&gdata.mins)||0, now=Date.now();
