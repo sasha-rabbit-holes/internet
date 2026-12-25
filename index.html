@@ -11553,8 +11553,23 @@ html body #boxInvite .bi-row .bi-scene{ margin-left:-8px !important; align-self:
 (function(){
   var st=document.getElementById('state-aita'); if(!st) return;
   var was=false, timers=[];
-  var LINES=[['Louis, just because you bought a new house doesn’t mean you get to just ignore my calls!'],['Your job is simple: read the reader emails. Then, you deliver your verdicts or advice... How hard can it be?'],['The new cases are in your inbox. I need the verdicts by 10 p.m. or you’re fired!']];
+  var LINES=[['Louis, just because you bought a new house doesn’t mean you get to just ignore my calls!'],['Your job is simple: read the emails and you deliver your verdicts... How hard can it be?'],['The new cases are in your inbox. I need the verdicts by 10 p.m. or you’re fired!']];
   function close(){ timers.forEach(clearTimeout); timers=[]; var el=document.getElementById('bossChat'); if(el) el.remove(); }
+  /* Louis reacts to the calls first; tapping the button shows the boss thread */
+  function intro(){
+    st.style.transition=''; st.style.opacity='';
+    if(typeof lapClosed!=='undefined'&&lapClosed) return;
+    close();
+    var el=document.createElement('div'); el.id='bossChat'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Louis');
+    el.innerHTML='<div style="margin:auto;width:min(86vw,360px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">'
+      +'<div style="box-sizing:border-box;width:100%;padding:18px 16px;background:#f3e4c6;color:#2a0710;border:3px solid #14040a;box-shadow:5px 6px 0 rgba(10,2,4,.6);font:600 21px/1.35 \'Cormorant Garamond\',Georgia,serif">'
+      +'<div style="font:9px \'Press Start 2P\',monospace;margin-bottom:10px">LOUIS</div>Ugh... My boss has been calling me like crazy. It must be urgent. Let’s check my laptop, shall we?</div>'
+      +'<button type="button" class="li-go" style="padding:12px 16px;border:3px solid #14040a;background:#b3202f;color:#faf1ea;box-shadow:3px 3px 0 #14040a;font:9px \'Press Start 2P\',monospace;cursor:pointer">CHECK LAPTOP ▸</button></div>';
+    var pic=st.querySelector('.cfi-louis');
+    if(pic&&pic.src.indexOf('R0lGODlhAQAB')<0){ var im=pic.cloneNode(); im.removeAttribute('class'); im.style.cssText='max-height:38vh;max-width:70%'; el.firstChild.appendChild(im); }
+    document.body.appendChild(el); if(typeof cfCheck==='function') cfCheck();
+    el.querySelector('.li-go').onclick=open;
+  }
   function open(){
     st.style.transition=''; st.style.opacity='';
     if(typeof lapClosed!=='undefined'&&lapClosed) return;
@@ -11574,7 +11589,7 @@ html body #boxInvite .bi-row .bi-scene{ margin-left:-8px !important; align-self:
       setTimeout(function(){ st.style.transition=''; st.style.opacity=''; },700);
     };
   }
-  function sync(){ var on=st.classList.contains('active'); if(on&&!was) open(); if(!on&&was) close(); was=on; }
+  function sync(){ var on=st.classList.contains('active'); if(on&&!was) intro(); if(!on&&was) close(); was=on; }
   new MutationObserver(sync).observe(st,{attributes:true,attributeFilter:['class']});
   sync();
 })();
