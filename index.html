@@ -9479,6 +9479,8 @@ html.garden-on, html.garden-on body{ background:#2c060e !important; }
   </div>
 </div>
 <style id="whoStyle">
+#who #whoLine1.mission .sub{display:block;margin-top:18px;font-size:.68em;font-weight:500;line-height:1.4;color:#e9dccd;opacity:.6}
+#who #whoLine1.mission{white-space:normal;font-size:clamp(20px,6vw,28px);font-weight:500;line-height:1.35;text-align:center;padding:0 14px;margin-top:44px}
 #who{position:fixed;inset:0;z-index:2147483000;background:#2a0c0f;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:68px 22px 36px;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#e9dccd;font-family:'Cormorant Garamond',Georgia,serif;text-align:center}
 #who.on{display:flex}
 #who>*{flex:none}
@@ -9544,7 +9546,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
 (function(){
   var $=function(i){ return document.getElementById(i); };
   var E='events/'+EVENT_ID, path=E+'/whoami', mpath=E+'/whomode', gpath=E+'/whogroups', PAUSE=6000;
-  var IDS=[['Harry Potter','Гаррі Поттер'],['Shrek','Шрек'],['Cinderella','Попелюшка'],['Spider-Man','Людина-павук'],['Albert Einstein','Альберт Ейнштейн'],['Taylor Swift','Тейлор Свіфт'],['Beyoncé','Бейонсе'],['Cristiano Ronaldo','Кріштіану Роналду'],['Lionel Messi','Ліонель Мессі'],['Mickey Mouse','Міккі Маус'],['Pikachu','Пікачу'],['Super Mario','Супер Маріо'],['Santa Claus','Санта-Клаус'],['Sherlock Holmes','Шерлок Холмс'],['Cleopatra','Клеопатра'],['Napoleon','Наполеон'],['Frida Kahlo','Фріда Кало'],['Shakira','Шакіра'],['Leonardo DiCaprio','Леонардо Ді Капріо'],['Taras Shevchenko','Тарас Шевченко'],['Lesya Ukrainka','Леся Українка'],['Verka Serduchka','Верка Сердючка'],['Elina Svitolina','Еліна Світоліна'],['Barbie','Барбі'],['Batman','Бетмен'],['Wonder Woman','Диво-жінка'],['Elsa from Frozen','Ельза з «Холодного серця»'],['Winnie the Pooh','Вінні-Пух'],['Peppa Pig','Свинка Пеппа'],['Darth Vader','Дарт Вейдер'],['Yoda','Йода'],['Cookie Monster','Монстр із печивом'],['Tom Hanks','Том Генкс'],['Marilyn Monroe','Мерилін Монро'],['Charlie Chaplin','Чарлі Чаплін'],['Audrey Hepburn','Одрі Гепберн'],['Freddie Mercury','Фредді Мерк\u2019юрі'],['Michael Jackson','Майкл Джексон'],['Lady Gaga','Леді Гага'],['Mona Lisa','Мона Ліза'],['The Eiffel Tower','Ейфелева вежа'],['A pizza','Піца'],['A penguin','Пінгвін'],['A black cat','Чорний кіт'],['A unicorn','Єдиноріг'],['A vampire','Вампір'],['A mermaid','Русалка'],['Borscht','Борщ'],['The Moon','Місяць'],['A teddy bear','Плюшевий ведмедик']];
+  var IDS=[['Harry Potter','Гаррі Поттер'],['Shrek','Шрек'],['Cinderella','Попелюшка'],['Snow White','Білосніжка'],['Little Red Riding Hood','Червона Шапочка'],['Spider-Man','Людина-павук'],['Batman','Бетмен'],['Superman','Супермен'],['Mickey Mouse','Міккі Маус'],['Winnie the Pooh','Вінні-Пух'],['Pikachu','Пікачу'],['Super Mario','Супер Маріо'],['Santa Claus','Санта-Клаус'],['Sherlock Holmes','Шерлок Холмс'],['Barbie','Барбі'],['Elsa from Frozen','Ельза з «Холодного серця»'],['Homer Simpson','Гомер Сімпсон'],['Albert Einstein','Альберт Ейнштейн'],['Napoleon','Наполеон'],['Cleopatra','Клеопатра'],['Taras Shevchenko','Тарас Шевченко'],['Lesya Ukrainka','Леся Українка'],['Verka Serduchka','Верка Сердючка'],['Michael Jackson','Майкл Джексон'],['Marilyn Monroe','Мерилін Монро'],['Charlie Chaplin','Чарлі Чаплін'],['Taylor Swift','Тейлор Свіфт'],['Beyoncé','Бейонсе'],['Shakira','Шакіра'],['Leonardo DiCaprio','Леонардо Ді Капріо'],['Cristiano Ronaldo','Кріштіану Роналду'],['Lionel Messi','Ліонель Мессі']];
   var mode='all', data=null, gdata=null, guests=[], seenKey=null, firstDraw=true, buzzed=null, wrote=null;
   function show(){ $('who').classList.add('on'); document.body.classList.add('who-open'); if(window.syncTimerPill) syncTimerPill(); }
   function hide(){ $('who').classList.remove('on'); document.body.classList.remove('who-open'); if(window.syncTimerPill) syncTimerPill(); }
@@ -9578,7 +9580,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
 
   /* ----- drawing the card ----- */
   function fitLine(el,max){
-    if(!el || el.classList.contains('one')) return; var s=max; el.style.fontSize=s+'px';
+    if(!el || el.classList.contains('one')) return; if(el.classList.contains('mission')){ el.style.fontSize=''; return; } var s=max; el.style.fontSize=s+'px';
     while(el.scrollWidth>el.clientWidth && s>14){ s-=1; el.style.fontSize=s+'px'; }
   }
   function fitAll(){ var l1=$('whoLine1'); fitLine(l1,l1.classList.contains('big')?32:22); fitLine($('whoLine2'),40); }
@@ -9597,7 +9599,7 @@ body.who-open #countdownOverlay{z-index:2147483002}
       return took+' \u00b7 next up '+nxt.name+(secs>0?' in '+secs+'s':'');
     }
     if(v.revealed) return '';
-    if(v.rev) return guesser?'Everyone asks questions to figure out who you are. Respond only yes/no or give very vague answers.':'Ask '+(v.gname||'Guest')+' questions to figure out who they are.';
+    if(v.rev) return guesser?'Everyone asks questions to figure out who you are. Respond only yes/no or give very vague answers.':'';
     return (v.rev?!guesser:guesser)?(v.rev?'Ask questions to guess who they are.':'Ask questions to find out. Everyone else answers yes or no, or gives vague hints.'):'Answer their questions with just yes or no, or give very vague answers.';
   }
   function syncHost(){
@@ -9630,7 +9632,12 @@ body.who-open #countdownOverlay{z-index:2147483002}
     wait.classList.remove('show'); $('whoBegin').style.display='none'; card.classList.add('show');
     var guesser=myId()===v.gid, nm=v.gname||'Guest';
     var l1=$('whoLine1'), l2=$('whoLine2'), rule=$('whoRule');
-    if(v.rev&&guesser){
+    l1.classList.remove('mission');
+    if(v.rev&&!guesser&&!v.revealed){
+      l1.classList.remove('big','one'); l1.classList.add('mission'); setLine(l1,'Your mission is to decode ',nm+'\u2019s',' secret identity.');
+      var sub=document.createElement('span'); sub.className='sub'; sub.textContent='Ask them questions to figure it out as a group. When time\u2019s up, make your guess.'; l1.appendChild(sub);
+      rule.style.display='none'; l2.style.display='none'; l2.textContent='';
+    } else if(v.rev&&guesser){
       l1.classList.add('big'); l1.classList.remove('one'); setLine(l1,'','You are','',false);
       rule.style.display=''; l2.style.display=''; setLine(l2,'',v.identity||'','.');
     } else if(guesser||(v.rev&&!v.revealed)){
