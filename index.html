@@ -2888,7 +2888,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg>
   </button>
     <h2 class="house-title" aria-label="The Living Room"><span class="mg-the">The</span><span class="mg-liv">Living</span><span class="mg-room">Room</span></h2>
-  <p class="house-intro"><span>As the evening goes by, Louis welcomes us inside his long-dreamed-of house.</span> <span class="mg-pull">One by one, each hidden item unlocks, revealing something new for us to explore&nbsp;together.</span></p>
+  <p class="house-intro"><span>Welcome! Louis and Mr.&nbsp;Brumble now live together, and today they’ll be showing us around.</span> <span class="mg-pull">One by one, each hidden item unlocks, revealing something new for us to explore&nbsp;together.</span></p>
   <div class="house-scene" id="houseScene">
     <div class="hs-art">
                 <div class="hs-items" id="houseItemsLower"></div>
@@ -3438,7 +3438,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
     var L=lockInfo(), box=o.querySelector('.bi-lock'), key=L?L.key:'';
     if(box.getAttribute('data-k')===key) return;
     box.setAttribute('data-k',key); box.innerHTML='';
-    o.querySelector('.bi-note').textContent=L?'yuh, I put my birthday here \u2019cuz why not? June 28, put it in your calendar so you don\u2019t forget (Sasha)':'';
+    o.querySelector('.bi-note').textContent='';
     if(!L){ o.classList.remove('locked'); return; }
     L.code.split('').forEach(function(d,k){
       var c=document.createElement('input'), mine=k>=L.from && k<L.to; c.placeholder='?';
@@ -8292,7 +8292,7 @@ function list(){
   var UP={"effortless": ["seamless", "невимушений, без жодних зусиль"], "to open up": ["to bare one’s soul", "відкрити душу"], "to rush into": ["to dive headlong into", "кидатися з головою в"], "to recharge": ["to replenish my social battery", "відновити соціальну батарейку"], "to take it personally": ["to take umbrage", "образитися"], "to reassure": ["to allay someone’s fears", "розвіяти чиїсь страхи"], "to make a good impression": ["to endear oneself to", "прихилити до себе"], "to be civil": ["to be cordial", "триматися привітно"], "one-sided": ["lopsided", "нерівноправний"], "to vent": ["to get it off my chest", "виговоритися"], "attentive": ["perceptive", "проникливий"], "attention-seeking": ["performative", "показний, заради уваги"], "without bitterness": ["magnanimous", "великодушний"], "dependable": ["steadfast", "непохитно відданий"], "superficial": ["skin-deep", "поверхневий"], "to play it cool": ["to feign indifference", "удавати байдужість"], "upfront": ["forthright", "прямий, відвертий"], "cringeworthy": ["excruciating", "нестерпно незручний"], "to go downhill": ["to go pear-shaped", "піти шкереберть"], "to take effort": ["to require graft", "вимагати наполегливої праці"], "a turning point": ["a watershed moment", "переломний момент"], "condescending": ["patronising", "зверхній"], "underwhelming": ["lacklustre", "бляклий, невразливий"], "a fresh start": ["a clean slate", "чистий аркуш"], "easy-going": ["unflappable", "незворушний"], "to put off": ["to procrastinate over", "зволікати з"], "to appreciate": ["to savour", "смакувати, цінувати"], "fulfilling": ["gratifying", "що приносить задоволення"], "bland": ["insipid", "прісний, нецікавий"], "to get on one’s nerves": ["to set my teeth on edge", "страшенно дратувати"], "a quirk": ["an idiosyncrasy", "дивна особливість"], "to be way off": ["to be wide of the mark", "сильно помилятися"], "to go along with": ["to acquiesce", "неохоче погодитися"], "to show off": ["to flaunt", "виставляти напоказ"], "to kick a habit": ["to wean myself off", "поступово відвикнути від"], "to cut down on": ["to curtail", "скоротити"], "willpower": ["self-restraint", "самовладання"], "tactful": ["diplomatic", "дипломатичний"], "open-minded": ["receptive", "відкритий до нового"], "a craze": ["a fad", "скороминуща мода"], "a keepsake": ["a memento", "річ на згадку"]};
   if(cur.topic!=='books') h=h.map(function(w){ var u=UP[w.word]; return u?{word:u[0],translation:u[1]}:w; });
   var hasF=false, hasE=false, hasW=h.length>0;
-  var top=document.querySelector('#jrOv .jr-scroll'), ord=top.querySelector('.jr-order'); if(!ord){ ord=el('div','','jr-order'); top.appendChild(ord); }
+var top=document.querySelector('#jrOv .jr-scroll'), ord=top.querySelector('.jr-order'); if(!ord){ ord=el('div','','jr-order'); top.appendChild(ord); }
   var who=[]; try{ if(me && window.myPartners && window.myPartners.length) who=[me].concat(window.myPartners).slice().sort(function(a,b){ return String(a.id)<String(b.id)?-1:1; }); }catch(e){}
   if(who.length){ var turn=0; for(var c=0;c<k.length;c++) turn+=k.charCodeAt(c); turn%=who.length;
     var o=window.jrOpener&&window.jrOpener(); who.forEach(function(x,i){ if(o && String(x.id)===String(o)) turn=i; });
@@ -8301,14 +8301,13 @@ function list(){
     if(last) nm.push(last);
     ord.textContent='';
     var say=function(t){ ord.appendChild(document.createTextNode(t)); };
-    say('Turn order\n');
-    nm.forEach(function(n,i){
-      if(i) say(' \u2192 ');
-      var step=document.createElement('span'); step.style.whiteSpace='nowrap';
-      step.appendChild(document.createTextNode((i+1)+'. '));
-      var e=document.createElement('span'); e.className='jr-name'; e.textContent=n; step.appendChild(e);
-      ord.appendChild(step); }); }
-  ord.hidden=!who.length;
+    var f=who[turn], mine=me && String(f.id)===String(me.id);
+var nameEl=document.createElement('span'); nameEl.className='jr-name'; nameEl.textContent=mine?'You':nm[0];
+if(mine) say('Please, read and answer first'); else { ord.appendChild(nameEl); say(' answers first'); }
+if(who.length>2){ var s2=who[(turn+1)%who.length]; say('\nThen ');
+var n2=document.createElement('span'); n2.className='jr-name'; n2.textContent=(me && String(s2.id)===String(me.id))?'you':nm[1]; ord.appendChild(n2); } }
+ord.hidden=!who.length;
+  
   help.hidden=!(hasF||hasE||hasW); help.classList.toggle('uk-on',isUk);
   var blank=function(t){ return String(t).replace(/_{2,}|…/g,'<span class="jf-blank" role="img" aria-label="blank"></span>'); };
   var pf=el('div','','jh-pane jh-frames'), pw=el('div','','jh-pane jh-words');
@@ -11460,7 +11459,7 @@ html body #jrOv#jrOv .jr-help .jh-box .jh-frames::before{ content:"Start here…
 #jrOv.on:has(.jr-help:not(.hidden-words):not([hidden])) .jr-pick{ display:none; }
 </style>
 <script>
-(function(){ var o=document.getElementById('jrOv'); if(!o) return; var m=document.createElement('div'); m.className='jr-pick'; m.textContent='Not feeling it? Tap × for another question'; o.appendChild(m); })();
+(function(){ var o=document.getElementById('jrOv'); if(!o) return; var m=document.createElement('div'); m.className='jr-pick'; m.textContent='Want another question? Tap × and choose a different envelope'; o.appendChild(m); })();
 </script>
 <style id="calmWords">
 html body #jrOv#jrOv .jr-help .jh-box .jh-words .jh-w.jh-w{ background:none !important; border-radius:0 !important; padding:10px 36px 10px 0 !important; }
@@ -11708,7 +11707,7 @@ html body .lap-screen .lap-empty .lap-bigicon::after{content:"AITA?";font:700 56
     if(!cells.length || !cells.every(function(c){ return c.value; })) return;
     if(document.activeElement) document.activeElement.blur();
     var p=document.createElement('div'); p.className='bi-correct'; p.textContent='Correct!';
-    btn.classList.add('bi-open'); var why=document.createElement('div'); why.className='bi-why'; why.textContent='JUNE 28 is my birthday, btw. isn’t that so chic? (Sasha)'; say.appendChild(p); say.appendChild(btn); o.appendChild(why);
+    btn.classList.add('bi-open'); say.appendChild(p); say.appendChild(btn);
     o.classList.add('swap');
   }
   new MutationObserver(check).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
@@ -11758,5 +11757,6 @@ html body #house .house-intro>span:first-child::first-letter{
 <style id="room-lower">
 html body #house #houseScene{margin-top:34px!important} /* bigger number = room sits lower */
 </style>
+<style>html body #house#house .house-intro>span:first-child::first-letter{padding-right:12px!important;margin-right:2px!important;font-size:50px!important}</style>
 </body>
 </html>
