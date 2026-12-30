@@ -2829,7 +2829,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
   <div class="inbox-sheet" role="dialog" aria-modal="true" aria-labelledby="roomsTitle">
     <div class="inbox-head">
       <h2 class="inbox-title" id="roomsTitle">More</h2>
-      <button type="button" class="inbox-btn rooms-support-btn" id="creditsBtn2" aria-label="Support" data-label="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
+      <button type="button" class="inbox-btn rooms-support-btn" id="creditsBtn2" aria-label="About" data-label="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
       <button type="button" class="inbox-close wave-x" id="roomsClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="rooms-list">
@@ -2884,7 +2884,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
 
 <section id="house" aria-label="The Living Room">
   <button type="button" class="inbox-btn rooms-btn" id="wordBankBtn" aria-label="Word bank" data-label="Word Bank" onclick="window.vocabOpen&&window.vocabOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9A1.5 1.5 0 0 1 18 5.5V20l-6-4.4L6 20V5.5A1.5 1.5 0 0 1 7.5 4z"/></svg></button>
-<button type="button" class="inbox-btn" id="creditsBtn" aria-label="Support" data-label="Support">
+<button type="button" class="inbox-btn" id="creditsBtn" aria-label="About" data-label="About">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg>
   </button>
     <h2 class="house-title" aria-label="The Living Room"><span class="mg-the">The</span><span class="mg-liv">Living</span><span class="mg-room">Room</span></h2>
@@ -5958,7 +5958,7 @@ function pbPick(i, pairId, el){
 <script>
 
 (function(){
-  const W=1440, H=2080, D={x:30, y:380, w:100};
+  const W=1440, H=2080, D={x:30, y:356, w:100};
   const up=document.getElementById('houseItemsUpper'); if(!up) return;
   const im=document.createElement('img'); im.id='leftDoor'; im.alt=''; im.className='hs-muted'; im.dataset.obj='leftdoor';
   im.src='data:image/webp;base64,UklGRkoFAABXRUJQVlA4TD0FAAAvj8B0EE/DNrJtJfd8wa0EyqL/nAgiezg1MIokSUrVct9IQAz+dSCA78ywjSTJyQxaQwiERf4+Fljqbv6FpglrJu8QdH0ptJIUABWHGsp3pXRuOQvVPkFJCAGEhGQ6gEgAkMQBQIBDOJSMDQkpkEQyNlAOSRwAVa2j7t6s72vnN8fNKhjhIE1x2flt9RnrZBUWHsN9yLtebLXYaqFVorV86DkKEt5SsJJ0jaRr6ANqj59l2ONnGY5KRyXLMP+3o9IhlKl/dq4VUCjU1V9+DiRAKNQSDwNFbdvWSE29C0xZ6UxwtzpO3V1wd4cp538EbZL5k+zu9X3o80T0Hw4jyHGbYUdoCTE4iCLzt09WlzanaaKqOaKq8wCEyKqRDZTVITvSvFDVeZjZEyirQzZWVlK2S1MDZRXIqinQPruRlmf3AxAry79Wu2YjZuVm42YlZqNnZWVjaDlngUYWIml5ZkeaBao630sLrGGzIw24ZVirQKWB1U+2/57YGvbtdz2UXxRYA+5T1DEUrguxNeCOUp2HgBtq79/ohmjr+ZQmC9ZpD+dpGVFp4clnUhRm02Q/vMzEPLzQ5j19ztBE02GinSxBsgDPrIw0R9ZCoxvCawyDWwvb4ANNjTHUVQp8qGshR4CRroVKc6R9+gnSz4+FyRFVPQ650DULpEOn7EH4GKIKGEph9hD8oB/Bt3BUc6GkVr/RH/U7OAbHYQqJ0MjCZ3oQvoev9bAeh3oWyIL2Wv1Cv4QT+qk2pg+P9Rr8Dncg/hpZ+Am+gk/ghLYX6lX9Va9B/R6y4HM9osC/MAXgNtzT6zCFR3odzsEVzYL2Qn0At+EyTAH4Ra/qPQXuago8hPocb+pZuASP9QHc1b/0qj5W9RJc0BSoV+lFeACP9A7c0Fva6Na/9bECQEiNoWfXoT7NeqHeU+ABAH/qHXikU+jHAYiwu3pe78MUgEd6Fu7qFH7TP6C9p4fuCLunN7We/RkaHxC4DydB7S0L7NEIq+80b8NNfaTqRTgD7Vm1t8OHCLsDD2DaaNyB+jXtk+pKXQPvKhBh0xmNmdkeqNv1DX0bgqw8O9Ne7UoNsvJsn907NdTUxtdFwFB2QZwBwOB2aLLsguDrfx1f02i8qYmwHzp5R9+COc2R10E9pWoilJ/C1bMn4R9IigPQnj2tJ6FxkSbCXq1/5qiRndFcA/WZJkLjDrVk+o05QlK0Z3dD+/MnIwBVPQDAHm2fQkYcgJlTCJeVeG6QJvvhRQ2v/H/PeXn4e84+yIWJ9jDQ83XmoYd1PFn2wwte9kEWHAB1opV27c6FJWj8FmOoNOx6vvnNCgBAqAFDdVeaI0CDqluhfB3PhYlWqnZaF7Jgj/5nA2xWtdLsANRN2v5LqBNkA1SaI3u0vo43BtLsANSJ1vc1abJJ64t4fKwaA1WqLh+VBhbQoMtqoEDZACv361jUMQBRMtJKxzDUe1f7wP1T/+9pbYEFtCvv7icbLuu00o0wlB6+TkxtgN1QngXUJxBbE+1T16z6BKJkwIHqI/egPs2N0DUbJSMd9vO2XbXXavstzcxGDLA8B6oUWFAAAID2bJSUDDTgPrSHfz2jPBtzEy3JAsCCjqEwG0DDDlRSq+NGoyQbf+21Ws+W12oWbNJ6z6KW12oKqOoWXQ8LuqiF2RRo36d0qtUUaN/7vw/l2RRQ1cYyDeVPlWgbQ135U6W+9y/MxhxQV/JUWVCgMJsCM1fq8lOa4BtpXXutLkFhNgXmAWhfqQuzWTDSukUtr9WMaM++Bo0sZMQ8FGbzoiSbHe3ZFAEA';
@@ -5982,7 +5982,7 @@ function pbPick(i, pairId, el){
   };
   let fx = {}, custom = {}, firstLoad = true, prevOpen = {}, picking = false, picked = null;
   const deck = document.getElementById('hostMapDeck');
-  const LEFT_DOOR = { name:'Door', px:80, py:543, open:false,
+  const LEFT_DOOR = { name:'Door', px:80, py:519, open:false,
     msg:'Ah, you found it. What lies behind this door is for tonight alone.' };
   custom = { leftdoor: Object.assign({}, LEFT_DOOR) };
 
@@ -6274,7 +6274,7 @@ function pbPick(i, pairId, el){
     { key:'odd',    name:'Bookshelf' },
     { key:'closer', name:'Mirror' }
   ];
-  let hubs = {}, fx = {}, custom = { leftdoor:{ name:'Door', px:80, py:543, open:false } }, end = null, owner = null;
+  let hubs = {}, fx = {}, custom = { leftdoor:{ name:'Door', px:80, py:519, open:false } }, end = null, owner = null;
   const mins = {};
   const moreOpen = new Set();
 
@@ -6461,7 +6461,7 @@ function pbPick(i, pairId, el){
 
   ref(E() + '/hubs').on('value', s => { hubs = s.val() || {}; render(); });
   ref(E() + '/fx').on('value', s => { fx = s.val() || {}; render(); });
-  ref(E() + '/objects').on('value', s => { custom = s.val() || {}; custom.leftdoor = Object.assign({ name:'Door', px:80, py:543, open:false }, custom.leftdoor || {}); render(); });
+  ref(E() + '/objects').on('value', s => { custom = s.val() || {}; custom.leftdoor = Object.assign({ name:'Door', px:80, py:519, open:false }, custom.leftdoor || {}); render(); });
   ref(E() + '/gardenTimerEnd').on('value', s => { end = s.val(); render(); });
   ref(E() + '/timerStop').on('value', s => { owner = s.val(); render(); });
 
@@ -8051,9 +8051,9 @@ html:has(#imp.on),html:has(#imp.on) body{background:#2b0909 !important}
   window.hsCloserEnter=function(){ if(!data||!data.open) return; dismissed=null; readyFor=String(data.t); ov.removeAttribute('data-t'); if(window.hsSayHide) window.hsSayHide(); render(); };
   function render(){
     var open=!!(data&&data.open)&&dismissed!==data.t;
-    var on=open&&readyFor===String(data.t);                        /* the full-screen letter only appears after Exit is tapped */
+    var on=open;                                                   /* the closing screen opens for everyone as soon as the closer is on */
     if(closerBtn){ var sp=closerBtn.querySelector('span'); if(sp) sp.textContent=(data&&data.open)?'Closer: ON':'Closer: OFF'; closerBtn.setAttribute('aria-pressed',(data&&data.open)?'true':'false'); closerBtn.setAttribute('aria-label',(data&&data.open)?'Turn the closer off for everyone':'Turn the closer on for everyone'); }
-    setExit(!!(data&&data.open), (data&&data.open)?String(data.t):null);   /* label + door stay clickable for as long as the closer is on */
+    if(on&&window.hsSayHide) window.hsSayHide();                   /* clear any open speech bubble */
     if(on&&!ov.classList.contains('on')) drawDims();
     ov.classList.toggle('on',on);
     document.documentElement.classList.toggle('closer-on',on);   /* stars and sky glow stop while the closer is up */
