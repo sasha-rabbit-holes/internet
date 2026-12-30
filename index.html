@@ -8050,7 +8050,9 @@ html:has(#imp.on),html:has(#imp.on) body{background:#2b0909 !important}
   window.hsCloserEnter=function(){ if(!data||!data.open) return; dismissed=null; readyFor=String(data.t); ov.removeAttribute('data-t'); if(window.hsSayHide) window.hsSayHide(); render(); };
   function render(){
     var open=!!(data&&data.open)&&dismissed!==data.t;
-    var on=open;                                                   /* the closing screen opens for everyone as soon as the closer is on */
+    var intro=!!(document.getElementById('gate')||document.getElementById('intro'));
+    var on=open&&!intro;                                           /* opens as soon as the closer is on, but waits until the intro is over */
+    if(open&&intro){ clearTimeout(window.__clWait); window.__clWait=setTimeout(render,500); }
     if(closerBtn){ var sp=closerBtn.querySelector('span'); if(sp) sp.textContent=(data&&data.open)?'Closer: ON':'Closer: OFF'; closerBtn.setAttribute('aria-pressed',(data&&data.open)?'true':'false'); closerBtn.setAttribute('aria-label',(data&&data.open)?'Turn the closer off for everyone':'Turn the closer on for everyone'); }
     if(on&&window.hsSayHide) window.hsSayHide();                   /* clear any open speech bubble */
     if(on&&!ov.classList.contains('on')) drawDims();
