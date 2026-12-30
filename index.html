@@ -8227,11 +8227,11 @@ var FLAG='<svg class="jr-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12
 var BADGE=FLAG;
 var SWAP='<svg class="jr-swap" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11m0 0l-3-3m3 3l-3 3M17 17H6m0 0l3-3m-3 3l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function paintUk(){ ukr.innerHTML=(isUk?BADGE:FLAG)+'<span class="jr-lang">'+(isUk?'English':'Українською')+'</span>'+SWAP; ukr.setAttribute('aria-label',isUk?'Show the question in English':'Translate to Ukrainian / Перекласти українською'); }
-var tip=el('div','','jr-uk-tip'); tip.innerHTML='Tap to translate this question into Ukrainian<small>Натисніть, щоб перекласти українською</small>'; tip.setAttribute('role','status'); top.append(tip);
+var tip=el('div','','jr-uk-tip'); tip.innerHTML='<i class="tip-pic">'+FLAG+'</i><span>Tap here to translate the question<small>Натисніть тут, щоб перекласти питання</small></span>'; tip.setAttribute('role','status'); top.append(tip);
 var tipSeen=false, tipTimer=0, tipWait=0;
-function tipDone(){ try{return localStorage.getItem('jrUkTip2')==='1';}catch(e){return tipSeen;} }
+function tipDone(){ try{return localStorage.getItem('jrUkTip3')==='1';}catch(e){return tipSeen;} }
 function hideTip(){ clearTimeout(tipTimer); clearTimeout(tipWait); tip.classList.remove('on'); ukr.classList.remove('hint'); }
-function maybeTip(){ if(tipDone()||ukr.hidden||!cur.uk) return; clearTimeout(tipWait); tipWait=setTimeout(function(){ var ov=document.getElementById('jrOv'); if(!ov||!ov.classList.contains('on')||ukr.hidden) return; tipSeen=true; try{localStorage.setItem('jrUkTip2','1');}catch(e){} tip.classList.add('on'); ukr.classList.add('hint'); tipTimer=setTimeout(hideTip,9000); document.addEventListener('pointerdown',hideTip,{once:true,capture:true}); },1400); }
+function maybeTip(){ if(tipDone()||ukr.hidden||!cur.uk) return; clearTimeout(tipWait); tipWait=setTimeout(function(){ var ov=document.getElementById('jrOv'); if(!ov||!ov.classList.contains('on')||ukr.hidden) return; tipSeen=true; try{localStorage.setItem('jrUkTip3','1');}catch(e){} tip.classList.add('on'); ukr.classList.add('hint'); tipTimer=setTimeout(hideTip,9000); document.addEventListener('pointerdown',hideTip,{once:true,capture:true}); },1400); }
 var help=el('div','','jr-help'), lab=el('button','','jh-label'), box=el('div','','jh-box'); lab.type='button'; lab.setAttribute('aria-expanded','false'); help.classList.add('hidden-words'); lab.innerHTML='<span>May I suggest…?</span><em class="jh-act" aria-hidden="true"><i></i></em>'; help.append(lab,box); q.after(help);
 var hintEl=q.parentNode.querySelector('.jr-hint'); if(hintEl) q.after(hintEl);
 
@@ -9024,7 +9024,7 @@ html,body,button,input,textarea,select,p,label{ font-family:'Cormorant Garamond'
 </style>
 <script>
 /* open the page with ?resettips=1 to see both first-time tips (translate + bookmark) again */
-try{ if(/[?&]resettips=1/.test(location.search)){ localStorage.removeItem('jrUkTip2'); localStorage.removeItem('jrBmTip2'); } }catch(e){}
+try{ if(/[?&]resettips=1/.test(location.search)){ localStorage.removeItem('jrUkTip3'); localStorage.removeItem('jrBmTip2'); } }catch(e){}
 </script>
 <style id="bmTip">
 #jrOv .jr-help{ position:relative; }
@@ -11759,6 +11759,13 @@ html body #house .house-intro>span:first-child::first-letter{
 html body #house #houseScene{margin-top:34px!important} /* bigger number = room sits lower */
 </style>
 <style>html body #house#house .house-intro>span:first-child::first-letter{padding-right:12px!important;margin-right:2px!important;font-size:50px!important}</style>
+<style id="uk-btn-fix">
+html body #jrOv#jrOv .jr-top button.on{background:#F3E9D7!important}
+html body #jrOv#jrOv .jr-top button.on .jr-tr, html body #jrOv#jrOv .jr-top button.on .jr-tr path{color:#3f0a15!important;fill:#3f0a15!important}
+html body #jrOv#jrOv .jr-uk-tip{display:flex;align-items:center;gap:12px;width:min(290px,78vw);padding:12px 14px;border-radius:12px;z-index:20;box-shadow:0 8px 24px rgba(31,28,28,.35);background:#3b2a24;color:#F3E9D7}
+html body #jrOv#jrOv .jr-uk-tip .tip-pic{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#F3E9D7}
+html body #jrOv#jrOv .jr-uk-tip .tip-pic .jr-tr, html body #jrOv#jrOv .jr-uk-tip .tip-pic path{width:22px;height:22px;color:#3f0a15!important;fill:#3f0a15!important}
+</style>
 </body>
 </html>
 
