@@ -5032,7 +5032,8 @@ const TIMER_SCREENS = {
   roulette: ['state-roulette'],
   garden:   ['state-garden'],
   aita:     ['state-stop3', 'state-aita'],
-  closer:   ['state-stop4']
+  closer:   ['state-stop4'],
+  odd:      ['state-odd']
 };
 var pillEnd=null, pillSeen=0, pillPhase='';
 setInterval(function(){ try{ syncTimerPill(); }catch(e){} }, 500);
@@ -5510,6 +5511,7 @@ async function openStop(key) {
   if (key === 'garden') {
     if (!(await ensurePairs())) return;
     const mins = parseFloat(document.getElementById('gardenMinutes')?.value);
+    ref(`${hostEv()}/timerStop`).set('garden');
     ref(`${hostEv()}/gardenTimerEnd`).set(mins > 0 ? Date.now() + mins * 60000 : null);
   }
   setLock(key, true);
@@ -6075,7 +6077,7 @@ function pbPick(i, pairId, el){
       } else if (finger) finger.remove();
       if (f.hint && pos){
         if (!tag){ tag = document.createElement('div'); tag.className = 'hs-tag'; tag.dataset.key = k; pins.appendChild(tag); }
-        tag.textContent = ({ garden:'Open the box', aita:'Open laptop', closer:'Check the mirror', odd:'Open the shelf', exit:'Step outside' })[k] || (f.hintText && !/^tap here$/i.test(f.hintText) ? f.hintText : ('Open the ' + nameFor(k).toLowerCase()));
+        tag.textContent = ({ garden:'Open the box', aita:'Check the laptop', closer:'Check the mirror', odd:'Open the shelf', exit:'Step outside' })[k] || (f.hintText && !/^tap here$/i.test(f.hintText) ? f.hintText : ('Open the ' + nameFor(k).toLowerCase()));
         const r = art[0] ? rectOf(art[0]) : null;
         const cxp = Math.min(Math.max(pos.x + (k === 'odd' ? 110 : 0), 150), 1290); /* bookshelf: nudge the label right so Toby's speech bubble doesn't cover it */
         const sw = scene.getBoundingClientRect().width, half = (tag.offsetWidth || 0) / 2 + 6;
@@ -6108,6 +6110,7 @@ function pbPick(i, pairId, el){
     });
   }
   function objTap(id){
+    if (id === 'leftdoor') return;
     const o = custom[id]; if (!o) return;
     const art = scene.querySelector('[data-obj="' + id + '"]');
     if (!o.open && !isHost){
@@ -8007,7 +8010,7 @@ html:has(#imp.on),html:has(#imp.on) body{background:#2b0909 !important}
   function typeMore(t){
     clearTimeout(twT); clearTimeout(tm1); clearTimeout(tm2);
     body.innerHTML='<p class="cl-more"></p>';
-    var p=body.firstChild, full='Thank you for coming to our little house...', i=0;
+    var p=body.firstChild, full='There’s one last thing I wanna show you...', i=0;
     function live(){ return ov.getAttribute('data-t')===t; }
     function step(){
       if(!live()) return;
@@ -8141,8 +8144,8 @@ html:has(#imp.on),html:has(#imp.on) body{background:#2b0909 !important}
 (function(){
   var scene=document.getElementById('houseScene'), card=document.getElementById('hubCardAita'); if(!scene||!card) return;
   var bub=scene.querySelector('.hs-speech'), cue=document.createElement('button'), opened=false;
-  cue.type='button'; cue.className='lapcue'; cue.setAttribute('aria-label','Open laptop');
-  cue.innerHTML='<span class="hs-tag">Open laptop</span><span class="hs-finger"></span>';
+  cue.type='button'; cue.className='lapcue'; cue.setAttribute('aria-label','Check the laptop');
+  cue.innerHTML='<span class="hs-tag">Check the laptop</span><span class="hs-finger"></span>';
   scene.appendChild(cue);
   function sync(){
     var locked=card.classList.contains('locked'); if(locked) opened=false;
@@ -8339,35 +8342,11 @@ ord.hidden=!who.length;
     paint(); sv.addEventListener('click',function(e){ e.stopPropagation(); if(window.vocabToggle) window.vocabToggle(w.word,w.translation); paint(); });
     var BK={"to be obsessed with": ["I’m a bit obsessed with _____.", "Я трохи схиблений(а) на _____."], "to go on and on about": ["I could go on and on about _____.", "Я можу без упину говорити про _____."], "to get me hooked": ["What got me hooked was _____.", "Мене зачепило _____."], "to look up to": ["I really looked up to _____.", "Я брав(ла) приклад з _____."], "to be drawn to": ["I think I was drawn to _____.", "Мабуть, мене тягнуло до _____."], "looking back": ["Looking back, it was probably _____.", "Озираючись назад, це, мабуть, було _____."], "to own it": ["I love how _____ just owns it.", "Обожнюю, як _____ не соромиться себе."], "to be underrated": ["_____ is so underrated.", "_____ дуже недооцінений(а)."], "to stand for": ["To me, _____ stands for _____.", "Для мене _____ уособлює _____."], "a guilty pleasure": ["My guilty pleasure is _____.", "Моя потайна слабкість: _____."], "to show off": ["People mention _____ to show off.", "Люди згадують _____, щоб похизуватися."], "deep down": ["Deep down, everyone enjoys _____.", "У глибині душі всім подобається _____."], "to sugarcoat": ["They sugarcoat _____.", "Вони прикрашають _____."], "a red flag": ["_____ is a red flag, not romance.", "_____ є тривожним знаком, а не романтикою."], "in real life": ["In real life, _____.", "У реальному житті _____."], "to be fed up with": ["I’m fed up with _____.", "З мене досить _____."], "a cliché": ["The biggest cliché is _____.", "Найбільший штамп: _____."], "I’d love to see": ["I’d love to see more _____.", "Я б хотів(ла) бачити більше _____."], "overrated": ["I think _____ is overrated.", "Думаю, _____ переоцінений(а)."], "not my cup of tea": ["_____ is just not my cup of tea.", "_____ просто не моє."], "to get the appeal": ["I get the appeal: it’s _____.", "Я розумію, що в цьому такого: це _____."], "to unwind": ["To unwind, I put on _____.", "Щоб розслабитися, я вмикаю _____."], "comfort show": ["My comfort show is _____.", "Мій серіал для душі: _____."], "to take my mind off": ["It takes my mind off _____.", "Це відволікає мене від _____."], "to stumble across": ["I stumbled across _____.", "Я випадково натрапив(ла) на _____."], "word of mouth": ["By word of mouth, I found _____.", "Завдяки порадам знайомих я знайшов(ла) _____."], "spot on": ["The algorithm is spot on when _____.", "Алгоритм влучає в ціль, коли _____."], "to draw the line": ["I draw the line at _____.", "Моя межа: _____."], "to turn a blind eye": ["People turn a blind eye when _____.", "Люди заплющують очі, коли _____."], "it depends on": ["It depends on _____.", "Це залежить від _____."], "to give it a go": ["I’d give it a go if _____.", "Я б спробував(ла), якби _____."], "to put me off": ["What puts me off is _____.", "Мене відштовхує _____."], "to grow on me": ["It might grow on me if _____.", "Можливо, мені з часом сподобається, якщо _____."], "a must-see": ["_____ is a must-see because _____.", "_____ варто побачити, бо _____."], "to feel less alone": ["It could help them feel less alone because _____.", "Це могло б допомогти їм почуватися менш самотніми, бо _____."], "to speak to": ["_____ would speak to them because _____.", "_____ відгукнеться їм, бо _____."], "to have a soft spot for": ["I have a soft spot for _____.", "У мене слабкість до _____."], "to revisit": ["I like to revisit _____ when I need comfort.", "Мені подобається повертатися до _____, коли хочеться затишку."], "to hold up well": ["I think _____ still holds up well.", "Думаю, _____ досі не втрачає цінності."], "to live up to the hype": ["For me, _____ didn’t live up to the hype.", "Як на мене, _____ не виправдав(ла) очікувань."], "to fall flat": ["I expected a lot, but _____ fell flat.", "Я чекав(ла) багато, але _____ не вразив(ла)."], "to leave someone cold": ["I know people love it, but _____ leaves me cold.", "Знаю, всі це люблять, але _____ мене не чіпає."], "to broaden my horizons": ["_____ really broadened my horizons.", "_____ справді розширив(ла) мій світогляд."], "to win someone over": ["At first I wasn’t sure, but _____ won me over.", "Спершу я сумнівався(лась), але _____ мене підкорив(ла)."], "to acquire a taste for": ["It took me a while to acquire a taste for _____.", "Я не одразу почав(ла) цінувати _____."], "verbatim": ["I can quote _____ verbatim.", "Я можу процитувати _____ слово в слово."], "ingrained in my memory": ["_____ is ingrained in my memory.", "_____ закарбувався(лась) у моїй пам’яті."], "to rattle off": ["I can rattle off every word of _____.", "Я можу випалити кожне слово з _____."], "vivid": ["I have a vivid memory of _____.", "У мене яскравий спогад про _____."], "evocative": ["For me, _____ is really evocative.", "Для мене _____ навіює багато спогадів."], "to conjure up": ["That song conjures up _____.", "Ця пісня викликає в уяві _____."], "a childhood staple": ["_____ was a childhood staple for me.", "_____ був(ла) невід’ємною частиною мого дитинства."], "to be engrossed in": ["I used to be completely engrossed in _____.", "Колись я з головою занурювався(лась) у _____."], "an insatiable appetite for": ["I had an insatiable appetite for _____.", "Мені завжди було мало _____."], "to idolise": ["I used to idolise _____.", "Колись _____ був(ла) моїм кумиром."], "to embody": ["To me, they embodied _____.", "Для мене вони втілювали _____."], "larger than life": ["_____ seemed larger than life to me.", "_____ здавався(лась) мені легендарною постаттю."], "bittersweet": ["It’s bittersweet because it reminds me of _____.", "Це гірко-солодко, бо нагадує мені про _____."], "wistful": ["_____ always makes me feel a bit wistful.", "_____ завжди навіює на мене легкий сум."], "to tug at my heartstrings": ["_____ always tugs at my heartstrings.", "_____ завжди мене зворушує."], "to strike a chord": ["_____ really struck a chord with me.", "_____ справді зачепив(ла) мене за живе."], "a lifeline": ["_____ was a lifeline when I was _____.", "_____ був(ла) моїм порятунком, коли я _____."], "serendipitous": ["It was serendipitous that I found _____ then.", "Мені пощастило натрапити на _____ саме тоді."], "uncanny": ["It was uncanny how much _____ was like me.", "Аж моторошно, наскільки _____ був(ла) схожий(а) на мене."], "to a T": ["_____ describes me to a T.", "_____ описує мене один в один."], "to see myself reflected in": ["I see myself reflected in _____.", "Я впізнаю себе в _____."], "escapism": ["When I need some escapism, I turn to _____.", "Коли хочу втекти від реальності, я обираю _____."], "immersive": ["I love how immersive _____ is.", "Обожнюю, як _____ затягує."], "to lose myself in": ["On a hard day, I lose myself in _____.", "У важкий день я з головою поринаю в _____."], "thought-provoking": ["I found _____ really thought-provoking.", "_____ справді змусив(ла) мене замислитися."], "to shed light on": ["_____ shed light on _____ for me.", "_____ допоміг(ла) мені краще зрозуміти _____."], "to challenge my assumptions": ["_____ challenged my assumptions about _____.", "_____ змусив(ла) мене переглянути уявлення про _____."], "at a crossroads": ["It would be about a time I was at a crossroads: _____.", "Це було б про час, коли я був(ла) на роздоріжжі: _____."], "in limbo": ["The chapter where I’m in limbo would start with _____.", "Розділ, де я в підвішеному стані, почався б із _____."], "to turn over a new leaf": ["It starts when I turn over a new leaf and _____.", "Усе починається, коли я починаю з чистого аркуша і _____."], "to resonate with": ["I think _____ would resonate with you.", "Думаю, _____ відгукнеться тобі."], "to read between the lines": ["If you read between the lines, _____.", "Якщо читати між рядків, _____."], "understated": ["It’s quite understated, but _____.", "Це дуже стримано, але _____."]}; Object.assign(BK,{"to be engrossed in": ["I’ve been completely engrossed in _____.", "Я повністю поглинений(а) _____."], "to wax lyrical about": ["I could wax lyrical about _____.", "Я можу захоплено говорити про _____."], "to reel me in": ["What reeled me in was _____.", "Мене затягнуло _____."], "to idolise": ["I used to idolise _____.", "Колись я боготворив(ла) _____."], "to gravitate towards": ["I think I gravitated towards _____.", "Мабуть, мене тягнуло до _____."], "in hindsight": ["In hindsight, it was probably _____.", "Озираючись назад, це, мабуть, було _____."], "to be unapologetic": ["I love how unapologetic _____ is.", "Обожнюю, що _____ ні за що не перепрошує."], "to be overlooked": ["_____ is so often overlooked.", "_____ так часто залишається непоміченим(ою)."], "to epitomise": ["To me, _____ epitomises _____.", "Для мене _____ є втіленням _____."], "to seem cultured": ["People mention _____ to seem cultured.", "Люди згадують _____, щоб здаватися освіченими."], "to romanticise": ["They romanticise _____.", "Вони романтизують _____."], "to have had my fill of": ["I’ve had my fill of _____.", "З мене досить _____."], "a tired trope": ["The most tired trope is _____.", "Найбільш заїжджений прийом: _____."], "to be crying out for": ["We’re crying out for more _____.", "Нам дуже бракує _____."], "overhyped": ["I think _____ is overhyped.", "Думаю, _____ надто розхвалений(а)."], "to see the allure": ["I see the allure: it’s _____.", "Я розумію, чим це вабить: це _____."], "to decompress": ["To decompress, I put on _____.", "Щоб видихнути, я вмикаю _____."], "uncannily accurate": ["The algorithm is uncannily accurate when _____.", "Алгоритм напрочуд точний, коли _____."], "it hinges on": ["It hinges on _____.", "Усе залежить від _____."], "a deal-breaker": ["For me, _____ is a deal-breaker.", "Для мене _____ все перекреслює."], "essential viewing": ["_____ is essential viewing because _____.", "_____ треба побачити, бо _____."], "to feel seen": ["It could help them feel seen because _____.", "Це могло б допомогти відчути, що їх бачать, бо _____."], "to strike a chord with": ["_____ would strike a chord with them because _____.", "_____ зачепить їх за живе, бо _____."]}); Object.assign(BK,{"seamless": ["With them, conversation feels seamless.", "З ними розмова тече невимушено."], "to bare one’s soul": ["It takes me a while to bare my soul.", "Мені потрібен час, щоб відкрити душу."], "to dive headlong into": ["I tend to dive headlong into things.", "Я схильний(а) кидатися в усе з головою."], "to replenish my social battery": ["I need a quiet night to replenish my social battery.", "Мені потрібен тихий вечір, щоб відновити сили для спілкування."], "to take umbrage": ["I try not to take umbrage.", "Я намагаюся не ображатися."], "to allay someone’s fears": ["A quick message can allay my fears.", "Коротке повідомлення може розвіяти мої страхи."], "to endear oneself to": ["I tried to endear myself to the family.", "Я намагався(лась) прихилити до себе родину."], "to be cordial": ["We’re cordial, but not close.", "Ми привітні одне з одним, але не близькі."], "lopsided": ["The friendship started to feel lopsided.", "Дружба почала здаватися нерівноправною."], "to get it off my chest": ["Sometimes I just need to get it off my chest.", "Іноді мені просто треба виговоритися."], "perceptive": ["My best friend is very perceptive.", "Мій найкращий друг дуже проникливий."], "performative": ["The whole apology felt performative.", "Усе вибачення здавалося показним."], "magnanimous": ["She was magnanimous about it.", "Вона поставилася до цього великодушно."], "steadfast": ["He’s been a steadfast friend.", "Він завжди був відданим другом."], "skin-deep": ["The connection was only skin-deep.", "Зв’язок був лише поверхневим."], "to feign indifference": ["I tried to feign indifference.", "Я намагався(лась) удавати байдужість."], "forthright": ["I like people who are forthright.", "Мені подобаються відверті люди."], "excruciating": ["The silence was excruciating.", "Тиша була нестерпно незручною."], "to go pear-shaped": ["Then everything went pear-shaped.", "А потім усе пішло шкереберть."], "to require graft": ["Good friendships require graft.", "Хороша дружба вимагає праці."], "a watershed moment": ["That year was a watershed moment for me.", "Той рік став для мене переломним."], "patronising": ["I can’t stand a patronising tone.", "Не терплю зверхнього тону."], "lacklustre": ["The view was rather lacklustre.", "Краєвид був доволі бляклим."], "a clean slate": ["Moving gave me a clean slate.", "Переїзд дав мені чистий аркуш."], "unflappable": ["My flatmate is completely unflappable.", "Мого сусіда по квартирі нічим не проймеш."], "to procrastinate over": ["I procrastinate over phone calls.", "Я зволікаю з телефонними дзвінками."], "to savour": ["I’ve learned to savour quiet mornings.", "Я навчився(лась) цінувати тихі ранки."], "gratifying": ["The work is really gratifying.", "Ця робота приносить справжнє задоволення."], "insipid": ["I found the food insipid.", "Їжа здалася мені прісною."], "to set my teeth on edge": ["That noise sets my teeth on edge.", "Цей звук страшенно мене дратує."], "an idiosyncrasy": ["It’s one of my little idiosyncrasies.", "Це одна з моїх маленьких дивацтв."], "to be wide of the mark": ["My first guess was wide of the mark.", "Моя перша здогадка була зовсім хибною."], "to acquiesce": ["I usually acquiesce to avoid an argument.", "Зазвичай я погоджуюся, щоб уникнути сварки."], "to flaunt": ["Some people love to flaunt it.", "Дехто обожнює виставляти це напоказ."], "to wean myself off": ["I’m trying to wean myself off my phone.", "Я намагаюся відвикнути від телефону."], "to curtail": ["I’ve had to curtail my spending.", "Мені довелося скоротити витрати."], "self-restraint": ["It takes a lot of self-restraint.", "Це вимагає неабиякого самовладання."], "diplomatic": ["I tried to be diplomatic about it.", "Я намагався(лась) сказати це дипломатично."], "receptive": ["I try to stay receptive to new ideas.", "Я намагаюся бути відкритим(ою) до нових ідей."], "a fad": ["I thought it was just a fad.", "Я думав(ла), що це лише тимчасова мода."], "a memento": ["I kept it as a memento.", "Я зберіг(ла) це на згадку."]}); Object.assign(BK,{"to peddle a myth": ["They peddle the myth that _____.", "Вони поширюють міф, що _____."], "to normalise": ["They normalise _____ and call it romance.", "Вони нормалізують _____ і називають це романтикою."], "to be a far cry from": ["_____ is a far cry from real life.", "_____ зовсім не схоже на реальне життя."], "to indulge in": ["In private, people indulge in _____.", "Наодинці люди дозволяють собі _____."], "to relish": ["Secretly, we all relish _____.", "Потай усі ми насолоджуємося _____."], "to leave me underwhelmed": ["_____ leaves me underwhelmed.", "_____ мене зовсім не вражає."], "a perennial favourite": ["_____ is a perennial favourite of mine.", "_____ — мій незмінний фаворит."], "a welcome distraction": ["_____ is a welcome distraction.", "_____ приємно відволікає."], "to chance upon": ["I chanced upon _____.", "Я випадково натрапив(ла) на _____."], "on the strength of": ["I tried it on the strength of _____.", "Я спробував(ла), поклавшись на _____."], "a step too far": ["For me, _____ is a step too far.", "Як на мене, _____ — це вже занадто."], "to separate the art from the artist": ["I can’t separate the art from the artist when _____.", "Я не можу відокремити творчість від митця, коли _____."], "to keep an open mind": ["I’d keep an open mind if _____.", "Я був(ла) б відкритий(а) до цього, якби _____."], "to win me round": ["It might win me round if _____.", "Можливо, це мене переконає, якщо _____."]}); if(BK[w.word]) EX[w.word]=BK[w.word][0];
     var OPEN={"to defy expectations":"This might defy expectations, but I love _____.","to have a penchant for":"Believe it or not, I have a penchant for _____.","a closet fan":"I’m a bit of a closet fan of _____."}; if(OPEN[w.word]) EX[w.word]=OPEN[w.word];
-    var bk=BK[w.word], ex=EX[w.word];
-    if(bk && ex===bk[0] && /_{2,}/.test(ex)){
-      b.innerHTML=blank(ex); u.innerHTML=blank(bk[1]); d.classList.add('jh-blank');
-      var mark=function(){ var on=!!(window.vocabHas&&window.vocabHas(w.word)); sv.classList.toggle('on',on); sv.setAttribute('aria-label',on?'Remove from word bank':'Save to word bank'); };
-      sv.onclick=null; var fresh=sv.cloneNode(true); sv=fresh; mark();
-      sv.addEventListener('click',function(e){ e.stopPropagation(); if(window.vocabToggle) window.vocabToggle(w.word,w.translation); mark(); });
-      var tip=el('span','','jh-tip'), a=el('strong',w.word), tr=el('span',w.translation); a.lang='en'; tr.lang='uk'; tip.append(a,tr); tip.hidden=true;
-      var marks=window.jhMark(b,w.word);
-      var close=function(){ tip.hidden=true; marks.forEach(function(m){ m.setAttribute('aria-expanded','false'); }); document.removeEventListener('click',outside,true); };
-      var outside=function(ev){ if(marks.indexOf(ev.target)<0 && !tip.contains(ev.target)) close(); };
-      tip.addEventListener('click',function(ev){ ev.stopPropagation(); });
-      marks.forEach(function(m){
-        var open=function(ev){ ev.preventDefault(); ev.stopPropagation(); var was=m.getAttribute('aria-expanded')==='true'; close(); if(was) return;
-          try{ var taps=(+localStorage.getItem('jhTipCount')||0)+1; localStorage.setItem('jhTipCount',taps); if(taps>=5) document.querySelectorAll('.jh-hint').forEach(function(h){ h.hidden=true; }); }catch(e){}
-          tip.hidden=false; m.setAttribute('aria-expanded','true');
-          var box=d.getBoundingClientRect(), r=m.getClientRects()[0]||m.getBoundingClientRect(), half=tip.offsetWidth/2;
-          var x=r.left+r.width/2-box.left, left=Math.max(0,Math.min(x-half,box.width-half*2));
-          tip.style.left=left+'px'; tip.style.top=(r.top-box.top-tip.offsetHeight-9)+'px'; tip.style.setProperty('--ax',(x-left)+'px');
-          document.addEventListener('click',outside,true); };
-        m.addEventListener('click',open);
-        m.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' ') open(ev); if(ev.key==='Escape') close(); });
-      });
-      u.classList.add('jh-uk'); var pn=pane||pw;
-      if(marks.length && !pn.querySelector('.jh-hint')){ var hint=el('div','Tap a highlight to translate','jh-hint'); try{ hint.hidden=+localStorage.getItem('jhTipCount')>=5; }catch(e){} pn.prepend(hint); }
-      tip.append(sv); d.append(b,u,tip); pn.append(d); return;
-    }
-    d.append(b,u); if(EX[w.word]){ var xe=el('span',EX[w.word],'jh-ex'); xe.lang='en';
-      var XU={"to defy expectations":"Це може здивувати, але я обожнюю _____.","to have a penchant for":"Віриш чи ні, але в мене слабкість до _____.","a closet fan":"Я трохи таємний фанат _____.","What are the odds?":"Ми обоє опинилися в _____. Яка ймовірність?!","out of nowhere":"А потім, ні сіло ні впало, _____.","I kid you not":"Без жартів, це було _____."};
-      if(BK[w.word]) XU[w.word]=BK[w.word][1]; if(XU[w.word]){ var xu=el('span',XU[w.word],'jh-exuk'); xu.lang='uk'; xe.append(xu); } d.append(xe); } d.append(sv);
+    var ex=EX[w.word], bk=BK[w.word]; var XU={"to defy expectations":"Це може здивувати, але я обожнюю _____.","to have a penchant for":"Віриш чи ні, але в мене слабкість до _____.","a closet fan":"Я трохи таємний фанат _____.","What are the odds?":"Ми обоє опинилися в _____. Яка ймовірність?!","out of nowhere":"А потім, ні сіло ні впало, _____.","I kid you not":"Без жартів, це було _____."};
+    var uk=(bk&&bk[1])||XU[w.word]; d.className='jh-row'; sv.classList.add('jh-rsave');
+    var term=el('div','','jh-term'); term.append(b,u); d.append(sv,term);
+    if(ex){ var xe=el('div','','jh-rex'), en=el('span',ex); en.lang='en'; xe.append(en);
+      if(uk){ var xu=el('span',uk); xu.lang='uk'; xe.append(xu); } d.append(xe); }
     (pane||pw).append(d);
   };
   h.forEach(function(w){ addWord(w); });
@@ -11816,9 +11795,9 @@ html body #boxInvite#boxInvite#boxInvite#boxInvite .bi-say > button.bi-open{disp
 })();</script>
 
 <style id="laptop-red">
-html body .lap-screen .lap-empty{background:#b3201f!important;color:#F3E9D7!important}
+html body .lap-screen .lap-empty{background:#3f0a15!important;color:#F3E9D7!important}
 html body .lap-screen .lap-empty *{color:#F3E9D7!important}
-html body .lap-screen .lap-empty .lap-bigicon > *, html body .lap-screen .lap-empty .lap-ring{display:none!important}
+html body .lap-screen .lap-empty .lap-bigicon > *{display:none!important}
 html body .lap-screen .lap-empty .lap-bigicon{width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important}
 html body .lap-screen .lap-empty .lap-bigicon::after{content:"AITA?";font:700 56px/1.1 'Cormorant Garamond',Georgia,serif;color:#F3E9D7}
 </style>
@@ -12050,6 +12029,24 @@ html body #jrOv#jrOv .jr-help .jh-box .jh-words .jh-hint span.jh-demo{display:in
 html body #jrOv#jrOv .jr-help .jh-box .jh-words .jh-hint{color:#c9b8a6!important;opacity:.55;font-size:12px!important;padding:0!important}
 html body #jrOv#jrOv .jr-help .jh-box .jh-words .jh-hint[hidden]{display:none!important}
 </style>
+<style id="fixes-jan">
+html body #jrOv .jh-row{grid-column:1/-1;display:grid;grid-template-columns:28px minmax(0,2fr) minmax(0,3fr);gap:8px;align-items:start;text-align:left;padding:14px 10px;background:#3a0f17;border-top:1px solid rgba(245,238,225,.14);font-family:Jost,system-ui,sans-serif}
+html body #jrOv .jh-row .jh-rsave{position:static!important;width:28px;height:28px;padding:2px;margin:10px 0 0;background:none;border:0;cursor:pointer}
+html body #jrOv .jh-row .jh-rsave svg{width:22px;height:22px;fill:none;stroke:#c2a98a}
+html body #jrOv .jh-row .jh-rsave.on svg{fill:#c2a98a}
+html body #jrOv .jh-row b{display:block;font:500 17px/1.3 Jost,system-ui,sans-serif;color:#f5e6da}
+html body #jrOv .jh-row span{display:block;opacity:1;font-size:14px;line-height:1.35;color:#a98a88;margin-top:4px}
+html body #jrOv .jh-row .jh-rex span:first-child{font-size:16px;color:#f5e6da;margin:0}
+html body:has(#state-odd.active) #hdock{bottom:0;width:100%;max-width:none;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));box-sizing:border-box;background:#3f0a15}
+html body #state-odd .od-wrap{padding-bottom:110px}
+</style>
+<script>(function(){
+  var h=document.getElementById('house'), sp=h&&h.querySelector('.house-intro span'); if(!sp) return;
+  function fit(){ var n=h.classList.contains('lights-off');
+    if(n){ sp.style.setProperty('white-space','nowrap','important'); sp.style.setProperty('font-size','min(4.8vw,20px)','important'); }
+    else { sp.style.removeProperty('white-space'); sp.style.removeProperty('font-size'); } }
+  new MutationObserver(fit).observe(h,{attributes:true,attributeFilter:['class']}); fit();
+})();</script>
 </body>
 </html>
 
