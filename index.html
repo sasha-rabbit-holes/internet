@@ -3256,18 +3256,32 @@ html.projecting body > *:not(#proj){ display:none !important; }
       else if(paired){ nb.textContent='Pass the jar →'; if(ht) ht.textContent='Not feeling this one? Pass the jar to '+(pn==='You'?'your buddy':pn)+' ↓'; }
       else { nb.textContent='Next question →'; if(ht) ht.textContent='Not feeling this one? Try another question ↓'; } }
     var thing = left===1 ? 'the last scroll' : 'a scroll';
-    if(done){ tap.textContent=''; var t1=document.createElement('span'); t1.className='jr-t1'; t1.textContent=["Every envelope in this batch is open. Give yourself a pat on the back! (ᵔ ᵕ ᵔ)", "Another batch of envelopes is open. You kept going and look how far you've come ᥫ᭡.ִֶָ𓂃", "Three batches opened. Okayyy, smartie...", "That was our very last batch. You got through every envelope! Be proud of yourself (˶ᵔ ᵕ ᵔ˶)"][round%4]; tap.appendChild(t1); var mb=document.createElement('button'); mb.type='button'; mb.className='jr-nextbatch'; mb.textContent='Open the next batch'; mb.addEventListener('click',function(ev){ ev.stopPropagation(); if(seqDone()||round===3) restart(); else refill(); }); if(seqDone()||round===3){ mb.textContent='\u21BB Start over'; } var host=tap.parentNode, old=host.querySelector('.jr-nextbatch'); if(old) old.remove(); host.appendChild(mb); var mo=new MutationObserver(function(){ if(!t1.isConnected){ mb.remove(); mo.disconnect(); } }); mo.observe(tap,{childList:true}); }
+    if(done){ tap.textContent=''; var t1=document.createElement('span'); t1.className='jr-t1'; t1.textContent=["Every envelope in this batch is open. Give yourself a pat on the back! (ᵔ ᵕ ᵔ)", "Another batch of envelopes is open. You kept going and look how far you've come ᥫ᭡.ִֶָ𓂃", "Three batches opened. Okayyy, smartie...", "That was our very last batch. You got through every envelope! Be proud of yourself (˶ᵔ ᵕ ᵔ˶)"][round%4]; tap.appendChild(t1); var mb=document.createElement('button'); mb.type='button'; mb.className='jr-nextbatch'; mb.textContent='Open the next batch'; mb.addEventListener('click',function(ev){ ev.stopPropagation(); if(seqDone()||round===3) restart(); else refill(); }); if(seqDone()||round===3){ mb.textContent='\u21BB Start over'; } mb.className='milo-btn'; var host=tap.parentNode, old=host.querySelector('.milo'); if(old) old.remove(); var ml=document.createElement('div'); ml.className='milo'; ml.innerHTML='<img alt="Milo the cat" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGYAAABXCAYAAAD2+TBqAAAAAXNSR0IArs4c6QAAAuZJREFUeJztnTuS1DAURS1qdgERESREFBvgswRYRa+mVwFL4LMBICJgiIhgGzSZeLj6WVL3k33kuSdS9dhte+7cW08/T5pECyfTTj0vdK/nl4vLkTBQutoRysn5PJWOefzoaW7f/vjqnRuCHANFwkC52foGtuR4POb24XDI8WUjayvkGCgSBsqdjjJLa3zNKrTwjqccA0XCQLnTHcyo6qtHZ1OOgSJhoOytKvPGwTIrdB5DKjQ5BoqEgbJlVVaMnVZ6x9S3z//+jp88+3P2mKgKTY6BImGgREZZUzQRhtajmMWXRVG2NyQMlEs6mMWFCmQe3H9YPObX75/XXEJjZXtGwkCpjTLUQoXeeHF3ZcQ1IcdAkTBQlqJs9/H1/uPbs5+ntP3ErhwDRcJAWfLscFFmqymvgrLjWqdTzMzDLPrUwdwzEgbKvCobLr6+337J7Vcv3uS2jSz7LLZtI6g11uy5C8tl/zul5fvlGCgSBsqQ68psfF1DVKx532lpjTg5BoqEgTK3EbYqa40vW6F9+PQut2uey+uE1oyhtf7evHVocgwUCQMFV5VFVVzX4FVrU0UncaH6ynhVX0op/0COgSJhoNxM/fckFnn5/HXIdVegZlNSMe5sZHnnyjFQJAyUNAE6lTb6bKx5iyVqWKimQp63xwp/ixwDRcJAQUSZpTXWFsavaiIlfOdCVMTJMVAkDBTcWFkNgeu4zp5bM97lxV3lDGbxnuUYKBIGyjBR1mMZ6tLlSgd4cedF2WwmtBhrcgwUCQOleTHGmvsTe78/vxM1i9JUlY2KhIEyTFU2xb3fbPOKrgY5BoqEgdIcZbb68oboveNr8DYcRdHjPfw9kGOgSBgoYdvJvZk7L+LsCnzLwrB58R4qwcaXRY6BImGgdH8zhhdBrfHYeg9218DKUwYhyDFQJAyUWlt3XXsWWHF5DBFfFjkGioSBconFUf9eZPTqy0OOgSJhoFDsPsrs5GrIMVAkDJS/lRjN4HrvMNoAAAAASUVORK5CYII="><div class="milo-say" role="status"><b>Milo:</b><p></p></div>'; ml.querySelector('p').textContent=t1.textContent; ml.querySelector('.milo-say').appendChild(mb); tap.classList.add('milo-on'); t1.style.setProperty('visibility','hidden','important'); t1.style.setProperty('opacity','0','important'); host.appendChild(ml); var mo=new MutationObserver(function(){ if(!t1.isConnected){ ml.remove(); tap.classList.remove('milo-on'); mo.disconnect(); } }); mo.observe(tap,{childList:true}); }
     else if(paired){ tap.textContent='';
       var pid=pullerId(), pnm=nameOf[pid]||(pid===myId()?first(typeof me!=='undefined'&&me?me.name:''):'')||'', isFirst=(drawn===0);
-      if(isFirst){ var l1=document.createElement('span'); l1.className='lb-t1'; var nmList=''; try{ var an=allNames().slice(); if(an.length>1){ an[0]='you'; nmList= an.length>2 ? an.slice(0,-1).join(', ')+' and '+an[an.length-1] : an[0]+' and '+an[1]; } else nmList=joinNames(an); }catch(e){} l1.appendChild(document.createTextNode(round>0 ? (round===1?'Here is a second batch of envelopes.':'Here is another batch of envelopes.') : 'These envelopes were made for ')); if(round>0){} else if(nmList){ var nb1=document.createElement('b'); nb1.className='lb-names'; nb1.textContent=nmList; l1.appendChild(nb1); l1.appendChild(document.createTextNode('.')); } else { l1.appendChild(document.createTextNode('the two of you.')); } l1.appendChild(document.createTextNode(round>0 ? '' : '')); tap.appendChild(l1); }
+      if(isFirst){ var l1=document.createElement('span'); l1.className='lb-t1'; var nmList=''; try{ var an=allNames().slice(); if(an.length>1){ an[0]='you'; nmList= an.length>2 ? an.slice(0,-1).join(', ')+' and '+an[an.length-1] : an[0]+' and '+an[1]; } else nmList=joinNames(an); }catch(e){} l1.appendChild(document.createTextNode(round>0 ? (round===1?'A second round of envelopes is served.':'Another round of envelopes is served.') : 'These envelopes have been prepared for ')); if(round>0){} else if(nmList){ var nb1=document.createElement('b'); nb1.className='lb-names'; nb1.textContent=nmList; l1.appendChild(nb1); l1.appendChild(document.createTextNode('.')); } else { l1.appendChild(document.createTextNode('the two of you.')); } l1.appendChild(document.createTextNode(round>0 ? '' : ' This is the first of four batches.')); tap.appendChild(l1); }
       var l2=document.createElement('span'); l2.className='lb-t2';
-      var r2=round>0, mid=['now it\u2019s your turn to open an envelope and answer first.','would you like to open an envelope and answer first this time?'];
-      var tx = isFirst ? (r2?'would you like to begin and answer first this time?':'would you like to tap one open and answer first?') : (left===1 ? (round===3?'the very last envelope is yours to open and answer first ;)':'the last envelope is yours to open and answer first ;)') : mid[(drawn-1)%mid.length]);
+      var r2=round>0, mid=['the next envelope is yours to open.','would you care to open the next envelope?'];
+      var tx = isFirst ? (r2?'would you care to open one this time?':'kindly tap an envelope to open it.') : (left===1 ? (round===3?'the very last envelope is yours to open ;)':'the last envelope of this batch is yours to open ;)') : mid[(drawn-1)%mid.length]);
       if(pnm){ var ng=document.createElement('span'); ng.className='lb-nm'; ng.textContent=pnm; l2.append(ng,', '+tx); } else l2.textContent=tx.charAt(0).toUpperCase()+tx.slice(1); if(isFirst) tap.append(' ');
       tap.appendChild(l2); }
     else tap.textContent = 'Tap on any envelope, and a question will be revealed to you.';
   }
   var viewN=0;
+  /* answering order above the question; the starter rotates with each envelope */
+  (function(){
+    var q=$('jrQ'); if(!q) return;
+    var box=document.createElement('div'); box.className='jr-turns'; q.parentNode.insertBefore(box,q);
+    function paint(){
+      box.textContent=''; var n=viewN||drawn; if(!n||members.length<2) return;
+      var names=members.map(function(_,i){ var id=members[(n-1+i)%members.length]; return nameOf[id]||(id===myId()&&typeof me!=='undefined'&&me?first(me.name):'')||'Your partner'; });
+      var line=document.createElement('p');
+      var nm=function(t){ var b=document.createElement('b'); b.textContent=t; return b; };
+      line.append(nm(names[0]),', please answer first.'); var nx=document.createElement('small'); nx.append('Then '); names.slice(1).forEach(function(t,i){ if(i) nx.append(', then '); nx.append(nm(t)); }); nx.append('.'); box.append(line,nx);
+    }
+    new MutationObserver(paint).observe(q,{childList:true,characterData:true,subtree:true});
+    new MutationObserver(paint).observe(ov,{attributes:true,attributeFilter:['class']});
+  })();
   function fmtQ(t){ return t.replace(/"([^"]*)"/g,'\u201C$1\u201D').replace(/'/g,'\u2019'); }
   function paperEl(){ return ov.querySelector('.jr-paper'); }
   var histMode=false;
@@ -3293,9 +3307,9 @@ html.projecting body > *:not(#proj){ display:none !important; }
     else { roll.classList.remove('open'); ov.classList.add('on'); setTimeout(fill,120); }
   }
   function hideScroll(){ histOff(); ov.classList.remove('on','jr-viewing'); roll.classList.remove('open'); shownN=0; }
-  window.jrViewPrev=function(bi,i){ var dk=prevDecks[bi]; if(ov.classList.contains('on')||!dk||!dk[i]) return; histMode=true; viewN=i+1; histOff(); $('jrQ').textContent=fmtQ(dk[i].q); ov.classList.add('jr-viewing'); roll.classList.add('open'); ov.classList.add('on'); };
+  window.jrViewPrev=function(bi,i){ window.jrTapAt=Date.now(); var dk=prevDecks[bi]; if(ov.classList.contains('on')||!dk||!dk[i]) return; histMode=true; viewN=i+1; histOff(); $('jrQ').textContent=fmtQ(dk[i].q); ov.classList.add('jr-viewing'); roll.classList.add('open'); ov.classList.add('on'); };
   window.jrPrevInfo=function(){ ensureDeck(); return {round:round,decks:prevDecks}; };
-  window.jrViewPast=function(n){ if(ov.classList.contains('on')||n<1||n>drawn) return; ensureDeck(); histMode=true; viewN=n; histOff(); $('jrQ').textContent=fmtQ(deck[n-1].q); ov.classList.add('jr-viewing'); roll.classList.add('open'); ov.classList.add('on'); };
+  window.jrViewPast=function(n){ window.jrTapAt=Date.now(); if(ov.classList.contains('on')||n<1||n>drawn) return; ensureDeck(); histMode=true; viewN=n; histOff(); $('jrQ').textContent=fmtQ(deck[n-1].q); ov.classList.add('jr-viewing'); roll.classList.add('open'); ov.classList.add('on'); };
 
   function jarPath(){ return 'events/'+EVENT_ID+'/pairs/'+pairId+'/jar'; }
   function push(n,open){ if(!pairId) return; try{ ref(jarPath()).set({drawn:n, open:open, by:myId(), round:round, t:Date.now(), picks:picks, t0:t0}); }catch(e){} }
@@ -3304,16 +3318,18 @@ html.projecting body > *:not(#proj){ display:none !important; }
     if(jr.transaction) jr.transaction(function(cur){ var cd=Number(cur&&cur.drawn)||0, cr=Number(cur&&cur.round)||0; if(cr!==r0 || cd!==n-1) return; return {drawn:n, open:true, by:me0, round:r0, t:Date.now(), picks:picks, t0:t0}; });
     else push(n,true); }catch(e){} }
   function resetJar(){ for(var k=0;k<TOTAL;k++){ var el=$('jrSc'+k); if(el) el.classList.remove('gone','lift'); } }
+  var lastSt=null;
   function apply(st){
+    lastSt=st;
     var n=Math.min(TOTAL,Math.max(0,Number(st&&st.drawn)||0)), open=!!(st&&st.open)&&n>0;
     if(st&&st.by) lastBy=st.by;
     var r=(Number(st&&st.round)||0)%4; if(r!==round){ round=r; deck=null; resetJar(); }
     drawn=n; if(st&&st.picks){ picks=Object.values(st.picks); t0=Number(st.t0)||0; deck=null; } else { picks=[]; t0=0; deck=null; } ensureDeck(); markGone(n);
-    if(open){ if(!ov.classList.contains('on') || shownN!==n) showScroll(n); }
+    if(open && jrOnScreen() && (ov.classList.contains('on') || Date.now()-(Number(st.t)||0)<180000)){ if(!ov.classList.contains('on') || shownN!==n) showScroll(n); }
     else if(ov.classList.contains('on')) hideScroll();
     render();
   }
-  function commit(n){ if(seqList()){ picks=picks.slice(0,round*TOTAL+n-1); picks.push(nextPick()); deck=null; ensureDeck(); } drawn=n; lastBy=myId(); markGone(n); showScroll(n); render(); pushDraw(n); }
+  function commit(n){ window.jrTapAt=Date.now(); if(seqList()){ picks=picks.slice(0,round*TOTAL+n-1); picks.push(nextPick()); deck=null; ensureDeck(); } drawn=n; lastBy=myId(); markGone(n); showScroll(n); render(); pushDraw(n); }
   function refill(){ if(seqDone()) return; ready(function(){ round=(round+1)%4; deck=null; drawn=0; lastBy=myId(); resetJar(); hideScroll(); render(); push(0,false); }); }
   function restart(){ round=0; drawn=0; picks=[]; t0=0; deck=null; lastBy=myId(); resetJar(); hideScroll(); ensureDeck(); render(); push(0,false); }
   function closeScroll(){ if(histMode){ histMode=false; hideScroll(); render(); return; } hideScroll(); render(); push(drawn,false); }
@@ -3329,7 +3345,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
   }
   jar.addEventListener('click',draw);
   $('jrClose').addEventListener('click',closeScroll);
-  $('jrHistTop').addEventListener('click',function(){ if(ov.classList.contains('on')||drawn<1) return; ensureDeck(); histMode=true; viewN=0; renderHist(); paperEl().classList.add('showhist'); roll.classList.add('open'); ov.classList.add('on'); });
+  $('jrHistTop').addEventListener('click',function(){ window.jrTapAt=Date.now(); if(ov.classList.contains('on')||drawn<1) return; ensureDeck(); histMode=true; viewN=0; renderHist(); paperEl().classList.add('showhist'); roll.classList.add('open'); ov.classList.add('on'); });
   $('jrNextQ').addEventListener('click',function(){ var wasPaired=!!(pairId && members.length), more=drawn<TOTAL; closeScroll(); if(!wasPaired && more) setTimeout(draw,150); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && ov.classList.contains('on')) closeScroll(); });
 
@@ -3343,7 +3359,7 @@ html.projecting body > *:not(#proj){ display:none !important; }
       var mem=key ? ((all[key].members)||[]).slice() : []; pairNames=(key && all[key].names) || {};
       if(key===pairId && mem.join()===members.join()){ finish(); return; }
       if(jarRef && jarRef.off){ try{ jarRef.off(); }catch(e){} } jarRef=null;
-      pairId=key; members=mem; picks=[]; t0=0; deck=null; drawn=0; round=0; lastBy=null; resetJar(); hideScroll();
+      pairId=key; members=mem; picks=[]; t0=0; deck=null; drawn=0; round=0; lastBy=null; lastSt=null; resetJar(); hideScroll();
       if(pairId){ jarRef=ref(jarPath()); jarRef.on('value',function(snap){ apply(snap.val()); finish(); }); }
       else { finish(); render(); }
     }, function(){ finish(); });
@@ -3416,7 +3432,8 @@ html.projecting body > *:not(#proj){ display:none !important; }
   function isOpened(){ return openedHere; }
   (function(){ var g=document.getElementById('state-garden'), was=false; if(!g) return;
     new MutationObserver(function(){ var on=g.classList.contains('active'); if(on===was) return; was=on;
-      if(!on){ openedHere=false; clearInterval(biTimer); setTimeout(function(){ var o=document.getElementById('boxInvite'); if(o && !g.classList.contains('active')) o.remove(); },600); } }).observe(g,{attributes:true,attributeFilter:['class']}); })();
+      if(on && lastSt && lastSt.open) apply(lastSt);
+      if(!on){ if(ov.classList.contains('on')){ histMode=false; hideScroll(); render(); } openedHere=false; clearInterval(biTimer); setTimeout(function(){ var o=document.getElementById('boxInvite'); if(o && !g.classList.contains('active')) o.remove(); },600); } }).observe(g,{attributes:true,attributeFilter:['class']}); })();
   var biTimer=null;
   function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   /* three lines, each a list of [text, golden?] */
@@ -3479,8 +3496,8 @@ html.projecting body > *:not(#proj){ display:none !important; }
     var n=finalNames(), names=[];
     n.forEach(function(x,k){ if(k) names.push([k===n.length-1?' and ':', ',0]); names.push([x,1]); });
     if(!n.length) return [[['Darling, this box is waiting\u2026',0]]];
-    return [[['You\u2019ll need the full code to open the box. Luckily, ',0]].concat(names,[[(n.length>1?' have':' has')+' the rest of it.',0],['|',0],
-             ['Find '+(n.length>1?'them':(n[0]||'your partner'))+', grab a seat and open it together!',0]])];
+    return [[].concat(names,[[(n.length>1?' have':' has')+' the rest of the code.',0],['|',0],
+             ['Find '+(n.length>1?'them':(n[0]||'your partner'))+' and open this box together.',0]])];
   }
   function inviteType(o){
     var lines=inviteLines(), key=JSON.stringify(lines); if(o.getAttribute('data-k')===key) return;
@@ -4686,6 +4703,7 @@ function listenHubs() {
       cardRoulette.classList.toggle('is-current', hubs.current === 'roulette');
     }
     if (isHost) syncHostDeck(hubs);
+    window.__hubsIn=true; if(window.hsTryReady) window.hsTryReady();
   }, err => {
     window.__hubError = (err && (err.code || err.message)) || String(err);
     console.error('[hubs] read failed', err);
@@ -6077,7 +6095,7 @@ function pbPick(i, pairId, el){
       } else if (finger) finger.remove();
       if (f.hint && pos){
         if (!tag){ tag = document.createElement('div'); tag.className = 'hs-tag'; tag.dataset.key = k; pins.appendChild(tag); }
-        tag.textContent = ({ garden:'Open the box', aita:'Check the laptop', closer:'Check the mirror', odd:'Open the shelf', exit:'Step outside' })[k] || (f.hintText && !/^tap here$/i.test(f.hintText) ? f.hintText : ('Open the ' + nameFor(k).toLowerCase()));
+        tag.textContent = 'Tap here';
         const r = art[0] ? rectOf(art[0]) : null;
         const cxp = Math.min(Math.max(pos.x + (k === 'odd' ? 110 : 0), 150), 1290); /* bookshelf: nudge the label right so Toby's speech bubble doesn't cover it */
         const sw = scene.getBoundingClientRect().width, half = (tag.offsetWidth || 0) / 2 + 6;
@@ -6152,7 +6170,7 @@ function pbPick(i, pairId, el){
     if (x >= rc.l && x <= rc.l + rc.w && y >= rc.t && y <= rc.t + rc.h) objTap('leftdoor');
   });
 
-  ref(E() + '/fx').on('value', s => { fx = s.val() || {}; applyFx(); });
+  ref(E() + '/fx').on('value', s => { fx = s.val() || {}; applyFx(); window.__fxIn=true; if(window.hsTryReady) window.hsTryReady(); });
   ref(E() + '/objects').on('value', s => {
     const v = s.val() || {};
     v.leftdoor = Object.assign({}, LEFT_DOOR, v.leftdoor || {});
@@ -7421,7 +7439,6 @@ document.addEventListener('DOMContentLoaded',function(){
     if(!enabled) return;
     clearTimeout(timer); clearTimeout(waitTimer); scene.classList.remove('hs-wait','hs-inbox');
     /* labels and cursors come in 1.5s after the bubble */
-    scene.classList.add('hs-wait'); waitTimer=setTimeout(function(){ scene.classList.remove('hs-wait'); }, 1500);
     pages=text.split('|'); paged=pages.length>1||text===SPEECH.hubCardAita;
     bub.style.pointerEvents=text===SPEECH.hubCardAita?'none':''; bub.textContent=pages[0]; named();
     /* to the upper left of the character, clear of the jar */
@@ -7443,7 +7460,9 @@ document.addEventListener('DOMContentLoaded',function(){
     var key='hs_said_'+id, wasLocked=card.classList.contains('locked');
     function flag(v){ try{ if(v) sessionStorage.setItem(key,'1'); else sessionStorage.removeItem(key); }catch(e){} }
     function said(){ try{ return !!sessionStorage.getItem(key); }catch(e){ return false; } }
+    window.addEventListener('hsready',function(){ setTimeout(check,50); });
     function check(){
+      if(!window.hsReady) return;
       var locked=card.classList.contains('locked');
       if(locked){ flag(false); if(current===id) hide(); } /* locked again: its line goes away too */
       else if(wasLocked || !said()){ if(SPEECH[id] && !said()){ flag(true); say(SPEECH[id]); if(bub.classList.contains('on')) current=id; } }
@@ -7893,7 +7912,7 @@ html:has(#imp.on),html:has(#imp.on) body{background:#2b0909 !important}
   var house=document.getElementById('house'), scene=document.getElementById('houseScene'); if(!house||!scene) return;
   if(/[?&]lamps=0/.test(location.search)) return;
   var art=scene.querySelector('.hs-art'); if(!art) return;
-  var SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAABLCAYAAAAs2+QLAAAAAXNSR0IArs4c6QAAAcFJREFUeJztnL1OwzAUhRPEwtSVCoGgEntfhJkJJJ4MKUzMvAg7UkEg1K6dGGFB1hXydd342jX9fKb8uEmOzlfLzq3bd/n1HdGmz/4UvzoodaNahDNsiZIX3dXT5g8eX6mnzFHHJYwznIqMw1hDN4Cr0/r51nt8Mh/krgneuIRxhsdgshHjGB2d+jHWZIU3LmGc4Vg0doKxphS8cQnjDGdH2gpjTdvijUsYZ/gwcM6kZ65NuIRxhkNI/wvJqeVkPsi3Lt4eG5cwzvDf2KsaM6dIG5DgEm6G913N8L6r7zKMmWvopaVkj41LGGfYbCxdG8aacAnjDJsh/fUxeI/XhjouYZxhdXqoqbYXejEF965ND0FKKohXolY9DAlnuMSPOt1X4Prmztvg8eFe7mZ9JlzCOMNFSy3vixe3fTa7LHlrJ1zCOMM7qx5KvEsKlzDOcFGk3xavbvt8dlHy1k64hHGGLZHeatoo8Y68TlsCMEY4w2arWqSm05PRF1wuP73Xkce7tgQgXjjDZr10AD9vGymtfQ7hEsYZzjKW1vCOQTelh48RLmGc4SwrxK2wtBpsSOESxhnOVdawqjC2Pz1IFc7wD1P9VfF0VpsYAAAAAElFTkSuQmCC';
+  var SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAABLCAYAAAAs2+QLAAAACGFjVEwAAAAGAAAAAAYNNbAAAAAaZmNUTAAAAAAAAAA8AAAASwAAAAAAAAAAAA0AZAEAa8TR8AAAAXxJREFUeJztmjFqAkEUhlfJAVLkDkKstkmRRtAzWAZJ4w1MkSMkN7ARD5IijY2F1QqCrYWgIF5Aqx0n4OCumfd2ef//VQ+Rnfl4P8Ps0yQhxBSNqhZ+fnw65fXysFPbR1NroboAJ1yLSPtIxxuuw3DCD5qL+THOpi33eXuwUtsDXIfhhFUj/YfuyJXZ9NvV7UEieiGB6zCcsHikQydzVcB1GE5Y95ROO6rLXQOuw3DCupFe/F7q7ovq0jlwHYYTVp14hKYcPpx4RAZOuBZDPM6lBaGwdShsHZHTscgFowgc4kUATlj89TDbLl193G+ufmedzV391v8U3Q9chylsHQpbh8LWgRMWv3iELhtVAddhCluHwtahsHUobB0KW4fC1oETjvZ6GOvnldAzY/3sAtdhOOHSMQlFd/YzdPVrb/yPLZV7Ztmow3UYTrhQHPwYT75Sud3cwfvHwtVF4g3XYTjhaKe0dNT96PrwlL4BnHC0vwVJ3KV9eJe+EzjhM1SoUkxhaIZVAAAAGmZjVEwAAAABAAAAKgAAAEUAAAAJAAAABgAJAGQBAH5HvjcAAAFVZmRBVAAAAAJ4nO2aMQ4BQRSGd8UBFO4godIoNJJ1BqWIxg0oHIEbaMRBSDQaxVa7lVYhIREXoDIedpOx+0/Wn7yvesVm5sv/dmZnLd9zTL1SvT/r+Hr2s45Twui4h0a07GJQ2W4UNInSiMJaL9sdrWqJ1zQGXuYdgCZRGtFcrU9tdzB+1Zt5nikMNInSiOI2/GYHNlQSNInSiOJaH25fddCCDfuEJlEa0cwn7k9sjnZ6wv8nYK2XoF7oJDSJqigaFUXz84pEvbPry13R5DrmRafY1LfLMfGaQ7Q3db83zTwXTaIqikZF0agoGhrRXBt+2ibvAppEVRSNiqJRUTQqikZF0agoGhpRq2Oei79e/PpjL02iNKJvkae1eLcembrdXUAmthlT3hI0idKI+rLdy1mzSJcvhpPQ1DSJ0oharXrXt4RssURXvUusPqG4eNZL9FlfBA/vp0rGYhps3AAAABpmY1RMAAAAAwAAACoAAABLAAAACQAAAAAABAAZAQC5y38jAAABZ2ZkQVQAAAAEeJztmT9qAkEYxXfFA1iktQ5oZZMijRDPkFJEEI9g4RFyBBHEg6RIY2Ox1QpCumAhKIgXSKodv5BdGJ03mAfvV32Ifvvjzc4fxjQB0Wo8fBf15nRIUX0LauiGsZAoGomigc1OO+stqBWAJlEa0XrIj+1w58tH93l7sA1pWwpNojSiQUNfRf41d3W7OYKcAWgSlSgaiaLBzfpOF9aqDJpEaURxQ599XOqXJ1jbAppEaUSjn/At2uv/E/CrlySJc71Dk6hE0UgUzdUz0mdh9+Ha1YAmURrRoGNevt+4+nzclX7nM1+7uv86vflZNIlKFI1E0UgUDY1o0IJftcjHgCZRiaKRKBqJopEoGomikSgaGlGvYx7qGqeqp8/1Dk2iNKK/Iq8a4tX72NXPvRnkwT497StBkyiNaGqHe/HWuafLH4aTzNU0idKIes362K+EHWKLZn1MvP5CibHXW7TX34Mf8ixMcX4N7rsAAAAaZmNUTAAAAAUAAAAqAAAAQgAAAAkAAAAJAAsAZAEAaZIzNwAAAVFmZEFUAAAABnic7ZkxCsJAEEU34gEUvIOglY2FjaBnsJRg4xEsPILewEY8iIKNjUWqBARbC0FBvIBWblZ0YTV/jR/mVYOEyWNmZ3eJgfJArVS5PeLkcgoQOQuIJL+ARrSISmS2O15U9e/1UEGWAU1FaUQzTaSt3Tbq4U7Hny4DmorSiMKmXjXaaVxupvFqCklPU1EaUVzro3Uad5r2576EpqI0opArmFLPm78NOev/CVjrTeSGz4CIoqER/XgiXTZ2F+SGnzeZrnnxMdHx9Xx4+8w+3uq43xt//S6aioooGhFFI6JoaEQzbfi2Td4HNBUVUTQiikZE0YgoGhFFI6JoaESdrnmozzi2nC6fd2gqSiP6VHJbizfLoY5b3RnkxS45zSVBU1Ea0cBs93zSyNPlhcEo0jFNRWlEnabe95IwW2wiU+8Tp79QfJz1JnLW58EdAqFNFNSOCK8AAAAaZmNUTAAAAAcAAAAqAAAASAAAAAkAAAADAAEACgEAT4I8DQAAAWFmZEFUAAAACHic7ZkxisJAFIYn4gEs9g6CgmBjseXuGSxFBPEGWniEPUIa8SDb2mwhCGNlJxaCgngBrTI+2QRG/R/xh/dVI4Tnx/9mJpMkcSAatY9LNl6fDgmqbkYFXVALGlFYi2TrJahpQJMojWhVo6if18O42XeQ3YAmURpRlda7r7H4MYSUpEmURlSn9QLUDkCTKI0orPV+NUKVyoUmURpRWOubrTSM/baDKhugSZRGVP2EL7Fj3jsBf/52TucZnyZRE0VjomgeXpExG3sMdsIvm5eOeX6/DuPzcZd7zcb/hXGvO336v2gSNVE0JorGRNHQiL604Rdt8hrQJGqiaEwUjYmiMVE0JorGRNHQiEYd81CvcYpqxrzeoUmURvQu8qIWL35vH2Q/v9O8Sx4mpqacEjSJ0ogmst2zn3aZLv8YTJZhTJMojWjUqteeErLFElv1mkR9QtG410vsXl8GV3/3ULH6a6YtAAAAGmZjVEwAAAAJAAAAKgAAAEgAAAAJAAAAAwAHADIBAAfJTNkAAAFgZmRBVAAAAAp4nO2aPw4BQRTGrTiAwh0kVBqFRsIZlCIaR1A4AjcQiTgIiUaj2GpVOlFISMQFqIznXzJ2v5f1Je9XvYTM/vK9ndmZJcgoU8oXrvd6cz4GccfJYnT0oRHNaQwq242CJlEaUZXWS6JZ0dXlTib2CkCTKI0orPVypke7yeODxQgyPk2iNKKJWv/UbjG7NaBJlEYUt+BX6rChPkGTKI0orvXh8lE3qrBh79AkSiMa+7D1is+u3g53/wSs9RLUWV5Ck6iJojFRND/PSNTrGjvXp02ibV502Lj6ctp//M42Wru63RrEvhZNoiaKxkTRmCgaGtFEC/63RV4DmkRNFI2JojFRNCaKxkTRmCgaGlGvbZ7Gv25+fdlLkyiN6FPk31q8mvdcXWuOIRf2GVPeEjSJ0ogGst3TYSVNlze6/dDVNInSiHrNeu1bQrZYYrNeE6+fUDSe9RJ71qfBDe7uTGu9pyaUAAAAAElFTkSuQmCC';
   var W=1440, H=2080, SW=60, SH=75;
   var LAMPS=[
     { name:'shelf',   x:694, y:404, w:54, r:230 },
@@ -8145,7 +8164,7 @@ html:has(#imp.on),html:has(#imp.on) body{background:#2b0909 !important}
   var scene=document.getElementById('houseScene'), card=document.getElementById('hubCardAita'); if(!scene||!card) return;
   var bub=scene.querySelector('.hs-speech'), cue=document.createElement('button'), opened=false;
   cue.type='button'; cue.className='lapcue'; cue.setAttribute('aria-label','Check the laptop');
-  cue.innerHTML='<span class="hs-tag">Check the laptop</span><span class="hs-finger"></span>';
+  cue.innerHTML='<span class="hs-tag">Tap here</span><span class="hs-finger"></span>';
   scene.appendChild(cue);
   function sync(){
     var locked=card.classList.contains('locked'); if(locked) opened=false;
@@ -8244,7 +8263,7 @@ Object.assign(FRAMES2,{"whatsasongbookorfilmyoukeepgoingbackto": ["I keep going 
 Object.assign(FRUK,{"I keep going back to ___ because ___.": "Я постійно повертаюся до ___, бо ___.", "Every time I ___ it, I notice ___.": "Щоразу, коли я ___, я помічаю ___.", "People wouldn’t expect it, but I really enjoy ___.": "Мало хто цього чекає, але мені дуже подобається ___.", "I got into it when ___.": "Я захопився(лась) цим, коли ___.", "Everyone seems to love ___, but to me it’s ___.": "Здається, всі обожнюють ___, а як на мене, це ___.", "I gave it a chance, but ___.": "Я дав(ла) цьому шанс, але ___.", "It was ___ who introduced me to ___.": "Саме ___ познайомив(ла) мене з ___.", "If it weren’t for them, I ___.": "Якби не вони, я ___.", "I know ___ by heart because ___.": "Я знаю ___ напам’ять, бо ___.", "The line I always quote is ___.": "Я завжди цитую рядок ___.", "Whenever I hear ___, I’m back in ___.": "Щоразу, коли я чую ___, я знову в ___.", "I can still see ___.": "Я досі бачу перед очима ___.", "I must have ___ it ___ times.": "Я, мабуть, ___ це ___ разів.", "What kept me coming back was ___.": "Мене знову й знову тягнуло туди через ___.", "I wanted to be like ___ because they were so ___.": "Я хотів(ла) бути схожим(ою) на ___, бо вони були такі ___.", "I even tried to ___.": "Я навіть намагався(лась) ___.", "___ always makes me think of ___.": "___ завжди нагадує мені про ___.", "We used to ___ while it was playing.": "Ми зазвичай ___, поки це грало.", "I found ___ just when I was ___.": "Я натрапив(ла) на ___ саме тоді, коли ___.", "It helped me ___.": "Це допомогло мені ___.", "When ___ said “___”, I thought, that’s me.": "Коли ___ сказав(ла) «___», я подумав(ла): це про мене.", "I relate to them because ___.": "Мені це близьке, бо ___.", "Lately I’ve been ___ a lot of ___.": "Останнім часом я багато ___.", "I’m in the mood for ___ when ___.": "Мені хочеться ___, коли ___.", "Before ___, I used to think ___.": "До ___ я думав(ла), що ___.", "Afterwards, I started to ___.": "Після цього я почав(ла) ___.", "I’d call this chapter “___”.": "Я б назвав(ла) цей розділ «___».", "It would open with ___, because ___.": "Він починався б із ___, бо ___.", "I’d give you ___.": "Я б дав(ла) тобі ___.", "I hope you’d notice how ___.": "Сподіваюся, ти помітиш, як ___."});
 var q=document.getElementById('jrQ'); if(!q) return;
 function el(tag,text,cls){var e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;}
-var top=el('div','','jr-top'), ukr=el('button',''); ukr.type='button'; ukr.setAttribute('aria-pressed','false'); top.append(ukr); q.before(top);
+var top=el('div','','jr-top'), ukr=el('button',''); ukr.type='button'; ukr.setAttribute('aria-pressed','false'); top.append(ukr); document.getElementById('jrOv').appendChild(top);
 var FLAG='<svg class="jr-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>';
 var BADGE=FLAG;
 var SWAP='<svg class="jr-swap" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11m0 0l-3-3m3 3l-3 3M17 17H6m0 0l3-3m-3 3l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -8263,10 +8282,11 @@ bmTip.setAttribute('role','status');
 bmTip.innerHTML='<span class="bm-tx">Tap the bookmark to save a word to your Word Bank<small>Натисніть на закладку, щоб зберегти слово до словника</small></span>'; help.append(bmTip);
 function bmDone(){ try{return localStorage.getItem('jrBmTip2')==='1';}catch(e){return bmSeen;} }
 function hideBm(){ clearTimeout(bmTimer); bmTip.classList.remove('on'); if(bmBtn) bmBtn.classList.remove('hint'); }
-function maybeBm(){ if(bmDone()) return; setTimeout(function(){ var b=null, bs=box.querySelectorAll('.jh-save'); for(var bi=0;bi<bs.length;bi++){ if(bs[bi].offsetParent){ b=bs[bi]; break; } } if(!b||help.classList.contains('hidden-words')||bmDone()) return;
+function maybeBm(){ if(bmDone()) return; setTimeout(function(){ var b=null, bs=box.querySelectorAll('.jh-save'); for(var bi=0;bi<bs.length;bi++){ if(bs[bi].offsetParent){ b=bs[bi]; break; } } if(!b||help.classList.contains('hidden-words')||bmDone()||b.getBoundingClientRect().top>window.innerHeight-60) return;
   bmSeen=true; try{localStorage.setItem('jrBmTip2','1');}catch(e){}
   bmBtn=b; var hr=help.getBoundingClientRect(), br=b.getBoundingClientRect(); bmTip.style.top=(br.bottom-hr.top+6)+'px'; bmTip.style.setProperty('--ar',(hr.right-br.right+br.width/2-6)+'px');
   bmTip.classList.add('on'); b.classList.add('hint'); bmTimer=setTimeout(hideBm,10000); document.addEventListener('pointerdown',hideBm,{once:true,capture:true}); },350); }
+var bmSeen=0; document.querySelector('#jrOv .jr-scroll').addEventListener('scroll',function(){ if(!bmSeen&&this.scrollTop>120){ bmSeen=1; maybeBm(); } },{passive:true});
 function setShown(v){ shown=v; help.classList.toggle('hidden-words',!v); lab.setAttribute('aria-expanded',v?'true':'false'); if(v) maybeBm(); else hideBm(); }
 lab.addEventListener('click',function(){ setShown(!shown); });
 var cur={}, en='', isUk=false, obs;
@@ -8314,7 +8334,8 @@ function list(){
   h=h.concat(eh).slice(0,3); eh=[];
   var UP={"effortless": ["seamless", "невимушений, без жодних зусиль"], "to open up": ["to bare one’s soul", "відкрити душу"], "to rush into": ["to dive headlong into", "кидатися з головою в"], "to recharge": ["to replenish my social battery", "відновити соціальну батарейку"], "to take it personally": ["to take umbrage", "образитися"], "to reassure": ["to allay someone’s fears", "розвіяти чиїсь страхи"], "to make a good impression": ["to endear oneself to", "прихилити до себе"], "to be civil": ["to be cordial", "триматися привітно"], "one-sided": ["lopsided", "нерівноправний"], "to vent": ["to get it off my chest", "виговоритися"], "attentive": ["perceptive", "проникливий"], "attention-seeking": ["performative", "показний, заради уваги"], "without bitterness": ["magnanimous", "великодушний"], "dependable": ["steadfast", "непохитно відданий"], "superficial": ["skin-deep", "поверхневий"], "to play it cool": ["to feign indifference", "удавати байдужість"], "upfront": ["forthright", "прямий, відвертий"], "cringeworthy": ["excruciating", "нестерпно незручний"], "to go downhill": ["to go pear-shaped", "піти шкереберть"], "to take effort": ["to require graft", "вимагати наполегливої праці"], "a turning point": ["a watershed moment", "переломний момент"], "condescending": ["patronising", "зверхній"], "underwhelming": ["lacklustre", "бляклий, невразливий"], "a fresh start": ["a clean slate", "чистий аркуш"], "easy-going": ["unflappable", "незворушний"], "to put off": ["to procrastinate over", "зволікати з"], "to appreciate": ["to savour", "смакувати, цінувати"], "fulfilling": ["gratifying", "що приносить задоволення"], "bland": ["insipid", "прісний, нецікавий"], "to get on one’s nerves": ["to set my teeth on edge", "страшенно дратувати"], "a quirk": ["an idiosyncrasy", "дивна особливість"], "to be way off": ["to be wide of the mark", "сильно помилятися"], "to go along with": ["to acquiesce", "неохоче погодитися"], "to show off": ["to flaunt", "виставляти напоказ"], "to kick a habit": ["to wean myself off", "поступово відвикнути від"], "to cut down on": ["to curtail", "скоротити"], "willpower": ["self-restraint", "самовладання"], "tactful": ["diplomatic", "дипломатичний"], "open-minded": ["receptive", "відкритий до нового"], "a craze": ["a fad", "скороминуща мода"], "a keepsake": ["a memento", "річ на згадку"]};
   if(cur.topic!=='books') h=h.map(function(w){ var u=UP[w.word]; return u?{word:u[0],translation:u[1]}:w; });
-  var hasF=false, hasE=false, hasW=h.length>0;
+  var XS={"to indulge in": [["to indulge in", "дозволяти собі", "Formal", "", "People won’t admit they indulge in ___ because…", "Люди не зізнаються, що дозволяють собі ___, бо…"], ["a guilty pleasure", "таємна слабкість", "Idiom", "", "My guilty pleasure is ___, even though…", "Моя таємна слабкість — ___, хоча…"], ["to eat up", "ковтати з захватом", "Slang", "", "I pretend I’m above it, but I eat up ___ when…", "Я вдаю, що вище за це, але ковтаю ___, коли…"]], "to peddle a myth": [["to peddle a myth", "нав’язувати міф", "Formal", "", "I think ___ peddle the myth that…", "Гадаю, ___ нав’язують міф, що…"], ["to sugar-coat", "прикрашати", "Idiom", "", "___ sugar-coat things like…", "___ прикрашають такі речі, як…"], ["delulu", "відірваний від реальності", "Slang", "", "It’s delulu how ___ act like…", "Це нереально, як ___ вдають, ніби…"]], "to have had my fill of": [["to have had my fill of", "бути ситим по горло", "Formal", "", "I’ve had my fill of ___; I want…", "З мене досить ___; я хочу…"], ["to be done to death", "бути заїждженим", "Idiom", "", "___ has been done to death, so how about…", "___ заїжджений, тож як щодо…"], ["to be over it", "набриднути", "Slang", "", "___? I’m so over it. Give me…", "___? Набридли. Дайте мені…"]], "overhyped": [["overhyped", "переоцінений", "Neutral", "", "For me, ___ is overhyped because…", "Як на мене, ___ переоцінена, бо…"], ["not my cup of tea", "не моє", "Idiom", "", "___ aren’t my cup of tea, but I get why…", "___ — не моє, але я розумію, чому…"], ["mid", "так собі", "Slang", "", "Unpopular opinion: ___ is mid because…", "Непопулярна думка: ___ так собі, бо…"]], "to decompress": [["to decompress", "відпочити від напруги", "Formal", "", "After a bad day, I put on ___ to decompress because…", "Після поганого дня я вмикаю ___, щоб відпочити, бо…"], ["to take the edge off", "трохи зняти напругу", "Idiom", "", "___ take the edge off when…", "___ знімають напругу, коли…"], ["comfort watch", "затишний перегляд", "Informal", "", "My comfort watch is ___ because…", "Мій затишний перегляд — ___, бо…"]], "to chance upon": [["to chance upon", "випадково натрапити", "Formal", "", "I usually chance upon new music on ___ when…", "Зазвичай я натрапляю на нову музику на ___, коли…"], ["to go down a rabbit hole", "зануритися з головою", "Idiom", "", "I go down a rabbit hole on ___ whenever…", "Я пірнаю з головою у ___ щоразу, коли…"], ["to be on my FYP", "з’являтися в стрічці", "Slang", "", "If it’s on my FYP, I’ll try ___, but…", "Якщо це в моїй стрічці, я послухаю ___, але…"]], "a step too far": [["a step too far", "вже занадто", "Neutral", "", "For me, ___ is a step too far, so…", "Як на мене, ___ — це вже занадто, тож…"], ["to draw the line", "провести межу", "Idiom", "", "I draw the line at ___, but…", "Я проводжу межу на ___, але…"], ["to get the ick", "відчути відразу", "Slang", "", "I get the ick when ___…", "Мене відвертає, коли ___…"]], "to keep an open mind": [["to keep an open mind", "бути відкритим", "Neutral", "", "I’d keep an open mind about ___ if…", "Я був(ла) б відкритий(а) до ___, якби…"], ["to win me round", "переконати мене", "Idiom", "", "You could win me round to ___ with…", "Мене можна переконати щодо ___ за допомогою…"], ["to slap", "качати, бути класним", "Slang", "", "Okay, if ___ slaps, I’ll…", "Гаразд, якщо ___ качає, я…"]], "essential viewing": [["essential viewing", "обов’язково до перегляду", "Formal", "", "I’d call ___ essential viewing because…", "Я б назвав(ла) ___ обов’язковим до перегляду, бо…"], ["to strike a chord", "зачепити за живе", "Idiom", "", "___ would strike a chord with teens because…", "___ зачепив би підлітків, бо…"], ["to hit different", "відчуватися по-особливому", "Slang", "", "___ hits different when you’re young because…", "___ відчувається по-особливому в юності, бо…"]], "to wax lyrical about": [["to wax lyrical about", "захоплено розводитися про", "Formal", "Witty essays, toasts, playful polite talk.", "I could wax lyrical about ___ because…", "Я можу захоплено говорити про ___, бо…"], ["to be hooked", "підсісти на щось", "Informal", "Everyday chat with anyone.", "I was hooked on ___ as soon as…", "Я підсів(ла) на ___, щойно…"], ["to live rent-free in my head", "не виходити з голови", "Slang", "Friends and social media, not work.", "___ lives rent-free in my head because…", "___ не виходить у мене з голови, бо…"]], "to idolise": [["to idolise", "боготворити", "Neutral", "Safe anywhere, including interviews.", "I used to idolise ___ because…", "Колись я боготворив(ла) ___, бо…"], ["to have a soft spot for", "мати слабкість до", "Idiom", "Warm, casual talk about people or things.", "I’ve always had a soft spot for ___ because…", "Я завжди мав(ла) слабкість до ___, бо…"], ["to stan", "фанатіти від", "Slang", "Fan talk with friends or online only.", "I fully stanned ___ when…", "Я шалено фанатів(ла) від ___, коли…"]], "a childhood staple": [["a childhood staple", "невід’ємна частина дитинства", "Neutral", "Stories, reviews, everyday talk.", "___ was a childhood staple.", "Той мультик був невід’ємною частиною дитинства."], ["to take me down memory lane", "повертати в спогади", "Idiom", "Nostalgic chats; friendly at any age.", "___ takes me down memory lane.", "Ця мелодія повертає мене в спогади."], ["to be peak childhood", "бути самим дитинством", "Slang", "Friends and comments, never formal writing.", "___ were peak childhood.", "Суботні мультики — це саме дитинство."]], "to be unapologetic": [["to be unapologetic", "ні за що не перепрошувати", "Formal", "Reviews, discussions, describing character.", "To me, an icon is unapologetic, like ___, who…", "Для мене ікона ні за що не перепрошує, як ___, яка…"], ["to march to the beat of your own drum", "жити за власними правилами", "Idiom", "A compliment in relaxed or semi-formal talk.", "___ marches to the beat of her own drum, so…", "___ живе за власними правилами, тому…"], ["to serve", "вражати, видавати клас", "Slang", "Queer-rooted pop slang; playful praise among friends.", "___ always serves, but…", "___ завжди вражає, але…"]]}, XT={}; Object.keys(XS).forEach(function(k){ if(h.some(function(w){ return w.word===k; })) h=XS[k].map(function(a){ return {word:a[0],translation:a[1]}; }); XS[k].forEach(function(a){ XT[a[0]]=a; }); });
+var hasF=false, hasE=false, hasW=h.length>0;
 var top=document.querySelector('#jrOv .jr-scroll'), ord=top.querySelector('.jr-order'); if(!ord){ ord=el('div','','jr-order'); top.appendChild(ord); }
   var who=[]; try{ if(me && window.myPartners && window.myPartners.length) who=[me].concat(window.myPartners).slice().sort(function(a,b){ return String(a.id)<String(b.id)?-1:1; }); }catch(e){}
   if(who.length){ var turn=0; for(var c=0;c<k.length;c++) turn+=k.charCodeAt(c); turn%=who.length;
@@ -8342,12 +8363,13 @@ ord.hidden=!who.length;
     paint(); sv.addEventListener('click',function(e){ e.stopPropagation(); if(window.vocabToggle) window.vocabToggle(w.word,w.translation); paint(); });
     var BK={"to be obsessed with": ["I’m a bit obsessed with _____.", "Я трохи схиблений(а) на _____."], "to go on and on about": ["I could go on and on about _____.", "Я можу без упину говорити про _____."], "to get me hooked": ["What got me hooked was _____.", "Мене зачепило _____."], "to look up to": ["I really looked up to _____.", "Я брав(ла) приклад з _____."], "to be drawn to": ["I think I was drawn to _____.", "Мабуть, мене тягнуло до _____."], "looking back": ["Looking back, it was probably _____.", "Озираючись назад, це, мабуть, було _____."], "to own it": ["I love how _____ just owns it.", "Обожнюю, як _____ не соромиться себе."], "to be underrated": ["_____ is so underrated.", "_____ дуже недооцінений(а)."], "to stand for": ["To me, _____ stands for _____.", "Для мене _____ уособлює _____."], "a guilty pleasure": ["My guilty pleasure is _____.", "Моя потайна слабкість: _____."], "to show off": ["People mention _____ to show off.", "Люди згадують _____, щоб похизуватися."], "deep down": ["Deep down, everyone enjoys _____.", "У глибині душі всім подобається _____."], "to sugarcoat": ["They sugarcoat _____.", "Вони прикрашають _____."], "a red flag": ["_____ is a red flag, not romance.", "_____ є тривожним знаком, а не романтикою."], "in real life": ["In real life, _____.", "У реальному житті _____."], "to be fed up with": ["I’m fed up with _____.", "З мене досить _____."], "a cliché": ["The biggest cliché is _____.", "Найбільший штамп: _____."], "I’d love to see": ["I’d love to see more _____.", "Я б хотів(ла) бачити більше _____."], "overrated": ["I think _____ is overrated.", "Думаю, _____ переоцінений(а)."], "not my cup of tea": ["_____ is just not my cup of tea.", "_____ просто не моє."], "to get the appeal": ["I get the appeal: it’s _____.", "Я розумію, що в цьому такого: це _____."], "to unwind": ["To unwind, I put on _____.", "Щоб розслабитися, я вмикаю _____."], "comfort show": ["My comfort show is _____.", "Мій серіал для душі: _____."], "to take my mind off": ["It takes my mind off _____.", "Це відволікає мене від _____."], "to stumble across": ["I stumbled across _____.", "Я випадково натрапив(ла) на _____."], "word of mouth": ["By word of mouth, I found _____.", "Завдяки порадам знайомих я знайшов(ла) _____."], "spot on": ["The algorithm is spot on when _____.", "Алгоритм влучає в ціль, коли _____."], "to draw the line": ["I draw the line at _____.", "Моя межа: _____."], "to turn a blind eye": ["People turn a blind eye when _____.", "Люди заплющують очі, коли _____."], "it depends on": ["It depends on _____.", "Це залежить від _____."], "to give it a go": ["I’d give it a go if _____.", "Я б спробував(ла), якби _____."], "to put me off": ["What puts me off is _____.", "Мене відштовхує _____."], "to grow on me": ["It might grow on me if _____.", "Можливо, мені з часом сподобається, якщо _____."], "a must-see": ["_____ is a must-see because _____.", "_____ варто побачити, бо _____."], "to feel less alone": ["It could help them feel less alone because _____.", "Це могло б допомогти їм почуватися менш самотніми, бо _____."], "to speak to": ["_____ would speak to them because _____.", "_____ відгукнеться їм, бо _____."], "to have a soft spot for": ["I have a soft spot for _____.", "У мене слабкість до _____."], "to revisit": ["I like to revisit _____ when I need comfort.", "Мені подобається повертатися до _____, коли хочеться затишку."], "to hold up well": ["I think _____ still holds up well.", "Думаю, _____ досі не втрачає цінності."], "to live up to the hype": ["For me, _____ didn’t live up to the hype.", "Як на мене, _____ не виправдав(ла) очікувань."], "to fall flat": ["I expected a lot, but _____ fell flat.", "Я чекав(ла) багато, але _____ не вразив(ла)."], "to leave someone cold": ["I know people love it, but _____ leaves me cold.", "Знаю, всі це люблять, але _____ мене не чіпає."], "to broaden my horizons": ["_____ really broadened my horizons.", "_____ справді розширив(ла) мій світогляд."], "to win someone over": ["At first I wasn’t sure, but _____ won me over.", "Спершу я сумнівався(лась), але _____ мене підкорив(ла)."], "to acquire a taste for": ["It took me a while to acquire a taste for _____.", "Я не одразу почав(ла) цінувати _____."], "verbatim": ["I can quote _____ verbatim.", "Я можу процитувати _____ слово в слово."], "ingrained in my memory": ["_____ is ingrained in my memory.", "_____ закарбувався(лась) у моїй пам’яті."], "to rattle off": ["I can rattle off every word of _____.", "Я можу випалити кожне слово з _____."], "vivid": ["I have a vivid memory of _____.", "У мене яскравий спогад про _____."], "evocative": ["For me, _____ is really evocative.", "Для мене _____ навіює багато спогадів."], "to conjure up": ["That song conjures up _____.", "Ця пісня викликає в уяві _____."], "a childhood staple": ["_____ was a childhood staple for me.", "_____ був(ла) невід’ємною частиною мого дитинства."], "to be engrossed in": ["I used to be completely engrossed in _____.", "Колись я з головою занурювався(лась) у _____."], "an insatiable appetite for": ["I had an insatiable appetite for _____.", "Мені завжди було мало _____."], "to idolise": ["I used to idolise _____.", "Колись _____ був(ла) моїм кумиром."], "to embody": ["To me, they embodied _____.", "Для мене вони втілювали _____."], "larger than life": ["_____ seemed larger than life to me.", "_____ здавався(лась) мені легендарною постаттю."], "bittersweet": ["It’s bittersweet because it reminds me of _____.", "Це гірко-солодко, бо нагадує мені про _____."], "wistful": ["_____ always makes me feel a bit wistful.", "_____ завжди навіює на мене легкий сум."], "to tug at my heartstrings": ["_____ always tugs at my heartstrings.", "_____ завжди мене зворушує."], "to strike a chord": ["_____ really struck a chord with me.", "_____ справді зачепив(ла) мене за живе."], "a lifeline": ["_____ was a lifeline when I was _____.", "_____ був(ла) моїм порятунком, коли я _____."], "serendipitous": ["It was serendipitous that I found _____ then.", "Мені пощастило натрапити на _____ саме тоді."], "uncanny": ["It was uncanny how much _____ was like me.", "Аж моторошно, наскільки _____ був(ла) схожий(а) на мене."], "to a T": ["_____ describes me to a T.", "_____ описує мене один в один."], "to see myself reflected in": ["I see myself reflected in _____.", "Я впізнаю себе в _____."], "escapism": ["When I need some escapism, I turn to _____.", "Коли хочу втекти від реальності, я обираю _____."], "immersive": ["I love how immersive _____ is.", "Обожнюю, як _____ затягує."], "to lose myself in": ["On a hard day, I lose myself in _____.", "У важкий день я з головою поринаю в _____."], "thought-provoking": ["I found _____ really thought-provoking.", "_____ справді змусив(ла) мене замислитися."], "to shed light on": ["_____ shed light on _____ for me.", "_____ допоміг(ла) мені краще зрозуміти _____."], "to challenge my assumptions": ["_____ challenged my assumptions about _____.", "_____ змусив(ла) мене переглянути уявлення про _____."], "at a crossroads": ["It would be about a time I was at a crossroads: _____.", "Це було б про час, коли я був(ла) на роздоріжжі: _____."], "in limbo": ["The chapter where I’m in limbo would start with _____.", "Розділ, де я в підвішеному стані, почався б із _____."], "to turn over a new leaf": ["It starts when I turn over a new leaf and _____.", "Усе починається, коли я починаю з чистого аркуша і _____."], "to resonate with": ["I think _____ would resonate with you.", "Думаю, _____ відгукнеться тобі."], "to read between the lines": ["If you read between the lines, _____.", "Якщо читати між рядків, _____."], "understated": ["It’s quite understated, but _____.", "Це дуже стримано, але _____."]}; Object.assign(BK,{"to be engrossed in": ["I’ve been completely engrossed in _____.", "Я повністю поглинений(а) _____."], "to wax lyrical about": ["I could wax lyrical about _____.", "Я можу захоплено говорити про _____."], "to reel me in": ["What reeled me in was _____.", "Мене затягнуло _____."], "to idolise": ["I used to idolise _____.", "Колись я боготворив(ла) _____."], "to gravitate towards": ["I think I gravitated towards _____.", "Мабуть, мене тягнуло до _____."], "in hindsight": ["In hindsight, it was probably _____.", "Озираючись назад, це, мабуть, було _____."], "to be unapologetic": ["I love how unapologetic _____ is.", "Обожнюю, що _____ ні за що не перепрошує."], "to be overlooked": ["_____ is so often overlooked.", "_____ так часто залишається непоміченим(ою)."], "to epitomise": ["To me, _____ epitomises _____.", "Для мене _____ є втіленням _____."], "to seem cultured": ["People mention _____ to seem cultured.", "Люди згадують _____, щоб здаватися освіченими."], "to romanticise": ["They romanticise _____.", "Вони романтизують _____."], "to have had my fill of": ["I’ve had my fill of _____.", "З мене досить _____."], "a tired trope": ["The most tired trope is _____.", "Найбільш заїжджений прийом: _____."], "to be crying out for": ["We’re crying out for more _____.", "Нам дуже бракує _____."], "overhyped": ["I think _____ is overhyped.", "Думаю, _____ надто розхвалений(а)."], "to see the allure": ["I see the allure: it’s _____.", "Я розумію, чим це вабить: це _____."], "to decompress": ["To decompress, I put on _____.", "Щоб видихнути, я вмикаю _____."], "uncannily accurate": ["The algorithm is uncannily accurate when _____.", "Алгоритм напрочуд точний, коли _____."], "it hinges on": ["It hinges on _____.", "Усе залежить від _____."], "a deal-breaker": ["For me, _____ is a deal-breaker.", "Для мене _____ все перекреслює."], "essential viewing": ["_____ is essential viewing because _____.", "_____ треба побачити, бо _____."], "to feel seen": ["It could help them feel seen because _____.", "Це могло б допомогти відчути, що їх бачать, бо _____."], "to strike a chord with": ["_____ would strike a chord with them because _____.", "_____ зачепить їх за живе, бо _____."]}); Object.assign(BK,{"seamless": ["With them, conversation feels seamless.", "З ними розмова тече невимушено."], "to bare one’s soul": ["It takes me a while to bare my soul.", "Мені потрібен час, щоб відкрити душу."], "to dive headlong into": ["I tend to dive headlong into things.", "Я схильний(а) кидатися в усе з головою."], "to replenish my social battery": ["I need a quiet night to replenish my social battery.", "Мені потрібен тихий вечір, щоб відновити сили для спілкування."], "to take umbrage": ["I try not to take umbrage.", "Я намагаюся не ображатися."], "to allay someone’s fears": ["A quick message can allay my fears.", "Коротке повідомлення може розвіяти мої страхи."], "to endear oneself to": ["I tried to endear myself to the family.", "Я намагався(лась) прихилити до себе родину."], "to be cordial": ["We’re cordial, but not close.", "Ми привітні одне з одним, але не близькі."], "lopsided": ["The friendship started to feel lopsided.", "Дружба почала здаватися нерівноправною."], "to get it off my chest": ["Sometimes I just need to get it off my chest.", "Іноді мені просто треба виговоритися."], "perceptive": ["My best friend is very perceptive.", "Мій найкращий друг дуже проникливий."], "performative": ["The whole apology felt performative.", "Усе вибачення здавалося показним."], "magnanimous": ["She was magnanimous about it.", "Вона поставилася до цього великодушно."], "steadfast": ["He’s been a steadfast friend.", "Він завжди був відданим другом."], "skin-deep": ["The connection was only skin-deep.", "Зв’язок був лише поверхневим."], "to feign indifference": ["I tried to feign indifference.", "Я намагався(лась) удавати байдужість."], "forthright": ["I like people who are forthright.", "Мені подобаються відверті люди."], "excruciating": ["The silence was excruciating.", "Тиша була нестерпно незручною."], "to go pear-shaped": ["Then everything went pear-shaped.", "А потім усе пішло шкереберть."], "to require graft": ["Good friendships require graft.", "Хороша дружба вимагає праці."], "a watershed moment": ["That year was a watershed moment for me.", "Той рік став для мене переломним."], "patronising": ["I can’t stand a patronising tone.", "Не терплю зверхнього тону."], "lacklustre": ["The view was rather lacklustre.", "Краєвид був доволі бляклим."], "a clean slate": ["Moving gave me a clean slate.", "Переїзд дав мені чистий аркуш."], "unflappable": ["My flatmate is completely unflappable.", "Мого сусіда по квартирі нічим не проймеш."], "to procrastinate over": ["I procrastinate over phone calls.", "Я зволікаю з телефонними дзвінками."], "to savour": ["I’ve learned to savour quiet mornings.", "Я навчився(лась) цінувати тихі ранки."], "gratifying": ["The work is really gratifying.", "Ця робота приносить справжнє задоволення."], "insipid": ["I found the food insipid.", "Їжа здалася мені прісною."], "to set my teeth on edge": ["That noise sets my teeth on edge.", "Цей звук страшенно мене дратує."], "an idiosyncrasy": ["It’s one of my little idiosyncrasies.", "Це одна з моїх маленьких дивацтв."], "to be wide of the mark": ["My first guess was wide of the mark.", "Моя перша здогадка була зовсім хибною."], "to acquiesce": ["I usually acquiesce to avoid an argument.", "Зазвичай я погоджуюся, щоб уникнути сварки."], "to flaunt": ["Some people love to flaunt it.", "Дехто обожнює виставляти це напоказ."], "to wean myself off": ["I’m trying to wean myself off my phone.", "Я намагаюся відвикнути від телефону."], "to curtail": ["I’ve had to curtail my spending.", "Мені довелося скоротити витрати."], "self-restraint": ["It takes a lot of self-restraint.", "Це вимагає неабиякого самовладання."], "diplomatic": ["I tried to be diplomatic about it.", "Я намагався(лась) сказати це дипломатично."], "receptive": ["I try to stay receptive to new ideas.", "Я намагаюся бути відкритим(ою) до нових ідей."], "a fad": ["I thought it was just a fad.", "Я думав(ла), що це лише тимчасова мода."], "a memento": ["I kept it as a memento.", "Я зберіг(ла) це на згадку."]}); Object.assign(BK,{"to peddle a myth": ["They peddle the myth that _____.", "Вони поширюють міф, що _____."], "to normalise": ["They normalise _____ and call it romance.", "Вони нормалізують _____ і називають це романтикою."], "to be a far cry from": ["_____ is a far cry from real life.", "_____ зовсім не схоже на реальне життя."], "to indulge in": ["In private, people indulge in _____.", "Наодинці люди дозволяють собі _____."], "to relish": ["Secretly, we all relish _____.", "Потай усі ми насолоджуємося _____."], "to leave me underwhelmed": ["_____ leaves me underwhelmed.", "_____ мене зовсім не вражає."], "a perennial favourite": ["_____ is a perennial favourite of mine.", "_____ — мій незмінний фаворит."], "a welcome distraction": ["_____ is a welcome distraction.", "_____ приємно відволікає."], "to chance upon": ["I chanced upon _____.", "Я випадково натрапив(ла) на _____."], "on the strength of": ["I tried it on the strength of _____.", "Я спробував(ла), поклавшись на _____."], "a step too far": ["For me, _____ is a step too far.", "Як на мене, _____ — це вже занадто."], "to separate the art from the artist": ["I can’t separate the art from the artist when _____.", "Я не можу відокремити творчість від митця, коли _____."], "to keep an open mind": ["I’d keep an open mind if _____.", "Я був(ла) б відкритий(а) до цього, якби _____."], "to win me round": ["It might win me round if _____.", "Можливо, це мене переконає, якщо _____."]}); if(BK[w.word]) EX[w.word]=BK[w.word][0];
     var OPEN={"to defy expectations":"This might defy expectations, but I love _____.","to have a penchant for":"Believe it or not, I have a penchant for _____.","a closet fan":"I’m a bit of a closet fan of _____."}; if(OPEN[w.word]) EX[w.word]=OPEN[w.word];
-    var ex=EX[w.word], bk=BK[w.word]; var XU={"to defy expectations":"Це може здивувати, але я обожнюю _____.","to have a penchant for":"Віриш чи ні, але в мене слабкість до _____.","a closet fan":"Я трохи таємний фанат _____.","What are the odds?":"Ми обоє опинилися в _____. Яка ймовірність?!","out of nowhere":"А потім, ні сіло ні впало, _____.","I kid you not":"Без жартів, це було _____."};
-    var uk=(bk&&bk[1])||XU[w.word]; d.className='jh-row'; sv.classList.add('jh-rsave');
+    var ex=(XT[w.word]||[])[4]||EX[w.word], bk=BK[w.word]; var XU={"to defy expectations":"Це може здивувати, але я обожнюю _____.","to have a penchant for":"Віриш чи ні, але в мене слабкість до _____.","a closet fan":"Я трохи таємний фанат _____.","What are the odds?":"Ми обоє опинилися в _____. Яка ймовірність?!","out of nowhere":"А потім, ні сіло ні впало, _____.","I kid you not":"Без жартів, це було _____."};
+    var uk=(XT[w.word]||[])[5]||(bk&&bk[1])||XU[w.word]; d.className='jh-row'; sv.classList.add('jh-rsave');
     var term=el('div','','jh-term'); term.append(b,u); d.append(sv,term);
     if(ex){ var xe=el('div','','jh-rex'), en=el('span',ex); en.lang='en'; xe.append(en);
       if(uk){ var xu=el('span',uk); xu.lang='uk'; xe.append(xu); } d.append(xe); }
-    (pane||pw).append(d);
+    var xt=XT[w.word]; if(xt){ var pb=el('button','','jh-say'); pb.type='button'; pb.setAttribute('aria-label','Hear '+w.word); pb.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6"/></svg>'; pb.addEventListener('click',function(e){ e.stopPropagation(); try{ var ut=new SpeechSynthesisUtterance(w.word); ut.lang='en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(ut); }catch(_){} }); var tg=document.createElement('small'); tg.className='jh-tag'; tg.textContent=' ('+xt[2].toLowerCase()+')'; b.appendChild(tg); d.append(pb); }
+(pane||pw).append(d);
   };
   h.forEach(function(w){ addWord(w); });
   var pe=el('div','','jh-pane jh-words jh-easy'); eh.forEach(function(w){ addWord(w,pe); });
@@ -8364,7 +8386,7 @@ ord.hidden=!who.length;
 }
 ukr.onclick=function(){if(!cur.uk)return;isUk=!isUk;help.classList.toggle('uk-on',isUk);q.textContent=isUk?cur.uk:en;q.lang=isUk?'uk':'en';paintLead();ukr.classList.toggle('on',isUk);ukr.setAttribute('aria-pressed',isUk);paintUk();hideTip();obs.takeRecords();};
 [top,help].forEach(function(n){n.addEventListener('click',function(e){e.stopPropagation();});});
-obs=new MutationObserver(function(){en=q.textContent;cur=DATA[norm(en)]||{};isUk=false;q.lang='en';ukr.classList.remove('on');ukr.setAttribute('aria-pressed','false');ukr.hidden=!cur.uk;paintLead();paintUk();list();setShown(shown);hideTip();maybeTip();});
+obs=new MutationObserver(function(){en=q.textContent;cur=DATA[norm(en)]||{};isUk=false;q.lang='en';ukr.classList.remove('on');ukr.setAttribute('aria-pressed','false');ukr.hidden=!cur.uk;paintLead();paintUk();list();setShown(true);hideTip();maybeTip();});
 obs.observe(q,{childList:true});
 paintUk();
 })();
@@ -9138,6 +9160,8 @@ html.garden-on, html.garden-on body{ background:#2c060e !important; }
     if(!jrr.height||!tr.height) return;
     var shift=parseFloat((getComputedStyle(tap).translate||'').split(' ')[1])||0;
     var tapBottom=tr.bottom-shift;
+    var milo=jr.querySelector(':scope > .milo');
+    if(milo && milo.offsetHeight) tapBottom=milo.getBoundingClientRect().bottom;
     var W=jrr.width, H=jrr.height, ew=envs[0].offsetWidth||112, eh=envs[0].offsetHeight||77, pad=10;
     /* Desktop: a loose wave of larger envelopes, centred under the heading */
     if(W>=700 && window.matchMedia('(min-width:900px)').matches){
@@ -9163,7 +9187,7 @@ html.garden-on, html.garden-on body{ background:#2c060e !important; }
       e.style.setProperty('left',Math.round(x)+'px','important');
     });
   }
-  try{ var mo=new MutationObserver(layout); mo.observe(tap,{childList:true,characterData:true,subtree:true}); mo.observe(jr,{attributes:true,attributeFilter:['class']}); }catch(e){}
+  try{ var mo=new MutationObserver(layout); mo.observe(tap,{childList:true,characterData:true,subtree:true}); mo.observe(jr,{attributes:true,attributeFilter:['class']}); new MutationObserver(layout).observe(jr,{childList:true}); }catch(e){}
   window.addEventListener('resize',layout);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
   setInterval(function(){ if(!document.hidden && jr.offsetParent!==null) layout(); },1000); layout();
@@ -10322,7 +10346,7 @@ html.closer-on .sky{ transition:none !important; }
     raf=0; mono();
     var has=decks().length>0;
     jr.classList.toggle('pk-has-earlier',has);
-    if(jr.classList.contains('pk-earlier-on') && (!has || jr.classList.contains('jr-wait') || jr.classList.contains('jr-beating') || !jr.classList.contains('jr-center'))) closePanel();
+    if(jr.classList.contains('pk-earlier-on') && ((!has && !jr.querySelector('.pk-env.pk-picked')) || jr.classList.contains('jr-wait') || jr.classList.contains('jr-beating') || !jr.classList.contains('jr-center'))) closePanel();
   }
   function queue(){ if(!raf) raf=requestAnimationFrame(sync); }
   function build(){
@@ -11496,7 +11520,7 @@ html body #jrOv#jrOv #jrQ{ min-height:0 !important; margin-top:34px !important; 
 html body #jrOv#jrOv .jr-help{ margin-top:0 !important; }
 html body #jrOv#jrOv .jr-help.hidden-words .jh-label{ display:flex !important; justify-content:center !important; min-height:44px !important; padding:4px 0 !important; }
 html body #jrOv#jrOv .jr-help.hidden-words .jh-label span{ display:none !important; }
-html body #jrOv#jrOv .jr-help.hidden-words .jh-label .jh-act::before{ content:"Interesting expressions" !important; }
+html body #jrOv#jrOv .jr-help.hidden-words .jh-label .jh-act::before{ content:"Tap to see interesting expressions" !important; }
 html body #jrOv#jrOv .jr-help .jh-box .jh-words .jh-w.jh-w b{ font-family:'Jost',system-ui,sans-serif !important; }
 html body #jrOv#jrOv .jr-order{ text-align:center; font:600 20px/1.3 'Cormorant Garamond','Cormorant',Georgia,serif; color:#e8c77e; position:absolute; left:0; right:0; bottom:100%; margin:0 24px 14px; white-space:pre-line; }
 html body #jrOv#jrOv .jr-order[hidden]{ display:none; }
@@ -11915,6 +11939,9 @@ html body #house .house-mono .house-ig>*{pointer-events:auto!important;cursor:po
     var old=parseFloat(card.style.top)||0, r=card.getBoundingClientRect(), box=o.getBoundingClientRect();
     if(!r.height) return;
     var top=r.top-old, shift=box.top+box.height/2-(top+r.height/2);
+    /* put the question itself in the middle of the screen */
+    var qe=o.querySelector('#jrQ'), qr=qe&&qe.getBoundingClientRect();
+    if(qr&&qr.height) shift=Math.min(shift, box.top+box.height/2-(top+(qr.top-r.top)+qr.height/2));
     var t=o.querySelector('.jr-order'), room=(t&&!t.hidden&&t.offsetHeight)?t.offsetHeight+14:0;
     shift=Math.max(shift, Math.min(0, box.top+72+room-top));
     if(Math.abs(shift-old)>.5) card.style.top=shift+'px';
@@ -12047,6 +12074,385 @@ html body #state-odd .od-wrap{padding-bottom:110px}
     else { sp.style.removeProperty('white-space'); sp.style.removeProperty('font-size'); } }
   new MutationObserver(fit).observe(h,{attributes:true,attributeFilter:['class']}); fit();
 })();</script>
+<style id="miloCheer">
+html body #scrollJar#scrollJar#scrollJar .jr-tap .lb-t1, html body #scrollJar#scrollJar#scrollJar .jr-tap .lb-t2{ display:block !important; }
+html body #scrollJar#scrollJar#scrollJar .jr-tap .lb-t2{ margin-top:10px !important; }
+html body #scrollJar#scrollJar .jr-tap.milo-on{ visibility:hidden !important; }
+#scrollJar > .milo{ position:absolute; z-index:8; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top,0px) + 96px); width:min(94%,400px); display:flex; align-items:center; gap:14px; pointer-events:auto; }
+#scrollJar > .milo img{ width:96px; flex:none; image-rendering:pixelated; }
+.milo-say{ position:relative; flex:1; background:#f4e6c8; color:#3a0f16; border:3px solid #14040a; box-shadow:5px 5px 0 #14040a; padding:12px 14px 14px; font:600 18px/1.35 'Cormorant Garamond',Georgia,serif; text-align:left; }
+.milo-say::before{ content:""; position:absolute; left:-10px; top:50%; width:14px; height:14px; margin-top:-7px; background:#f4e6c8; border-left:3px solid #14040a; border-bottom:3px solid #14040a; transform:rotate(45deg); }
+.milo-say p{ margin:6px 0 12px; }
+.milo-btn{ display:block; width:100%; border:0; background:#3a0f16; color:#f5eee1; padding:12px 8px; font:500 12px/1.3 Jost,system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
+#scrollJar.jr-wait > .milo, #scrollJar.jr-spin > .milo, #scrollJar.jr-ovopen > .milo{ visibility:hidden; }
+</style>
+<style id="noShake">
+#scrollJar.lb-hold #jrTap, #scrollJar.lb-hold .pk-field, #scrollJar.lb-hold > .milo{ opacity:0 !important; transition:none !important; }
+</style>
+<script>
+/* keep the screen invisible for a moment while it finds its positions */
+(function(){
+  var jr=document.getElementById('scrollJar'); if(!jr||!window.IntersectionObserver) return;
+  var timer; jr.classList.add('lb-hold');
+  new IntersectionObserver(function(en){
+    clearTimeout(timer);
+    if(!en[en.length-1].isIntersecting){ jr.classList.add('lb-hold'); return; }
+    window.dispatchEvent(new Event('resize'));
+    timer=setTimeout(function(){ window.dispatchEvent(new Event('resize')); requestAnimationFrame(function(){ jr.classList.remove('lb-hold'); }); },450);
+  }).observe(jr);
+})();
+</script>
+<style id="turnLines">
+#jrOv .jr-turns{ text-align:center; margin:0 0 18px; font-family:'Cormorant Garamond',Georgia,serif; }
+#jrOv .jr-turns:empty{ display:none; }
+#jrOv#jrOv .jr-turns p{ margin:0; font:500 19px/1.4 'Cormorant Garamond',Georgia,serif; color:#e8c77e; }
+#jrOv#jrOv .jr-turns p.jr-then{ font-style:italic; font-size:16px; opacity:.8; }
+</style>
+<style id="turnOneLine">
+html body #jrOv#jrOv#jrOv .jr-turns{ display:block !important; flex:none !important; min-height:0 !important; height:auto !important; gap:0 !important; margin:0 auto 10px !important; padding:0 12px !important; font:500 18px/1.35 'Cormorant Garamond',Georgia,serif !important; color:#f1e2cc !important; text-wrap:balance; }
+html body #jrOv#jrOv#jrOv .jr-turns:empty{ display:none !important; }
+html body #jrOv#jrOv#jrOv .jr-turns span{ display:inline !important; margin:0 !important; padding:0 !important; }
+html body #jrOv#jrOv#jrOv .jr-turns b{ display:inline !important; font-weight:700; color:#e8c77e !important; }
+</style>
+<style id="quietIntro">
+html body #scrollJar#scrollJar#scrollJar .jr-tap .lb-t1{ font-size:16px !important; line-height:1.45 !important; opacity:.75; }
+html body #scrollJar#scrollJar#scrollJar .jr-tap .lb-t1 b{ font-size:inherit !important; }
+html body #scrollJar#scrollJar#scrollJar .jr-tap .lb-t2{ margin-top:14px !important; }
+</style>
+<style id="demureTurns">
+html body #jrOv#jrOv#jrOv .jr-turns{ font:italic 500 15px/1.4 'Cormorant Garamond',Georgia,serif !important; color:rgba(241,226,204,.65) !important; margin-bottom:14px !important; }
+html body #jrOv#jrOv#jrOv .jr-turns b{ font-weight:600 !important; color:rgba(232,199,126,.85) !important; }
+</style>
+<style id="turnBreathing">
+/* clear the translate and close buttons */
+html body #jrOv#jrOv#jrOv .jr-turns{ margin:52px auto 18px !important; padding:0 24px !important; max-width:340px !important; text-wrap:balance; }
+html body #jrOv#jrOv#jrOv .jr-turns span, html body #jrOv#jrOv#jrOv .jr-turns b{ font-style:italic !important; font-size:15px !important; line-height:1.6 !important; }
+</style>
+<style id="tidyCardTop">
+/* translate button mirrors the close button in the other corner; tighter gaps */
+html body #jrOv#jrOv#jrOv .jr-top button:has(.jr-tr){ translate:none; }
+html body #jrOv#jrOv#jrOv .jr-turns{ margin:14px auto 0 !important; }
+html body #jrOv#jrOv#jrOv #jrQ{ margin-top:14px !important; padding-top:0 !important; }
+</style>
+<style id="translateCorner">
+html body #jrOv#jrOv#jrOv > .jr-top{ position:fixed !important; top:calc(env(safe-area-inset-top,0px) + 16px) !important; left:16px !important; right:auto !important; z-index:60; }
+html body #jrOv#jrOv#jrOv > .jr-top button{ width:40px !important; height:40px !important; }
+</style>
+<style id="quietBehindCard">
+/* while a question is open, the screen behind fades away */
+html body #scrollJar#scrollJar#scrollJar:has(#jrOv.on) #jrTap{ opacity:0 !important; }
+html body #scrollJar#scrollJar#scrollJar:has(#jrOv.on) .pk-field{ opacity:.2 !important; }
+html body #jrOv#jrOv#jrOv > .jr-top button:not(.on){ background:transparent !important; border:0 !important; box-shadow:none !important; }
+</style>
+<style id="questionFullScreen">
+/* one question, the whole screen */
+html body #jrOv#jrOv#jrOv.on{ background:#3a0f16 !important; }
+html body #jrOv#jrOv#jrOv .jr-scroll{ position:fixed !important; inset:0 !important; top:0 !important; width:auto !important; max-width:none !important; height:auto !important; max-height:none !important; margin:0 !important; overflow-y:auto !important; display:flex !important; flex-direction:column !important; background:#3a0f16 !important; box-shadow:none !important; z-index:40; }
+html body #jrOv#jrOv#jrOv .jr-rod{ display:none !important; }
+html body #jrOv#jrOv#jrOv .jr-roll{ flex:1 0 auto !important; display:flex !important; flex-direction:column !important; max-height:none !important; height:auto !important; overflow:visible !important; }
+html body #jrOv#jrOv#jrOv .jr-paper{ flex:1 0 auto !important; display:flex !important; flex-direction:column !important; justify-content:center !important; background:transparent !important; box-shadow:none !important; border:0 !important; width:100% !important; max-width:520px !important; margin:0 auto !important; padding:84px 8px 84px !important; box-sizing:border-box !important; }
+html body #jrOv#jrOv#jrOv .jr-close{ position:fixed !important; top:calc(env(safe-area-inset-top,0px) + 16px) !important; right:16px !important; width:40px !important; height:40px !important; box-shadow:none !important; z-index:60; }
+html body #jrOv#jrOv#jrOv .jr-pick{ z-index:50; }
+html body #jrOv#jrOv#jrOv.on .jr-scroll{ animation:qRise .5s cubic-bezier(.2,.7,.2,1) both !important; }
+@keyframes qRise{ from{ opacity:0; transform:translateY(40px) scale(.92); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){ html body #jrOv#jrOv#jrOv.on .jr-scroll{ animation:none !important; } }
+</style>
+<style id="fullPageLayout">
+html body #jrOv#jrOv#jrOv .jr-paper{ justify-content:flex-start !important; padding:96px 12px 28px !important; }
+html body #jrOv#jrOv#jrOv .jr-turns{ display:flex !important; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:12px 36px !important; margin:0 auto !important; max-width:none !important; }
+html body #jrOv#jrOv#jrOv .jr-turns:empty{ display:none !important; }
+html body #jrOv#jrOv#jrOv .jr-turns .jr-seat{ display:flex !important; flex-direction:column; align-items:center; gap:2px; }
+html body #jrOv#jrOv#jrOv .jr-turns i{ font:500 14px/1.4 'Cormorant Garamond',Georgia,serif; color:rgba(241,226,204,.55); }
+html body #jrOv#jrOv#jrOv .jr-turns b{ font-style:normal !important; font-size:20px !important; color:#e8c77e !important; opacity:.7; }
+html body #jrOv#jrOv#jrOv .jr-turns .jr-seat:first-child b{ font-size:24px !important; opacity:1; }
+html body #jrOv#jrOv#jrOv .jr-paper p#jrQ{ flex:1 0 auto !important; display:flex !important; align-items:center; justify-content:center; font-size:clamp(34px,11vw,48px) !important; line-height:1.28 !important; padding:32px 14px !important; margin:0 !important; }
+html body #jrOv#jrOv#jrOv .jr-pick{ display:none !important; }
+</style>
+<style id="openExpressions">
+html body #jrOv#jrOv#jrOv .jr-turns i{ font:italic 500 15px/1.4 'Cormorant Garamond',Georgia,serif !important; color:rgba(241,226,204,.75) !important; }
+html body #jrOv#jrOv#jrOv .jr-paper p#jrQ{ min-height:calc(100dvh - 300px) !important; box-sizing:border-box; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-label{ display:none !important; }
+html body #jrOv#jrOv#jrOv .jr-help{ padding-bottom:24px !important; }
+html body #jrOv#jrOv#jrOv .jr-help::before{ content:"Scroll to see some interesting expressions  \2193"; display:block; white-space:pre-wrap; text-align:center; padding:0 12px 56px; font:500 13px/1.4 Jost,system-ui,sans-serif; color:#c9a97a; }
+html body #jrOv#jrOv#jrOv .jr-help[hidden]{ display:none !important; }
+</style>
+<style id="scrollCue">
+html body #jrOv#jrOv#jrOv .jr-help::before{ content:none !important; }
+html body #jrOv#jrOv#jrOv .jr-paper p#jrQ{ position:relative; min-height:calc(100dvh - 215px) !important; padding-bottom:64px !important; }
+html body #jrOv#jrOv#jrOv .jr-paper p#jrQ::after{ content:"Scroll to see some interesting expressions  \2193"; position:absolute; left:0; right:0; bottom:4px; white-space:pre-wrap; text-align:center; font:500 13px/1.4 Jost,system-ui,sans-serif; color:#c9a97a; }
+</style>
+<style id="envelopeOpening">
+html body #jrOv#jrOv#jrOv .jr-turns p{ margin:0; padding:0 20px; text-align:center; text-wrap:balance; font:500 21px/1.5 'Cormorant Garamond',Georgia,serif !important; color:#f1e2cc !important; }
+html body #jrOv#jrOv#jrOv .jr-turns p b{ font:700 23px/1.5 'Cormorant Garamond',Georgia,serif !important; color:#e8c77e !important; opacity:1; }
+html body #jrOv#jrOv#jrOv.on .jr-scroll{ animation:none !important; }
+#eo{ position:fixed; inset:0; z-index:99999; background:#24080d; overflow:hidden; perspective:900px; animation:eoGone .35s ease 1.55s forwards; }
+#eo .env{ position:absolute; left:50%; top:52%; width:260px; height:170px; margin:-85px 0 0 -130px; transform-style:preserve-3d; animation:eoIn .35s ease both; }
+#eo .env > div{ position:absolute; inset:0; }
+#eo .back{ background:#171213; box-shadow:0 24px 50px rgba(0,0,0,.55); }
+#eo .flap{ background:linear-gradient(#37302f,#241f1f); clip-path:polygon(0 0,100% 0,50% 60%); transform-origin:top; z-index:4; animation:eoFlap .55s cubic-bezier(.5,0,.3,1) .35s forwards; }
+#eo .front{ background:#201b1b; clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%); z-index:3; animation:eoDrop .45s ease-in 1.3s forwards; }
+#eo .front::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top right,transparent 49.6%,rgba(232,199,126,.4) 50%,transparent 50.4%) left bottom/50% 100% no-repeat, linear-gradient(to top left,transparent 49.6%,rgba(232,199,126,.4) 50%,transparent 50.4%) right bottom/50% 100% no-repeat; }
+#eo .env > .letter{ inset:12px; background:#3a0f16; border:1px solid #e8c77e; box-sizing:border-box; z-index:2; opacity:0; animation:eoLetter .95s cubic-bezier(.45,0,.2,1) .8s forwards; }
+#eo .env .back{ z-index:1; }
+#eo .env{ z-index:1; }
+#eo .letter.top{ }
+@keyframes eoIn{ from{ opacity:0; transform:scale(.7); } to{ opacity:1; transform:none; } }
+@keyframes eoFlap{ 0%{ transform:rotateX(0); z-index:4; } 50%{ z-index:4; } 51%{ z-index:1; } 100%{ transform:rotateX(180deg); z-index:1; } }
+@keyframes eoDrop{ to{ transform:translateY(120vh); opacity:0; } }
+@keyframes eoLetter{ 0%{ opacity:1; transform:none; } 45%{ opacity:1; transform:translateY(-130px); } 100%{ opacity:1; transform:translateY(-2vh) scale(4,7); } }
+@keyframes eoGone{ to{ opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion:reduce){ #eo{ display:none; } }
+</style>
+
+<style id="airyWords">
+html body #jrOv#jrOv#jrOv .jr-scroll{ scrollbar-width:none; }
+html body #jrOv#jrOv#jrOv .jr-scroll::-webkit-scrollbar{ display:none; }
+html body #jrOv#jrOv#jrOv .jr-help, html body #jrOv#jrOv#jrOv .jr-help *{ border-top-color:transparent !important; border-bottom-color:transparent !important; }
+html body #jrOv#jrOv#jrOv .jr-help{ border-top:1px solid rgba(232,199,126,.22) !important; margin:0 20px !important; padding:20px 0 72px !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words.jh-words{ display:flex !important; flex-direction:column !important; gap:52px !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-w.jh-w{ display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:0 !important; position:relative !important; padding:0 0 0 38px !important; margin:0 !important; text-align:left !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-w.jh-w > b{ font:600 27px/1.3 'Cormorant Garamond',Georgia,serif !important; color:#e8c77e !important; margin:0 !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-w.jh-w > span:not(.jh-tip){ font:400 14px/1.5 Jost,system-ui,sans-serif !important; margin:2px 0 0 !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-w.jh-w .jh-ex{ margin:14px 0 0 !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-w.jh-w .jh-save{ left:0 !important; right:auto !important; top:6px !important; transform:none !important; }
+</style>
+<style id="softOpening">
+#eo{ animation:eoGone .6s ease 2.25s forwards !important; }
+#eo .env{ animation:eoIn .6s cubic-bezier(.2,.7,.2,1) both !important; }
+#eo .back, #eo .front{ border-radius:3px; }
+#eo .front{ background:linear-gradient(#241d1e,#1a1415) !important; box-shadow:inset 0 0 0 1px rgba(232,199,126,.3); animation:eoDrop .8s cubic-bezier(.5,0,.6,1) 1.6s forwards !important; }
+#eo .back{ animation:eoFade .5s ease 1.6s forwards; }
+#eo .flap{ animation:eoFlap .8s cubic-bezier(.65,0,.35,1) .55s forwards !important; }
+#eo .env > .letter{ animation:eoLetter 1.3s cubic-bezier(.6,0,.2,1) 1.15s forwards !important; border-color:rgba(232,199,126,.6) !important; }
+@keyframes eoIn{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:none; } }
+@keyframes eoDrop{ to{ transform:translateY(90px); opacity:0; } }
+@keyframes eoFade{ to{ opacity:0; } }
+@keyframes eoLetter{ 0%{ opacity:1; top:12px; bottom:12px; left:12px; right:12px; transform:none; } 40%{ opacity:1; top:12px; bottom:12px; left:12px; right:12px; transform:translateY(-105px); }
+  100%{ opacity:1; top:calc(85px - 52vh); bottom:calc(85px - 48vh); left:calc(130px - 50vw); right:calc(130px - 50vw); transform:none; } }
+</style>
+<style id="stackedWords">
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words.jh-words{ display:flex !important; flex-direction:column !important; gap:52px !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row.jh-row{ display:block !important; position:relative !important; padding:0 4px 0 40px !important; margin:0 !important; border:0 !important; text-align:left !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-save.jh-save{ position:absolute !important; left:0 !important; top:4px !important; right:auto !important; transform:none !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-term{ display:block !important; width:auto !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-term b{ display:block !important; font:600 28px/1.25 'Cormorant Garamond',Georgia,serif !important; color:#e8c77e !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-term span{ display:block !important; margin-top:2px !important; font:400 13px/1.5 Jost,system-ui,sans-serif !important; opacity:.6; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-rex{ display:block !important; width:auto !important; margin-top:16px !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-rex span:first-child{ display:block !important; font:400 18px/1.5 Jost,system-ui,sans-serif !important; color:#f1e2cc !important; }
+html body #jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-rex span + span{ display:block !important; margin-top:4px !important; font:400 13px/1.5 Jost,system-ui,sans-serif !important; opacity:.6; }
+</style>
+<style id="twoColumnWords">
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words.jh-words{ gap:0 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row.jh-row{ display:grid !important; grid-template-columns:34px minmax(min-content,1fr) minmax(0,1.8fr) !important; column-gap:10px; align-items:start; padding:18px 0 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row.jh-row + .jh-row{ border-top:1px solid rgba(241,226,204,.14) !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-save.jh-save{ position:static !important; grid-column:1; grid-row:1; width:34px !important; height:36px !important; margin-top:4px !important; color:#bfa98a !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-term{ position:static !important; transform:none !important; grid-column:2; grid-row:1; height:auto !important; border:0 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-term b{ font:600 17px/1.3 Jost,system-ui,sans-serif !important; color:#f1e2cc !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-term span{ margin-top:4px !important; font:400 12.5px/1.35 Jost,system-ui,sans-serif !important; color:#f1e2cc !important; opacity:.48 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-rex{ grid-column:3; grid-row:1; margin:0 !important; min-width:0; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-rex span:first-child{ font:400 16px/1.5 Jost,system-ui,sans-serif !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-rex span + span{ margin-top:4px !important; font-size:12.5px !important; line-height:1.4 !important; color:#f1e2cc !important; opacity:.48 !important; }
+</style>
+
+<style id="cardOpen">
+html body #jrOv#jrOv#jrOv#jrOv .jr-paper{ position:relative !important; padding-top:0 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-paper p#jrQ{ box-sizing:border-box !important; height:auto !important; min-height:100dvh !important; margin:0 !important; padding:128px 18px !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-paper p#jrQ::after{ bottom:18px !important; }
+
+</style>
+
+<style id="quietOpen">
+html body #jrOv#jrOv#jrOv#jrOv.on{ animation:quietIn .6s ease both !important; }
+html body #jrOv#jrOv#jrOv#jrOv.on p#jrQ{ animation:quietRise .8s cubic-bezier(.2,.7,.2,1) .1s both !important; }
+@keyframes quietIn{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes quietRise{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){ html body #jrOv#jrOv#jrOv#jrOv.on, html body #jrOv#jrOv#jrOv#jrOv.on p#jrQ{ animation:none !important; } }
+
+</style>
+<style id="clearCues">
+html body #jrOv#jrOv#jrOv#jrOv .jr-paper p#jrQ::after{ content:none !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-more{ position:absolute; left:50%; top:calc(100dvh - 72px - env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:3; white-space:nowrap; min-height:48px; padding:0 22px; border:1px solid #e8c77e; border-radius:999px; background:transparent; color:#f1e2cc; font:500 14px/1 Jost,system-ui,sans-serif; cursor:pointer; }
+html body #jrOv .jr-paper:has(.jr-help[hidden]) .jr-more{ display:none; }
+
+</style>
+<script>
+(function(){
+  var p=document.querySelector('#jrOv .jr-paper'); if(!p) return;
+  var b=document.createElement('button'); b.type='button'; b.className='jr-more'; b.textContent='Scroll to see some interesting expressions';
+  b.addEventListener('click',function(e){ e.stopPropagation(); var h=p.querySelector('.jr-help'); if(h) h.scrollIntoView({behavior:'smooth',block:'start'}); });
+  p.appendChild(b);
+})();
+</script>
+
+
+<style id="pictureTwo">
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns{ display:flex !important; flex-direction:row !important; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:10px 36px !important; position:absolute !important; left:0; right:0; top:calc(env(safe-area-inset-top,0px) + 98px) !important; margin:0 !important; padding:0 16px !important; z-index:2; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns:empty{ display:none !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns .jr-seat{ display:flex !important; flex-direction:column; align-items:center; gap:8px; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns .jr-seat i{ font:normal 500 14px/1.2 'Cormorant Garamond',Georgia,serif !important; color:rgba(241,226,204,.55) !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns .jr-seat b{ font:600 21px/1.4 'Cormorant Garamond',Georgia,serif !important; color:#e8c77e !important; opacity:.7; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns .jr-seat:first-child b{ font-size:26px !important; line-height:1.2 !important; opacity:1; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-paper p#jrQ{ padding:172px 18px !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-more{ top:calc(100dvh - 82px - env(safe-area-inset-bottom,0px)); width:calc(100% - 58px); height:82px; padding:16px 0 0; border:0; border-top:1px solid rgba(232,199,126,.3); border-radius:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:8px; white-space:nowrap; font:500 16px/1.2 'Cormorant Garamond',Georgia,serif; color:#e8c77e; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-more svg{ width:14px; height:32px; fill:none; stroke:currentColor; stroke-width:1; stroke-linecap:round; stroke-linejoin:round; }
+html body #jrOv .jr-paper:has(.jr-help[hidden]) .jr-more{ display:none; }
+</style>
+<script>
+(function(){ var b=document.querySelector('#jrOv .jr-more'); if(b) b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 14 32" aria-hidden="true"><path d="M7 1v29M1.5 23.5C4.5 25 6.3 27.5 7 31c.7-3.5 2.5-6 5.5-7.5"/></svg>'); })();
+</script>
+<style id="orderCaption">
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns:not(:empty)::before{ content:"Answer in this order"; flex:0 0 100%; text-align:center; font:italic 500 17px/1.3 'Cormorant Garamond',Georgia,serif; color:#f1e2cc; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns{ top:calc(env(safe-area-inset-top,0px) + 74px) !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help{ border-top:0 !important; }
+</style>
+<style id="pinnedQuestion">
+html body #jrOv#jrOv#jrOv#jrOv .jr-pin{ position:fixed; left:0; right:0; top:0; z-index:55; box-sizing:border-box; min-height:84px; display:flex; align-items:center; justify-content:center; padding:calc(env(safe-area-inset-top,0px) + 14px) 60px 14px; background:#3a0f16; border-bottom:1px solid rgba(232,199,126,.35); text-align:center; text-wrap:balance; font:500 19px/1.3 'Cormorant Garamond',Georgia,serif; color:#f1e2cc; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity .3s,transform .3s,visibility 0s .3s; pointer-events:none; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-pin.show{ opacity:1; visibility:visible; transform:none; transition:opacity .3s,transform .3s; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help{ scroll-margin-top:120px; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words.jh-words .jh-row.jh-row{ grid-template-columns:28px minmax(min-content,1fr) minmax(0,1.3fr) !important; column-gap:12px; padding:26px 0 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row.jh-row + .jh-row{ border-top:1px solid rgba(232,199,126,.25) !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-save.jh-save{ width:28px !important; margin-top:0 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-term b{ font:italic 600 21px/1.2 'Cormorant Garamond',Georgia,serif !important; color:#e8c77e !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-term span{ margin-top:6px !important; opacity:.6 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-rex span:first-child{ font:500 19px/1.4 'Cormorant Garamond',Georgia,serif !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-rex span + span{ margin-top:8px !important; font:italic 400 15px/1.4 'Cormorant Garamond',Georgia,serif !important; opacity:.6 !important; }
+</style>
+<script>
+(function(){
+  var ov=document.getElementById('jrOv'), q=document.getElementById('jrQ'); if(!ov||!q) return;
+  var pin=document.createElement('div'); pin.className='jr-pin'; var tx=document.createElement('span'), x=document.createElement('button'); x.type='button'; x.textContent='\u00d7'; x.setAttribute('aria-label','Close'); x.onclick=function(e){ e.stopPropagation(); var c=document.getElementById('jrClose'); if(c) c.click(); }; pin.append(tx,x); ov.appendChild(pin);
+  function paint(){
+    tx.textContent=q.textContent;
+    var h=ov.querySelector('.jr-help');
+    pin.classList.toggle('show', ov.classList.contains('on') && !!h && !h.hidden && q.getBoundingClientRect().bottom < innerHeight*0.6); ov.classList.toggle('pinned',pin.classList.contains('show'));
+  }
+  ov.addEventListener('scroll',paint,true);
+  new MutationObserver(paint).observe(q,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(paint).observe(ov,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<style id="pinClose">
+html body #jrOv#jrOv#jrOv#jrOv .jr-pin.show{ pointer-events:auto; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-pin button{ position:absolute; right:10px; top:calc(env(safe-area-inset-top,0px) + 18px); width:48px; height:48px; border:0; background:none; color:#f1e2cc; font:300 26px/1 Jost,system-ui,sans-serif; cursor:pointer; }
+html body #jrOv#jrOv#jrOv#jrOv.pinned .jr-more{ visibility:hidden; }
+</style>
+<style id="softInvite">
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns:not(:empty)::before{ content:none !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns{ flex-direction:column !important; flex-wrap:nowrap !important; align-items:center !important; gap:4px !important; top:calc(env(safe-area-inset-top,0px) + 82px) !important; }
+html body #jrOv#jrOv#jrOv#jrOv.on .jr-turns p{ display:block !important; opacity:1 !important; margin:0 !important; padding:0 !important; text-align:center; font:italic 400 20px/1.35 'Cormorant Garamond',Georgia,serif !important; color:#f1e2cc !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns p b{ font:italic 600 23px/1.35 'Cormorant Garamond',Georgia,serif !important; color:#e8c77e !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns small{ font:italic 400 15px/1.35 'Cormorant Garamond',Georgia,serif; color:rgba(241,226,204,.5); }
+html body #jrOv#jrOv#jrOv#jrOv .jr-more{ top:calc(100dvh - 118px - env(safe-area-inset-bottom,0px)); height:96px; }
+</style>
+<style id="oneTypeface">
+html body #jrOv#jrOv#jrOv#jrOv *:not(#_a):not(#_b):not(#_c), html body #jrOv#jrOv#jrOv#jrOv *:not(#_a):not(#_b):not(#_c)::before, html body #jrOv#jrOv#jrOv#jrOv *:not(#_a):not(#_b):not(#_c)::after{ font-family:'Cormorant Garamond',Georgia,serif !important; font-style:normal !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-term span:not(#_a):not(#_b):not(#_c){ font-size:16px !important; line-height:1.3 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-help .jh-box .jh-words .jh-row .jh-rex span + span:not(#_a):not(#_b):not(#_c){ font-size:16px !important; }
+</style>
+<style id="readableTurns">
+html body #jrOv#jrOv#jrOv#jrOv .jr-turns:not(#_a):not(#_b):not(#_c){ padding:0 16px !important; gap:2px !important; }
+</style>
+<style id="scrollUnroll">
+html body #jrOv#jrOv#jrOv#jrOv.on{ animation:unroll 1.1s cubic-bezier(.6,0,.2,1) both !important; }
+html body #jrOv#jrOv#jrOv#jrOv.on p#jrQ:not(#_a):not(#_b):not(#_c){ animation:none !important; }
+@keyframes unroll{ from{ clip-path:inset(0 0 100% 0); } to{ clip-path:inset(0 0 0 0); } }
+#rod{ position:fixed; left:6px; right:6px; top:0; height:18px; margin-top:-9px; z-index:2147483000; pointer-events:none; border-radius:9px; background:linear-gradient(#7a2a36,#4a0f1a 45%,#230509); box-shadow:0 10px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(232,199,126,.75), inset 0 -1px 0 rgba(232,199,126,.35); animation:rod 1.1s cubic-bezier(.6,0,.2,1) both, rodGone .25s ease 1.05s forwards; }
+@keyframes rod{ from{ top:0; } to{ top:100%; } }
+@keyframes rodGone{ to{ opacity:0; } }
+@media (prefers-reduced-motion:reduce){ html body #jrOv#jrOv#jrOv#jrOv.on{ animation:none !important; } #rod{ display:none; } }
+</style>
+<script>
+(function(){
+  var ov=document.getElementById('jrOv'); if(!ov) return;
+  var was=ov.classList.contains('on');
+  new MutationObserver(function(){
+    var on=ov.classList.contains('on'); if(on===was) return; was=on;
+    var old=document.getElementById('rod'); if(old) old.remove();
+    if(!on || Date.now()-(window.jrTapAt||0)>1500) return;
+    var r=document.createElement('div'); r.id='rod'; r.setAttribute('aria-hidden','true'); document.body.appendChild(r);
+    setTimeout(function(){ r.remove(); },1400);
+  }).observe(ov,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<style id="swapButtons">
+html body #jrOv#jrOv#jrOv#jrOv #jrClose:not(#_a):not(#_b):not(#_c){ left:16px !important; right:auto !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-top:not(#_a):not(#_b):not(#_c){ left:auto !important; right:16px !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-top .jr-uk-tip:not(#_a):not(#_b):not(#_c){ left:auto !important; right:0 !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-top .jr-uk-tip:not(#_a):not(#_b):not(#_c)::before{ left:auto !important; right:13px !important; }
+html body #jrOv#jrOv#jrOv#jrOv .jr-pin button:not(#_a):not(#_b):not(#_c){ right:auto !important; left:12px !important; }
+</style>
+<style id="quietScrollCue">
+html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-more{ border-top:0; padding-top:38px; gap:6px; font:italic 400 13.5px/1.2 'Cormorant Garamond',Georgia,serif; color:rgba(241,226,204,.55); }
+html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-more svg{ width:8px; height:18px; opacity:.8; }
+</style>
+<style id="closeOnRight">
+/* word bank + about */
+html body #creditsOverlay#creditsOverlay#creditsOverlay #creditsClose, html body #vocabPanel#vocabPanel#vocabPanel button.vp-back.vp-back{left:auto!important;right:14px!important}
+/* box screen: X right, history button left */
+html body #state-garden#state-garden#state-garden #btnBackToGathering{left:auto!important;right:8px!important}
+html body #state-garden#state-garden#state-garden button#jrHistTop.back-btn{right:auto!important;left:14px!important}
+/* question cards: X right, translate left */
+html body #jrOv#jrOv#jrOv#jrOv#jrOv #jrClose:not(#_a):not(#_b):not(#_c){left:auto!important;right:16px!important}
+html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-top:not(#_a):not(#_b):not(#_c){right:auto!important;left:16px!important}
+html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-top .jr-uk-tip:not(#_a):not(#_b):not(#_c){right:auto!important;left:0!important}
+html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-top .jr-uk-tip:not(#_a):not(#_b):not(#_c)::before{right:auto!important;left:13px!important}
+html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-pin button:not(#_a):not(#_b):not(#_c){left:auto!important;right:12px!important}
+</style>
+<style id="cardWordBank">
+#jrOv .jr-wb{position:relative;z-index:5;display:block;flex:none;margin:-40px auto 56px;min-height:48px;padding:0 16px;background:none;border:0;color:#e8c77e;font:italic 500 18px/1.3 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+#jrOv .jr-help[hidden] ~ .jr-wb{display:none}
+</style>
+<script>
+(function(){
+  var h=document.querySelector('#jrOv .jr-help'); if(!h) return;
+  var b=document.createElement('button'); b.type='button'; b.className='jr-wb'; b.textContent='Open your Word Bank';
+  b.addEventListener('click',function(e){ e.stopPropagation(); if(window.vocabOpen) window.vocabOpen(); });
+  h.after(b);
+})();
+</script>
+<style id="roomSpacing">
+html body #house#house#house .house-title{margin-top:-16px!important;margin-bottom:16px!important}
+html body #house#house#house .house-intro>span:first-child::first-letter{float:none!important;font:inherit!important;-webkit-text-stroke:0!important;padding:0!important;margin:0!important}
+html body #house#house#house #houseScene{margin-top:22px!important}
+</style>
+<style id="evenTurns">
+html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-turns p, html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-turns p b, html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-turns small{font:italic 400 20px/1.4 'Cormorant Garamond',Georgia,serif!important;color:#f1e2cc!important;opacity:1!important}
+html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-turns p b, html body #jrOv#jrOv#jrOv#jrOv#jrOv .jr-turns small b{font-weight:600!important;color:#e8c77e!important}
+</style>
+<style id="waitForRoom">
+.hs-loading .hs-tag,.hs-loading .hs-finger,.hs-loading .lapcue,.hs-loading .hs-speech{visibility:hidden!important}
+</style>
+<script>
+(function(){
+  var sc=document.getElementById('houseScene'); if(sc) sc.classList.add('hs-loading');
+  function go(){ if(window.hsReady) return; window.hsReady=true; if(sc) sc.classList.remove('hs-loading'); window.dispatchEvent(new Event('hsready')); }
+  window.hsTryReady=function(){ if(window.__hubsIn && window.__fxIn) setTimeout(go,150); };
+  window.hsTryReady();
+  /* backup: count 6s only from when the living room is actually on screen */
+  var l=document.getElementById('screen-lounge'), armed=false;
+  function arm(){ if(!armed && l && l.classList.contains('active')){ armed=true; setTimeout(go,6000); } }
+  if(l) new MutationObserver(arm).observe(l,{attributes:true,attributeFilter:['class']}); arm();
+})();
+</script>
+<style id="oneCloseStyle">
+html body #jrOv#jrOv#jrOv#jrOv#jrOv#jrOv #jrClose:not(#_a):not(#_b):not(#_c), html body #jrOv#jrOv#jrOv#jrOv#jrOv#jrOv .jr-pin button:not(#_a):not(#_b):not(#_c){top:calc(env(safe-area-inset-top,0px) + 8px)!important;right:8px!important;left:auto!important;width:48px!important;height:48px!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%23e8c77e' stroke-width='1.4' d='M1 1l14 14M15 1L1 15'/%3E%3C/svg%3E") center/15px 15px no-repeat!important}
+html body #jrOv#jrOv#jrOv#jrOv#jrOv#jrOv #jrClose:not(#_a):not(#_b):not(#_c) svg{display:none!important}
+</style>
+<style id="listCloseStyle">
+html body #state-garden#state-garden#state-garden:has(.pk-earlier-on) button#jrHistTop.back-btn{left:auto!important;right:8px!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important;width:48px!important;height:48px!important;border:0!important;background:none!important;box-shadow:none!important;color:#e8c77e!important}
+html body #state-garden#state-garden#state-garden:has(.pk-earlier-on) button#jrHistTop.back-btn svg{width:24px!important;height:24px!important}
+</style>
+<style>.jh-row .jh-say.jh-say{grid-column:1;grid-row:1;align-self:start;justify-self:center;display:grid!important;place-items:center;width:28px!important;height:28px!important;min-height:0!important;margin:38px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#bfa98a!important;cursor:pointer}.jh-row .jh-say::before,.jh-row .jh-say::after{content:none!important}.jh-say svg{width:18px;height:18px}
+.jh-row .jh-when{display:block;margin-top:4px;font:italic 400 14px/1.3 'Cormorant Garamond',serif;color:#f1e2cc;opacity:.7}.jh-row .jh-when[hidden]{display:none}</style>
+<style>.jh-row .jh-term b small.jh-tag{display:inline;font:italic 400 14px/1.2 'Cormorant Garamond',serif;color:#f1e2cc;opacity:.6;white-space:nowrap;text-decoration:none}.jh-row .jh-rex i.jh-swap{font-style:italic;color:inherit}</style>
+<style id="candleLight">
+.hs-lamps .hs-lp.a{aspect-ratio:1/1;mix-blend-mode:screen;background:radial-gradient(circle at 50% 50%,rgba(255,214,140,.65) 0,rgba(255,160,70,.3) 7%,rgba(255,125,45,.12) 20%,transparent 42%),radial-gradient(ellipse 48% 30% at 47% 64%,rgba(255,140,55,.24),rgba(255,110,40,.08) 55%,transparent 100%);animation:candleA 2.3s ease-in-out infinite}
+.hs-lamps .hs-lp.b{aspect-ratio:1.25/1;mix-blend-mode:overlay;background:radial-gradient(ellipse 40% 46% at 52% 56%,rgba(255,196,110,.75),rgba(255,150,70,.28) 50%,transparent 100%);animation:candleB 3.1s ease-in-out infinite}
+.hs-lamps .hs-lp[data-i="1"]{animation-delay:-1.3s;animation-duration:2.7s}
+@keyframes candleA{0%,100%{filter:brightness(1)}35%{filter:brightness(.96)}65%{filter:brightness(1.03)}}
+@keyframes candleB{0%,100%{filter:brightness(1)}50%{filter:brightness(.97)}}
+@media (prefers-reduced-motion:reduce){.hs-lamps .hs-lp.a,.hs-lamps .hs-lp.b{animation:none}}
+</style>
 </body>
 </html>
 
